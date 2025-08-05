@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SubCTSetupParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Z1SubCTX>217</Z1SubCTX>
+    <Z1SubCTY>111.102</Z1SubCTY>
+    <Z2SubCTX>220.064</Z2SubCTX>
+    <Z2SubCTY>110.971</Z2SubCTY>
+    <Z1SubCTSetupAPos_X>220</Z1SubCTSetupAPos_X>
+    <Z1SubCTSetupAPos_Y>106.1</Z1SubCTSetupAPos_Y>
+    <Z1SubCTSetupBPos_X>214</Z1SubCTSetupBPos_X>
+    <Z1SubCTSetupBPos_Y>116.1</Z1SubCTSetupBPos_Y>
+    <Z2SubCTSetupAPos_X>223.17</Z2SubCTSetupAPos_X>
+    <Z2SubCTSetupAPos_Y>105</Z2SubCTSetupAPos_Y>
+    <Z2SubCTSetupBPos_X>217.38</Z2SubCTSetupBPos_X>
+    <Z2SubCTSetupBPos_Y>115</Z2SubCTSetupBPos_Y>
+    <Z1SubCTSetupStartPos_X>214</Z1SubCTSetupStartPos_X>
+    <Z1SubCTSetupStartPos_Y>106.1</Z1SubCTSetupStartPos_Y>
+    <Z1SubCTSetupEndPos_X>220</Z1SubCTSetupEndPos_X>
+    <Z1SubCTSetupEndPos_Y>116.1</Z1SubCTSetupEndPos_Y>
+    <Z2SubCTSetupStartPos_X>217.38</Z2SubCTSetupStartPos_X>
+    <Z2SubCTSetupStartPos_Y>105</Z2SubCTSetupStartPos_Y>
+    <Z2SubCTSetupEndPos_X>223.17</Z2SubCTSetupEndPos_X>
+    <Z2SubCTSetupEndPos_Y>115</Z2SubCTSetupEndPos_Y>
+    <Z1SubCTSetupWidth>0</Z1SubCTSetupWidth>
+    <Z1SubCTSetupLength>0</Z1SubCTSetupLength>
+    <Z2SubCTSetupWidth>0</Z2SubCTSetupWidth>
+    <Z2SubCTSetupLength>0</Z2SubCTSetupLength>
+    <Step_X>0.2</Step_X>
+    <Step_Y>0.2</Step_Y>
+    <XIndex>0</XIndex>
+    <YIndex>0</YIndex>
+    <XIndex2>0</XIndex2>
+    <YIndex2>0</YIndex2>
+  </Item>
+</SubCTSetupParameter>

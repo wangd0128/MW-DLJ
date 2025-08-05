@@ -1,0 +1,394 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ParameterSetting.View.UserSetting3View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ParameterSetting.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="15"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Row="1" Grid.Column="1" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <GroupBox Header="Sub C/T参数" DataContext="{Binding SubCTExParameter}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="吹气时间" Style="{StaticResource TextBlockStyle}"/>
+                                <s:IntNumberBox Grid.Row="1" Grid.Column="3" Value="{Binding BlowTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="99"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="磨刀板更换位置X" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding BoardChangeX,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="2" Minimum="0" Maximum="1000"/>
+                                <TextBlock Grid.Row="3" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="X轴开始间隙" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding SubCTClearanceStartX,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="2" Minimum="-20" Maximum="20"/>
+                                <TextBlock Grid.Row="5" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="X轴结束间隙" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding SubCTClearanceEndX,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="2" Minimum="-20" Maximum="20"/>
+                                <TextBlock Grid.Row="7" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="Y轴内缩距离" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding SubCTClearanceY,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="2" Minimum="0" Maximum="75"/>
+                                <TextBlock Grid.Row="9" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="离子风" Grid.Row="1" DataContext="{Binding IonizerWindParameter}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="10"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                </Grid.RowDefinitions>
+
+                                <GroupBox Header="装片位置等离子风" Grid.Row="1" Grid.Column="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="5"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="卸片速度" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:IntNumberBox Grid.Row="1" Grid.Column="3" Value="{Binding IonizerUnloadSpeed,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="10" Maximum="600"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="等待时间" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:IntNumberBox Grid.Row="3" Grid.Column="3" Value="{Binding IonizerWaitTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="600"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="5" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="工作台-清洗等待时间" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:IntNumberBox Grid.Row="5" Grid.Column="3" Value="{Binding IonizerCutToCleanWaitTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="600"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="5" Text="s" Style="{StaticResource TextBlockStyle}"/>
+                                    </Grid>
+                                </GroupBox>
+
+                                <GroupBox Header="清洗位置等离子风" Grid.Row="3" Grid.Column="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="125"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="5"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="等待时间" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:IntNumberBox Grid.Row="1" Grid.Column="3" Value="{Binding SpinnerIonizerWaitTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="600"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="5" Text="s" Style="{StaticResource TextBlockStyle}"/>
+                                    </Grid>
+                                </GroupBox>
+                                
+                                
+
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="1" Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <GroupBox Header="Sub C/T测高位置" DataContext="{Binding SubCTSetupParameterItem}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="10"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <GroupBox Header="Z1轴" Grid.Row="1" Grid.Column="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="中心位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="1" Grid.Column="5" Value="{Binding Z1SubCTX,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding Z1SubCTY,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="开始位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding Z1SubCTSetupAPos_X,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="7" Grid.Column="5" Value="{Binding Z1SubCTSetupAPos_Y,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Text="结束位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="9" Grid.Column="5" Value="{Binding Z1SubCTSetupBPos_X,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="11" Grid.Column="5" Value="{Binding Z1SubCTSetupBPos_Y,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                </Grid>
+                            </GroupBox>
+
+                            <GroupBox Header="Z2轴" Grid.Row="3" Grid.Column="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="中心位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="1" Grid.Column="5" Value="{Binding Z2SubCTX,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding Z2SubCTY,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="开始位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding Z2SubCTSetupAPos_X,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="7" Grid.Column="5" Value="{Binding Z2SubCTSetupAPos_Y,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Text="结束位置" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="3" Text="X" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="9" Grid.Column="5" Value="{Binding Z2SubCTSetupBPos_X,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="3" Text="Y" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Grid.Row="11" Grid.Column="5" Value="{Binding Z2SubCTSetupBPos_Y,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                </Grid>
+                            </GroupBox>
+
+                            <Grid Grid.Row="5" Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="X步进" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Value="{Binding Step_X,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Margin="10,0,5,0" Minimum="0" Maximum="75"/>
+                                    <TextBlock Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="Y步进" Style="{StaticResource TextBlockStyle}"/>
+                                    <s:NumberBox Value="{Binding Step_Y,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Margin="10,0,5,0" Minimum="0" Maximum="75"/>
+                                    <TextBlock Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                                </StackPanel>
+                            </Grid>
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Content="参数1" TopLeftContent="F1" IconGeometry="{StaticResource UserSettingF2Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action Param1Cmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Content="参数2" TopLeftContent="F2" IconGeometry="{StaticResource UserSettingF2Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action Param2Cmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Content="时间调整" TopLeftContent="F5" IconGeometry="{StaticResource UserSettingF5Geometry}" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SetupParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <_clearanceBetweenFlangeAndSurface>0.05</_clearanceBetweenFlangeAndSurface>
+    <Z1Rev>22000</Z1Rev>
+    <Z2Rev>22000</Z2Rev>
+    <Z1ExcessiveWear>1</Z1ExcessiveWear>
+    <Z2ExcessiveWear>1</Z2ExcessiveWear>
+    <Z1InsufficientWear>1</Z1InsufficientWear>
+    <Z2InsufficientWear>1</Z2InsufficientWear>
+    <Z1ErrorPermission>0.001</Z1ErrorPermission>
+    <Z2ErrorPermission>0.01</Z2ErrorPermission>
+    <SetupTimesNCS>3</SetupTimesNCS>
+    <SetupTimesCT>2</SetupTimesCT>
+    <ReappearanceAmountNCS>0.10000000149011612</ReappearanceAmountNCS>
+    <ReappearanceAmountCT>0.005</ReappearanceAmountCT>
+    <BladeBlowTimeNCS>5</BladeBlowTimeNCS>
+    <BladeBlowTimeCT>3</BladeBlowTimeCT>
+    <BlowTimeNCS>1</BlowTimeNCS>
+    <CleanTimeNCS>3</CleanTimeNCS>
+    <ClearanceBetweenFlangeAndSurface>0.05</ClearanceBetweenFlangeAndSurface>
+    <SetupMode>NCS</SetupMode>
+    <SetupAfterDressing>false</SetupAfterDressing>
+    <SetupBeforeStarting>false</SetupBeforeStarting>
+    <SetupSpndleOff>false</SetupSpndleOff>
+    <SetupDeviceChange>false</SetupDeviceChange>
+    <ContactHighSpeed>10</ContactHighSpeed>
+    <ContactLowSpeed>0.10000000149011612</ContactLowSpeed>
+    <ContactLowSpeedStroke>1.5</ContactLowSpeedStroke>
+    <ContactThetaSetup>0.20000000298023224</ContactThetaSetup>
+    <ContactThetaStart>10</ContactThetaStart>
+    <ContactThetaEnd>50</ContactThetaEnd>
+    <ContactThetaNow>14.399999618530273</ContactThetaNow>
+    <ContactThetaCompletedTimes>22</ContactThetaCompletedTimes>
+    <NonContactHighSpeed>0</NonContactHighSpeed>
+    <NonContactLowSpeed>0.60000002384185791</NonContactLowSpeed>
+    <NonContactLowSpeedStroke>1.5</NonContactLowSpeedStroke>
+    <NonContactEscUpStroke>0</NonContactEscUpStroke>
+    <NonContactVoltLimit>50</NonContactVoltLimit>
+  </Item>
+</SetupParameter>

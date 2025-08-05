@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RecipeProgramInfoItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <RecipeName>MaxWell</RecipeName>
+  <WaferShape>Round</WaferShape>
+  <WaferIsRound>true</WaferIsRound>
+  <ODiameter>300</ODiameter>
+  <DiameterRange>210</DiameterRange>
+  <Length>200</Length>
+  <Width>300</Width>
+  <WorkThickness>0</WorkThickness>
+  <TapeThickness>0.01</TapeThickness>
+  <LastWaferSize>Inch_12</LastWaferSize>
+  <OWaferSize>Inch_12</OWaferSize>
+  <CutMode>A</CutMode>
+  <EnableNorm>true</EnableNorm>
+  <CutMethod>Dual</CutMethod>
+  <SpindleRevZ1>30000</SpindleRevZ1>
+  <SpindleRevZ2>30000</SpindleRevZ2>
+  <DownLengthZ1>5</DownLengthZ1>
+  <DownLengthZ2>5</DownLengthZ2>
+  <DownLengthZ2IsEnable>false</DownLengthZ2IsEnable>
+  <CutSpeed>60</CutSpeed>
+  <Ch1Index>5</Ch1Index>
+  <Ch2Index>5</Ch2Index>
+  <CutDirection>Front</CutDirection>
+  <CutDirectionIsVisable>true</CutDirectionIsVisable>
+  <AutoSetupTiming>Cutting</AutoSetupTiming>
+  <AutoSetupInterval_LengthZ1>0</AutoSetupInterval_LengthZ1>
+  <AutoSetupInterval_LengthZ2>0</AutoSetupInterval_LengthZ2>
+  <AutoSetupInterval_LinesZ1>0</AutoSetupInterval_LinesZ1>
+  <AutoSetupInterval_LinesZ2>0</AutoSetupInterval_LinesZ2>
+  <Z2IsEnabled>true</Z2IsEnabled>
+  <PreCutSelectedName>1</PreCutSelectedName>
+  <BladeSelectedNameZ1>12A2  35*760-4000-50-M</BladeSelectedNameZ1>
+  <BladeSelectedNameZ2>12A2  25*640-2000-50-M</BladeSelectedNameZ2>
+  <WaterFlowBladeZ1>1</WaterFlowBladeZ1>
+  <WaterFlowBladeZ2>1</WaterFlowBladeZ2>
+  <WaterFlowShowerZ1>1</WaterFlowShowerZ1>
+  <WaterFlowShowerZ2>1</WaterFlowShowerZ2>
+  <WaterFlowSparyZ1>1</WaterFlowSparyZ1>
+  <WaterFlowSparyZ2>1</WaterFlowSparyZ2>
+  <WashingTime>30</WashingTime>
+  <RinsingTime>0</RinsingTime>
+  <DryingTime>10</DryingTime>
+  <WashingRPM>1000</WashingRPM>
+  <RinsingRPM>0</RinsingRPM>
+  <DryingRPM>1500</DryingRPM>
+  <WashingStroke>0</WashingStroke>
+  <ExitAngle>0</ExitAngle>
+  <CHOrder>CH1isFirst</CHOrder>
+  <IsSubIndexAndNormalDisEnable>true</IsSubIndexAndNormalDisEnable>
+  <SIAlignType>Normal</SIAlignType>
+  <UVIrraddiation>500</UVIrraddiation>
+  <UVTime>60</UVTime>
+  <UVN2>false</UVN2>
+  <IsGeneralCutWater>false</IsGeneralCutWater>
+  <IsGeneralCutWash>false</IsGeneralCutWash>
+  <Sub_CTIsEnable>false</Sub_CTIsEnable>
+  <EdgeEnable>false</EdgeEnable>
+</RecipeProgramInfoItem>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<BladeAndCameraOffsetParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <MainAxis>Z1</MainAxis>
+    <Z1BladeHeight>0.25</Z1BladeHeight>
+    <Z2BladeHeight>2</Z2BladeHeight>
+    <SpindleRevZ1>30000</SpindleRevZ1>
+    <SpindleRevZ2>30000</SpindleRevZ2>
+    <CutSpeed>50</CutSpeed>
+    <WorkThickness>0.3</WorkThickness>
+    <TapeThickness>0.09</TapeThickness>
+    <IsRuning>false</IsRuning>
+  </Item>
+</BladeAndCameraOffsetParameter>

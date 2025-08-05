@@ -1,0 +1,13 @@
+2023-11-02 16:17:01.581 ; Info ; Caibration ; Algorithm Write: 函数名：GetReal  参数：0 0 
+
+2023-11-02 16:17:01.590 ; Info ; Caibration ; Algorithm Write: 返回：1.6082170944546E-18,-1.77635683940025E-15
+
+2023-11-02 16:29:11.611 ; Info ; Caibration ; Algorithm Write: 函数名：GetReal  参数：0 0 
+2023-11-02 16:29:11.620 ; Info ; Caibration ; Algorithm Write: 返回：1.6082170944546E-18,-1.77635683940025E-15
+
+2023-11-02 16:43:44.981 ; Info ; Caibration ; Algorithm Write: 函数名：GetReal  参数：0 0 
+2023-11-02 16:43:44.989 ; Info ; Caibration ; Algorithm Write: 返回：1.6082170944546E-18,0
+
+2023-11-02 16:46:47.246 ; Info ; Caibration ; Algorithm Write: 函数名：GetReal  参数：0 0 
+2023-11-02 16:46:47.255 ; Info ; Caibration ; Algorithm Write: 返回：1.6082170944546E-18,-1.77635683940025E-15
+

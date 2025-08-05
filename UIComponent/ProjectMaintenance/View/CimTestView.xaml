@@ -1,0 +1,190 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProjectMaintenance.View.CimTestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProjectMaintenance.View"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:mw="http://www.maxwell.com"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="ESemiType" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:ESemiType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Column="1" Content="IP:"/>
+                    <TextBox Grid.Column="3" Text="{Binding CimIp}"/>
+
+                    <Label Grid.Column="5" Content="端口:"/>
+                    <TextBox Grid.Column="7" Text="{Binding CimPort}"/>
+
+                    <Label Grid.Column="9" Content="版本:"/>
+                    <ComboBox Grid.Column="11" Width="120" ItemsSource="{Binding Source={StaticResource ESemiType}}" SelectedValue="{Binding UserDefineParameter.SemiVersion}"/>
+
+                </Grid>
+
+                <Button Grid.Row="1" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="连接" Click="{s:Action BtnCimConnect}"/>
+                <Button Grid.Row="1" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="断开" Click="{s:Action BtnCimDisConnect}"/>
+
+                <Button Grid.Row="3" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="全部上传" Click="{s:Action BtnAllUpLoad}"/>
+                <Button Grid.Row="3" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="全部删除" Click="{s:Action BtnAllDelete}"/>
+                <Button Grid.Row="3" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="配方选择" Click="{s:Action BtnRecipeSelected}"/>
+
+                <Button Grid.Row="5" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="CutStart" Click="{s:Action CutStart}"/>
+                <Button Grid.Row="5" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="CutEnd" Click="{s:Action CutEnd}"/>
+                <Button Grid.Row="5" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="CleanStart" Click="{s:Action CleanStart}"/>
+                <Button Grid.Row="5" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="CleanEnd" Click="{s:Action CleanEnd}"/>
+
+                <Button Grid.Row="7" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="NewCassette" Click="{s:Action NewCassette}"/>
+                <Button Grid.Row="7" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="FullAutoStart" Click="{s:Action FullAutoStart}"/>
+                <Button Grid.Row="7" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="FullAutoEnd" Click="{s:Action FullAutoEnd}"/>
+                <Button Grid.Row="7" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="FullAutoEndPauseStop" Click="{s:Action FullAutoEndPauseStop}"/>
+
+                <Button Grid.Row="9" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="FullAutoRestart" Click="{s:Action FullAutoRestart}"/>
+                <Button Grid.Row="9" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="ProcessStateChange" Click="{s:Action ProcessStateChange}"/>
+                <Button Grid.Row="9" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="KerfCheckStart" Click="{s:Action KerfCheckStart}"/>
+                <Button Grid.Row="9" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="KerfCheckEnd" Click="{s:Action KerfCheckEnd}"/>
+
+                <Button Grid.Row="11" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="StatusChange" Click="{s:Action StatusChange}"/>
+                <Button Grid.Row="11" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="AlignStart" Click="{s:Action AlignEnd}"/>
+                <Button Grid.Row="11" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="AlignEnd" Click="{s:Action AlignEnd}"/>
+                <Button Grid.Row="11" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="InitializeStart" Click="{s:Action InitializeStart}"/>
+
+                <Button Grid.Row="13" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="InitializeEnd" Click="{s:Action InitializeEnd}"/>
+                <Button Grid.Row="13" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="ClearAlarm" Click="{s:Action ClearAlarm}"/>
+                <Button Grid.Row="13" Grid.Column="5" Style="{StaticResource PageButtonStyle}" Content="CasstteUpLoadArrived" Click="{s:Action CasstteStateUpLoadArrived}"/>
+                <Button Grid.Row="13" Grid.Column="7" Style="{StaticResource PageButtonStyle}" Content="CasstteUpLoadRemoved" Click="{s:Action CasstteStateUpLoadRemoved}"/>
+
+                <Button Grid.Row="15" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="SlotStatusReportStart" Click="{s:Action SlotStatusReportStart}"/>
+                <Button Grid.Row="15" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="SlotStatusReportEnd" Click="{s:Action SlotStatusReportEnd}"/>
+
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action Goback}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+    </Grid>
+</UserControl>

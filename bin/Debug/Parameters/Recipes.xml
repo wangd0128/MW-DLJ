@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Recipes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Items>
+    <RecipeItem>
+      <PPID>111YYH</PPID>
+      <Comment />
+      <CreateTime>2024-03-26 13:35:22</CreateTime>
+      <ParentPath />
+    </RecipeItem>
+    <RecipeItem>
+      <PPID>0607</PPID>
+      <Comment />
+      <CreateTime>2024-03-27 10:04:11</CreateTime>
+      <ParentPath />
+    </RecipeItem>
+    <RecipeItem>
+      <PPID>test</PPID>
+      <Comment />
+      <CreateTime>2024-03-28 09:46:38</CreateTime>
+      <ParentPath />
+    </RecipeItem>
+    <RecipeItem>
+      <PPID>2</PPID>
+      <Comment />
+      <CreateTime>2024-04-16 20:01:47</CreateTime>
+      <ParentPath />
+    </RecipeItem>
+    <RecipeItem>
+      <PPID>DRESS</PPID>
+      <Comment />
+      <CreateTime>2024-04-20 10:45:49</CreateTime>
+      <ParentPath />
+    </RecipeItem>
+  </Items>
+  <CurrentRecipeName>0607</CurrentRecipeName>
+</Recipes>

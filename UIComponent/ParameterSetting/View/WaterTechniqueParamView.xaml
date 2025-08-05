@@ -1,0 +1,284 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ParameterSetting.View.WaterTechniqueParamView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ParameterSetting.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d"
+             Unloaded="{s:Action UnloadView}">
+    <UserControl.Resources>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="1" Header="Z1流量设定(L/min)">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="Blade" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5" Text="Shower" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="7" Text="Spray" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+
+                                <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ1}" DecimalPlaces="2" Minimum="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ1LowerLimit}" Maximum="5"/>
+                                <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ1}" DecimalPlaces="2" Minimum="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ1LowerLimit}" Maximum="5"/>
+                                <s:NumberBox Grid.Row="3" Grid.Column="7" Value="{Binding GeneralCuttingWaterParameters.WaterFlowSprayZ1}" DecimalPlaces="2" IsEnabled="False"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="下限设定" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ1LowerLimit}" DecimalPlaces="2" Minimum="{Binding PressureThresholdParam.Z1BladeLowerLimit}" Maximum="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ1}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ1LowerLimit}" DecimalPlaces="2" Minimum="{Binding PressureThresholdParam.Z1ShowerLowerLimit}" Maximum="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ1}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="7" Value="0" DecimalPlaces="2" IsEnabled="False"/>
+
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Grid.Row="3" Header="Z2流量设定(L/min)">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="Blade" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5" Text="Shower" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="7" Text="Spray" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+
+                                <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ2}" DecimalPlaces="2" Minimum="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ2LowerLimit}" Maximum="5"/>
+                                <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ2}" DecimalPlaces="2" Minimum="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ2LowerLimit}" Maximum="5"/>
+                                <s:NumberBox Grid.Row="3" Grid.Column="7" Value="{Binding GeneralCuttingWaterParameters.WaterFlowSprayZ2}" DecimalPlaces="2" IsEnabled="False"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="下限设定" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ2LowerLimit}" DecimalPlaces="2" Minimum="{Binding PressureThresholdParam.Z2BladeLowerLimit}" Maximum="{Binding GeneralCuttingWaterParameters.WaterFlowBladeZ2}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ2LowerLimit}" DecimalPlaces="2" Minimum="{Binding PressureThresholdParam.Z2BladeLowerLimit}" Maximum="{Binding GeneralCuttingWaterParameters.WaterFlowShowerZ2}"/>
+                                <s:NumberBox Grid.Row="5" Grid.Column="7" Value="0" DecimalPlaces="2" IsEnabled="False"/>
+
+                            </Grid>
+                        </GroupBox>
+
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Header="动作设定" Grid.Row="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="切割水" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5" Text="气帘" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="7" Text="水帘" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="待机" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="3" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.Iding_CutWater}"/>
+                                <CheckBox Grid.Row="3" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.Iding_AirCurtain}"/>
+                                <CheckBox Grid.Row="3" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.Iding_WaterCurtain}" IsEnabled="False"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="全自动开始" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="5" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.AutoStart_CutWater}"/>
+                                <CheckBox Grid.Row="5" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.AutoStart_AirCurtain}"/>
+                                <CheckBox Grid.Row="5" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.AutoStart_WaterCurtain}" IsEnabled="False"/>
+
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="对准时" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="7" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.Align_CutWater}"/>
+                                <CheckBox Grid.Row="7" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.Align_AirCurtain}"/>
+                                <CheckBox Grid.Row="7" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.Align_WaterCurtain}"/>
+
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="切割中" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="9" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.Cut_CutWater}" IsEnabled="False"/>
+                                <CheckBox Grid.Row="9" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.Cut_AirCurtain}"/>
+                                <CheckBox Grid.Row="9" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.Cut_WaterCurtain}"/>
+
+                                <TextBlock Grid.Row="11" Grid.Column="1" Text="暂停时" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="11" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.CutPause_CutWater}"/>
+                                <CheckBox Grid.Row="11" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.CutPause_AirCurtain}"/>
+                                <CheckBox Grid.Row="11" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.CutPause_WaterCurtain}"/>
+
+                                <TextBlock Grid.Row="13" Grid.Column="1" Text="刀痕检测时" Style="{StaticResource TextBlockStyle}"/>
+                                <CheckBox Grid.Row="13" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.KerfCheck_CutWater}"/>
+                                <CheckBox Grid.Row="13" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.KerfCheck_AirCurtain}"/>
+                                <CheckBox Grid.Row="13" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.KerfCheck_WaterCurtain}"/>
+
+                                <TextBlock Grid.Row="15" Grid.Column="1" Height="auto" Style="{StaticResource TextBlockStyle}">晶片移动<LineBreak/>工作台->清洗台</TextBlock>
+                                <CheckBox Grid.Row="15" Grid.Column="3" Content="ON" IsChecked="{Binding WaterProcessParameters.ToClean_CutWater}" VerticalAlignment="Top"/>
+                                <CheckBox Grid.Row="15" Grid.Column="5" Content="ON" IsChecked="{Binding WaterProcessParameters.ToClean_AirCurtain}" VerticalAlignment="Top"/>
+                                <CheckBox Grid.Row="15" Grid.Column="7" Content="ON" IsChecked="{Binding WaterProcessParameters.ToClean_WaterCurtain}" VerticalAlignment="Top"/>
+
+
+                            </Grid>
+                        </GroupBox>
+
+                    </Grid>
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Content="动作角度参数" TopLeftContent="F1" Style="{StaticResource BottomButtonStyle}" Click="{s:Action ActionAngleParamCmd}" IconGeometry="{StaticResource FunctionSelectionF1Geometry}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Content="信号灯参数" TopLeftContent="F2" Style="{StaticResource BottomButtonStyle}" Click="{s:Action SignalLampParamCmd}" IconGeometry="{StaticResource FunctionSelectionF2Geometry}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Content="清洗参数" TopLeftContent="F9" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF9Geometry}" Click="{s:Action GeneralCleaningParamCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Content="选配功能" TopLeftContent="F10" Style="{StaticResource BottomButtonStyle}" Click="{s:Action OptionalFunctionCmd}" IconGeometry="{StaticResource FunctionSelectionF10Geometry}" />
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManualOperation.Controls.CuttingLineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManualOperation.Controls"
+             xmlns:semiControl="clr-namespace:Maxwell.SemiFramework.Controls.Control;assembly=Maxwell.SemiFramework.Controls"
+             mc:Ignorable="d" >
+    <Grid Background="#EAEDF2">
+        <semiControl:SDCCutLinesControl x:Name="SDCCutLinesControl" LineColorBeforeCut ="#AFB9C3"  LineColorInZ2Cut="#0FB62A" LineColorInZ2CutAfter="Green" LineColorInCut="Blue"  LineColorAfterCut="#96d27a" WordColor="#448ec9" 
+            IsLineMessageVisible="true" IsCutByAscending="{Binding IsCutByAscending}" CurrentChannelType="{Binding ProcessTempData.CurrentChannel}"  IsUseZ1="{Binding IsUseZ1}" IsUseZ2="{Binding IsUseZ2}"                                     
+            WaferLines="{Binding WaferLineList}" CurrentOrder="{Binding CutLineOrder}" CurrentCutProgress="{Binding CurrentCutProgress}"/>
+    </Grid>
+</UserControl>

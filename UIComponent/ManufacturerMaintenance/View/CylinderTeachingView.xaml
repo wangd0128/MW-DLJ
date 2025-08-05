@@ -1,0 +1,180 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManufacturerMaintenance.View.CylinderTeachingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManufacturerMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <uiHelper:BoolReverseConverter x:Key="BoolReverseConverter"/>
+    </UserControl.Resources>
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                
+                <DataGrid Grid.Row="1" Grid.Column="1" ItemsSource="{Binding CylinderParameterItemList}"  SelectedItem="{Binding SelectedItem}" CanUserResizeRows="True" AutoGenerateColumns="False" CanUserSortColumns="False">
+                    <DataGrid.RowHeight >40</DataGrid.RowHeight>
+                    <DataGrid.Columns  >
+                        <DataGridTextColumn Header="Name" Width="120" Binding="{Binding Path=Name}"  IsReadOnly="True" />
+                        <DataGridTemplateColumn  Header="气缸ON" Width="120">
+                            <DataGridTemplateColumn.CellTemplate >
+                                <DataTemplate >
+                                    <Button Margin="0,3" Height="33" Width="80" Style="{StaticResource PageButtonStyle}" IsEnabled="{Binding CylinderIsOpen,Mode=OneWay,Converter={StaticResource BoolReverseConverter}}" Command="{Binding DataContext.BtnOnCommand,RelativeSource={RelativeSource AncestorType=local:CylinderTeachingView}}" CommandParameter="{Binding DataContext.SelectedItem,RelativeSource={RelativeSource AncestorType=local:CylinderTeachingView}}">
+                                        <StackPanel Orientation="Horizontal" >
+                                            <Label Content="ON"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="下限" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CylinderOnLowLimit}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <s:IntNumberBox Width="90" Value="{Binding CylinderOnLowLimit}" Minimum="0" Maximum="{Binding CylinderOnHighLimit}" HorizontalContentAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="当前耗时(ms)" Width="*" Binding="{Binding Path=CurrentOnTime}" IsReadOnly="True" />
+                        <DataGridTemplateColumn Header="上限" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CylinderOnHighLimit}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <s:IntNumberBox Width="90" Value="{Binding CylinderOnHighLimit}" Minimum="{Binding CylinderOnLowLimit}" Maximum="100000" HorizontalContentAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn  Header="气缸OFF" Width="120">
+                            <DataGridTemplateColumn.CellTemplate >
+                                <DataTemplate>
+                                    <Button  Margin="0,3" Height="33" Width="80" Style="{StaticResource PageButtonStyle}" IsEnabled="{Binding CylinderIsOpen,Mode=OneWay}" Command="{Binding DataContext.BtnOffCommand,RelativeSource={RelativeSource AncestorType=local:CylinderTeachingView}}" CommandParameter="{Binding DataContext.SelectedItem,RelativeSource={RelativeSource AncestorType=local:CylinderTeachingView}}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <!--<mwControls:StatusLight Status="{Binding DataContext.IsOff,RelativeSource={RelativeSource AncestorType=local:CylinderTeachingView}, Converter={StaticResource BoolConverterEllipse}}"/>-->
+                                            <Label Content="OFF"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="下限" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CylinderOffLowLimit}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <s:IntNumberBox Width="90" Value="{Binding CylinderOffLowLimit}" Minimum="0" Maximum="{Binding CylinderOffHighLimit}" HorizontalContentAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="当前耗时(ms)" Width="*" Binding="{Binding Path=CurrentOffTime}" IsReadOnly="True" />
+                        <DataGridTemplateColumn Header="上限" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CylinderOffHighLimit}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <s:IntNumberBox Width="90" Value="{Binding CylinderOffHighLimit}" Minimum="{Binding CylinderOffLowLimit}" Maximum="100000" HorizontalContentAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" Content="Z轴重复定位" TopLeftContent="F1" Click="{s:Action ZAxisRepeatedPositionCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

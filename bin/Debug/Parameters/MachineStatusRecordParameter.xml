@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<MachineStatusRecordParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MachineStatusItem>
+    <IsProcessPauce>false</IsProcessPauce>
+    <IsProcessAlarm>false</IsProcessAlarm>
+    <IsProcessIdle>false</IsProcessIdle>
+    <IdleTimeSpan>0</IdleTimeSpan>
+    <AlarmTimeSpan>0</AlarmTimeSpan>
+  </MachineStatusItem>
+</MachineStatusRecordParameter>

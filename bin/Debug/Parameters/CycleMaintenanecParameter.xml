@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<CycleMaintenanecParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ConsumablesManitenancItem>
+    <ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] CHECK ******</Item>
+        <Recommend>7</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>0</Index>
+      </ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] REPLACE ******</Item>
+        <Recommend>60</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>1</Index>
+      </ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] GREASR ******</Item>
+        <Recommend>180</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>2</Index>
+      </ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] CLEAN ******</Item>
+        <Recommend>365</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>3</Index>
+      </ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] POWER ******</Item>
+        <Recommend>1000</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>4</Index>
+      </ConsumablesManitenanceeListItem>
+      <ConsumablesManitenanceeListItem>
+        <Item>[USER] REPLACE ******</Item>
+        <Recommend>365</Recommend>
+        <Setdays>30</Setdays>
+        <PreviousTime1>0001-01-01T00:00:00</PreviousTime1>
+        <PreviousTime2>0001-01-01T00:00:00</PreviousTime2>
+        <Passeddays>30</Passeddays>
+        <Index>5</Index>
+      </ConsumablesManitenanceeListItem>
+    </ConsumablesManitenanceeListItem>
+  </ConsumablesManitenancItem>
+  <LiquidMedicineManageItem>
+    <CapacityOfLiquidMedicine>0</CapacityOfLiquidMedicine>
+    <WarningOfLiquidMedicine>0</WarningOfLiquidMedicine>
+    <SurplusOfLiquidMedicine>0</SurplusOfLiquidMedicine>
+  </LiquidMedicineManageItem>
+</CycleMaintenanecParameter>

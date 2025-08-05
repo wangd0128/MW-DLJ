@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SDCSizeChangeParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CurrentFrame>
+    <FrameName>12inch-13</FrameName>
+    <Floor>13</Floor>
+    <ProdectFloorDistance>10</ProdectFloorDistance>
+    <ProdectFirstFloorLoadLocation>39.15</ProdectFirstFloorLoadLocation>
+    <ProdectFirstFloorCheckLocation>9.85</ProdectFirstFloorCheckLocation>
+    <WaferSize>Inch_12</WaferSize>
+  </CurrentFrame>
+  <FrameSizeItems>
+	<FrameSizeItem>
+	    <FrameName>12inch-13</FrameName>
+    <Floor>13</Floor>
+    <ProdectFloorDistance>10</ProdectFloorDistance>
+    <ProdectFirstFloorLoadLocation>39.15</ProdectFirstFloorLoadLocation>
+    <ProdectFirstFloorCheckLocation>9.85</ProdectFirstFloorCheckLocation>
+    <WaferSize>Inch_12</WaferSize>
+	</FrameSizeItem>
+  </FrameSizeItems>
+</SDCSizeChangeParameter>

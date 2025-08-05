@@ -1,0 +1,232 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManufacturerMaintenance.View.BBDTestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManufacturerMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:bbd="clr-namespace:MXSDC2023.Device.BBD"
+             mc:Ignorable="d" Unloaded="{s:Action ViewUnload}">
+    <UserControl.Resources>
+        <local:EnumToChecked x:Key="enumToChk"/>
+        <local:EnumToString x:Key="enumToString"/>
+        <Style TargetType="Button" BasedOn="{StaticResource PageButtonStyle}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+
+                <GroupBox Grid.Row="1" Grid.Column="1" Header="配置与操作">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="0"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Row="1" Grid.Column="3" Content="重启控制器" Click="{s:Action BtnResetConnectedClick}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="工作模式" Style="{StaticResource TextBlockStyle}"/>
+                        <RadioButton Grid.Row="3" Grid.Column="3" Content="调试模式" IsChecked="{Binding BBDDevice.Model,Mode=OneWay,Converter={StaticResource enumToChk},ConverterParameter={x:Static bbd:WorkModel.Debug}}" GroupName="WorkModel" Checked="{s:Action BtnDebugModelClick}"/>
+                        <RadioButton Grid.Row="3" Grid.Column="7" Content="工作模式" IsChecked="{Binding BBDDevice.Model,Mode=OneWay,Converter={StaticResource enumToChk},ConverterParameter={x:Static bbd:WorkModel.Enable}}" GroupName="WorkModel" Checked="{s:Action BtnWorkModelClick}"/>
+                        <RadioButton Grid.Row="3" Grid.Column="9" Content="低功耗模式" Visibility="Hidden" IsChecked="{Binding BBDDevice.Model,Mode=TwoWay,Converter={StaticResource enumToChk},ConverterParameter={x:Static bbd:WorkModel.Low_Power}}" GroupName="WorkModel" Checked="{s:Action BtnLowPModelClick}"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="输出模式" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="3" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}" Text="{Binding BBDDevice.ResetModel,Mode=OneWay, Converter={StaticResource enumToString}}" />
+                        <Button Grid.Row="5" Grid.Column="7" Content="切换输出模式" Click="{s:Action BtnSwitchOutputModel}"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="Z1总磨耗阈值" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding BBDDevice.Sensor1State.WearThreshoid,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Minimum="0" Maximum="110"/>
+                        <TextBlock Grid.Row="7" Grid.Column="5" Text="%" Style="{StaticResource TextBlockStyle}"/>
+
+                        <Grid Grid.Row="7" Grid.Column="7" Grid.ColumnSpan="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" Text="Z2总磨耗阈值" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Column="3" Value="{Binding BBDDevice.Sensor2State.WearThreshoid,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Minimum="0" Maximum="110"/>
+                            <TextBlock Grid.Column="5" Text="%" Style="{StaticResource TextBlockStyle}"/>
+                        </Grid>
+
+                        
+
+                        <Button Grid.Row="7" Grid.Column="13" Content="写入" Click="{s:Action BtnWriteParaClick}"/>
+                        <Button Grid.Row="7" Grid.Column="15" Content="读取" Click="{s:Action BtnReadParaClick}"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="1" Text="操作" Style="{StaticResource TextBlockStyle}"/>
+                        <Button Grid.Row="9" Grid.Column="3" Content="Z1自动示教" Click="{s:Action BtnZ1AutoCalibClick}"/>
+                        <Button Grid.Row="9" Grid.Column="7" Content="Z2自动示教" Click="{s:Action BtnZ2AutoCalibClick}"/>
+                        <Button Grid.Row="9" Grid.Column="9" Content="报警复位" Click="{s:Action BtnAutoLockResetClick}"/>
+                        <Grid Grid.Row="11" Grid.Column="3" Grid.RowSpan="3" Grid.ColumnSpan="11">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition Height="10"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="1" Style="{StaticResource TextBlockStyle}">自动示教Tip</TextBlock>
+                            <TextBlock Grid.Row="2" Style="{StaticResource TextBlockStyle}">1.请确认水汽是否清理。</TextBlock>
+                            <TextBlock Grid.Row="3" Style="{StaticResource TextBlockStyle}">2.刀架已开后，光量值稳定在范围95~110%属于正常范围，可以不进行示教</TextBlock>
+                        </Grid>
+                    </Grid>
+                </GroupBox>
+                <GroupBox Grid.Row="3" Grid.Column="1" Header="状态">
+                    <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Z1光量值" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding Z1Value,Mode=OneWay,StringFormat=F3}" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="5" Text="Z2光量值" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="7" Text="{Binding Z2Value,Mode=OneWay,StringFormat=F3}" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Z1检测结果" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="3" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}" Text="{Binding BBDDevice.Sensor1State.State,Mode=OneWay, Converter={StaticResource enumToString}}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="5" Text="Z2检测结果" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="7" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}" Text="{Binding BBDDevice.Sensor2State.State,Mode=OneWay, Converter={StaticResource enumToString}}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Z1开水前补偿" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="3" Maximum="15" Minimum="-15" Value="{Binding BBDZ1Offset,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="5" Text="Z2开水前补偿" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="7" Maximum="15" Minimum="-15" Value="{Binding BBDZ2Offset,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" Content="扭力设定" TopLeftContent="F1" Click="{s:Action TorqueSettingCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" Content="选配功能" TopLeftContent="F3" Click="{s:Action OptionalFunctionCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnSave}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

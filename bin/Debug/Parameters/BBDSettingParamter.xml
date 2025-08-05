@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BBDSettingParamter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Z1Sensor>
+      <LightOffset>0</LightOffset>
+    </Z1Sensor>
+    <Z2Sensor>
+      <LightOffset>0</LightOffset>
+    </Z2Sensor>
+  </Item>
+</BBDSettingParamter>

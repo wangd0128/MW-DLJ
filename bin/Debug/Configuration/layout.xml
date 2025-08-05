@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Layout Version="1.0.0.211015" MachineId="123456789" WindowHeight="1024" WindowWidth="1280" LogoPath="/MaxwellFramework;component/Resources/logo1.png">
+  <Header Title="SDC1C">
+    <HeaderItem Id="EMO"/>
+    <HeaderItem Id="ShowAlarms" Target="AlarmClickEvent"/>
+  </Header>
+  <Body>	 
+	  <Pages>
+		  <Page Name="主页" Target="Home" LangName="Home" DisabledState="SemiRun;MaintanceRun"  UserRightId="PageHome" />
+
+		  <Page Target="AlarmAnalysis" LangName="AlarmAnalysis" />
+		  <Page Target="LoggerTitle" LangName="LoggerTitle"/>
+
+		  <!--全自动切割-->
+		  <Page Target="AutoCutStandByView" LangName="AutoCutStandByView" />
+		  <Page Target="WaferBoxCondition" LangName="WaferBoxCondition"/>
+		  <Page Target="AutoCutStartUpView" LangName="AutoCutStartUpView"/>
+		  <Page Target="FullAutoStatusView" LangName="FullAutoStatusView"/>
+		  <Page Target="AbortFullAutoProcessView" LangName="AbortFullAutoProcessView"/>
+
+		  <!--手动操作-->
+		  <Page Target="ManualOperationHome" LangName="ManualOperationHome"/>
+		  <Page Target="ManualAlignment" LangName="ManualAlignment"/>
+		  <Page Target="AutoCutting" LangName="AutoCutting"/>
+		  <Page Target="CuttingStatus" LangName="CuttingStatus"/>
+		  <Page Target="CuttingStatus2" LangName="CuttingStatus2"/>
+		  <Page Target="PauseCalibration" LangName="PauseCalibration"/>
+		  <Page Target="PauseCalibration2" LangName="PauseCalibration2"/>
+		  <Page Target="SemiAutoCutting" LangName="SemiAutoCutting"/>
+		  <Page Target="UnidirectionalAlignment" LangName="UnidirectionalAlignment"/>
+		  <Page Target="AutoAlignVisionView" LangName="AutoAlignVisionView"/>
+		  <Page Target="AlignVertifyVision" LangName="AlignVertifyVision"/>
+
+		  <!--切割参数-->
+		  <Page Name="切割参数列表" Target="Recipe" LangName="PageRecipe" DisabledState="Run;SemiRun;MaintanceRun;ManualRun;Pause" UserRightId="PageParamSetting"/>
+		  <Page Target="RecipeDelete" LangName="RecipeDelete"/>
+		  <Page Name="切割参数" Target="RecipeInfo" LangName="RecipeInfo"/>
+		  <Page Name="切割参数2" Target="RecipeInfo2" LangName="RecipeInfo2"/>
+		  <Page Name="对准参数" Target="SemiAlignParaRecipe" LangName="SemiAlignParaRecipe"/>
+		  <Page Name="清洗/搬运参数" Target="CleaningParameter" LangName="CleaningParameter"/>
+		  <Page Name="Sub_Index" Target="Sub_Index" LangName="Sub_Index"/>
+		  <Page Name="预切割" Target="PreCutParam" LangName="PreCutParam"/>
+		  <Page Name="刀痕检测参数" Target="KerfCheck" LangName="KerfCheck"/>
+		  <Page Name="刀痕检测参数2" Target="KerfCheck2" LangName="KerfCheck2"/>
+		  <Page Name="镭痕检测" Target="LGKerfCheck" LangName="LGKerfCheck"/>
+		  
+		  <!--刀片维护-->
+		  <Page Target="BladeMaintenanceHome" LangName="BladeMaintenanceHome" />
+		  <Page Target="BladeReplacementMaintance" LangName="SDCPageBladeReplacementMaintance" />
+		  <Page Target="BladeBBDMaintance" LangName="BladeBBDMaintance"/>
+		  <Page Target="BladeSelectionMaintance" LangName="SDCPageBladeSelectionMaintance"/>
+		  <Page Target="BladeAltimetryMaintance" LangName="SDCPageBladeAltimetryMaintance"/>
+		  <Page Target="BladeNonContactAltimetryMaintance" LangName="SDCPageBladeNonContactAltimetryMaintance"/>
+		  <Page Target="BladeContactAltimetryMaintance" LangName="SDCPageBladeContactAltimetryMaintance"/>
+		  <Page Target="BladeSensorAltimetryMaintance" LangName="SDCPageBladeSensorAltimetryMaintance"/>
+		  <Page Target="BladeSharpeningAltimetryMaintance" LangName="SDCPageBladeSharpeningAltimetryMaintance"/>
+		  <Page Target="ManualOperationView" LangName="SDCPageManualOperation" />
+		  <Page Target="BladeSharpeningProgramListMaintance" LangName="SDCPageBladeSharpeningProgramListMaintance"/>
+		  <Page Target="BladeSharpeningProgramMaintance" LangName="SDCPageBladeSharpeningProgramMaintance"/>
+		  <Page Target="BladeSharpeningProgramStart" LangName="SDCPageBladeSharpeningProgramStart"/>
+		  <Page Target="BladeSharpeningProgramPauseAlign" LangName="SDCPageBladeSharpeningProgramPauseAlign"/>
+		  <Page Target="BaselineCalibration" LangName="SDCBaselineCalibration"/>
+		  <Page Target="BaselineCalibrationStart" LangName="BaselineCalibrationStart"/>
+		  <Page Target="SheetBaselineCalibration" LangName="SDCSheetBaselineCalibration"/>
+		  <Page Target="SheetBaselineCalibrationStart" LangName="SheetBaselineCalibrationStart"/>
+		  <Page Target="BladeInfo" LangName="SDCBladeInfo"/>
+		  <Page Target="HeightMeasureParam" LangName="HeightMeasureParam"/>
+		  <Page Target="NCSCleaning" LangName="SDCNCSCleaning"/>
+		  
+		  
+
+		  <!--参数维护-->
+		  <Page Target="ParameterSettingHome" LangName="ParameterSettingHome"/>
+		  <Page Target="FunctionSelection" LangName="FunctionSelection"/>
+		  <Page Target="ActionAngleParam" LangName="ActionAngleParam"/>
+		  <Page Target="SignalLampParam" LangName="SignalLampParam"/>
+		  <Page Target="WaterTechniqueParam" LangName="WaterTechniqueParam"/>
+		  <Page Target="GeneralCleaningParam" LangName="GeneralCleaningParam"/>
+		  <Page Target="OptionalFunction" LangName="OptionalFunction"/>
+		  <Page Target="UserSetting" LangName="UserSetting"/>
+		  <Page Target="UserSetting2" LangName="UserSetting2"/>
+		  <Page Target="UserSetting3" LangName="UserSetting3"/>
+		  <Page Target="PreCutList" LangName="PreCutList"/>
+		  <Page Target="ManualMeasurement" LangName="SDCManualMeasurement"/>
+		  <Page Target="UserRight" LangName="UserRight"/>
+		  <Page Target="UserRightDirectory" LangName="UserRightDirectory"/>
+		  <Page Target="UserRightFunction" LangName="UserRightFunction"/>
+		  
+		  <!--设备维护-->
+		  <Page Target="EquipmentMaintenanceHome" LangName="EquipmentMaintenanceHome"/>
+		  <Page Target="CassetteParam" LangName="CassetteParam"/>
+		  <Page Target="SizeSwitch" LangName="SizeSwitch"/>
+		  <Page Target="FocusMaintenance" LangName="FocusMaintenance"/>
+		  <Page Target="AxisPosition" LangName="AxisPosition"/>
+		  <Page Target="AxisVelocity" LangName="AxisVelocity"/>
+		  <Page Target="PressureThreshold" LangName="PressureThreshold"/>
+		  <Page Target="TemperatureThreshold" LangName="TemperatureThreshold"/>
+		  <Page Target="WaterDischarge" LangName="WaterDischarge"/>
+		  <Page Target="CameraCalib" LangName="SDCCameraCalib"/>
+		  <Page Target="LightController" LangName="LightController"/>
+		  <Page Target="SharpeningTableReplace" LangName="SharpeningTableReplace"/>
+		  
+		  <!--工程维护-->
+		  <Page Target="ProjectMaintenanceHome" LangName="ProjectMaintenanceHome"/>
+		  <Page Target="IOMaintance" LangName="IOMaintance"/>
+		  <Page Target="AxisOperation" LangName="AxisOperation"/>
+		  <Page Target="EndFaceRepairList" LangName="EndFaceRepairList"/>
+		  <Page Target="EndFaceRepair" LangName="EndFaceRepair"/>
+		  <Page Target="RepairStatus" LangName="RepairStatus"/>
+		  <Page Target="CimTest" LangName="CimTest"/>
+		  <Page Target="IOStatus" LangName="IOStatus"/>
+		  <Page Target="EquipmentParam" LangName="EquipmentParam"/>
+		  <Page Target="EquipmentParam2" LangName="EquipmentParam2"/>
+		  <Page Target="EquipmentParam3" LangName="EquipmentParam3"/>
+		  <Page Target="ParamThresholdSetting" LangName="ParamThresholdSetting"/>
+		  
+		  <!--制造商维护-->
+		  <Page Target="ManufacturerMaintenanceHome" LangName="ManufacturerMaintenanceHome"/>
+		  <Page Target="AxisParamSetting" LangName="AxisParamSetting"/>
+		  <Page Target="LaserInterferometer" LangName="LaserInterferometer"/>
+		  <Page Target="AxisPositionCorrection" LangName="AxisPositionCorrection"/>
+		  <Page Target="TorqueSetting" LangName="TorqueSetting"/>
+		  <Page Target="BBDTest" LangName="BBDTest"/>
+		  <Page Target="ManufacturerMaintenanceOptionalFunction" LangName="ManufacturerMaintenanceOptionalFunction"/>
+		  <Page Target="ZAxisRepeatedPosition" LangName="ZAxisRepeatedPosition"/>
+		  <Page Target="CylinderTeaching" LangName="CylinderTeaching"/>
+      
+		  <!--行业平台-->
+		  <Page Target="SemiFrameStepMeasureView" LangName="SemiFrameStepMeasureView"/>
+		  <Page Target="SemiFrameLowAngleAlignTeachView" LangName="SemiFrameLowAngleAlignTeachView"/>
+		  <Page Target="SemiFrameHighAngleAlignTeachView" LangName="SemiFrameHighAngleAlignTeachView"/>
+		  <Page Target="SemiFrameStreetAlignTeachView" LangName="SemiFrameStreetAlignTeachView"/>
+		  <Page Target="SemiFrameAutoFocus" LangName="SemiFrameAutoFocus"/>
+		  <Page Target="SemiFrameTargetWindowAdjust" LangName="SemiFrameTargetWindowAdjust"/>
+		  <Page Target="SemiFrameVisionConfig" LangName="SemiFrameVisionConfig"/>
+		  <Page Target="SemiAlignParaRecipe" LangName="SemiAlignParaRecipe"/>
+		  <Page Target="SemiThicknessMeasure" LangName="SemiThicknessMeasure"/>
+		  <Page Target="AbortAlignProcessView" LangName="AbortAlignProcessView"/>
+
+		  <!--报警处理界面-->
+		  <Page Target="AlignAlarmHandler" LangName="AlignAlarmHandler"/>
+		  <Page Target="CassetteAlarmHandler" LangName="CassetteAlarmHandler"/>
+		  <Page Target="CleanAlarmHandler" LangName="CleanAlarmHandler"/>
+		  <Page Target="HeightGaugeAlarmHandler" LangName="HeightGaugeAlarmHandler"/>
+		  <Page Target="KerfCheckAlarmHandler" LangName="KerfCheckAlarmHandler"/>
+		  <Page Target="LoadBeforeAlarmHandler" LangName="LoadBeforeAlarmHandler"/>
+		  <Page Target="TransportAlarmHander" LangName="TransportAlarmHander"/>
+		  <Page Target="UVAlarmHandler" LangName="UVAlarmHandler"/>
+		  <Page Target="BladeBreakageHandle" LangName="BladeBreakageHandle"/>
+		  <Page Target="SharpenAlarmHandle" LangName="SharpenAlarmHandle"/>
+		  <Page Target="BladeExpiredHandle" LangName="BladeExpiredHandle"/>
+		  <Page Target="WaferInspectionAlarmHandle" LangName="WaferInspectionAlarmHandle"/>
+		  <Page Target="PushAlarmHandler" LangName="PushAlarmHandler"/>
+		  <Page Target="BarcodeScanAlarmHandler" LangName="BarcodeScanAlarmHandler"/>
+		  <Page Target="LoadBeforeAlarmHandler" LangName="LoadBeforeAlarmHandler"/>
+
+		  <!--暂停页面-->
+		  <Page Target="CutPauseView" LangName="CutPauseView"/>
+		  <Page Target="CutPause2View" LangName="CutPause2View"/>
+		  <Page Target="PauseKerfParameter1View" LangName="PauseKerfParameter1View"/>
+		  <Page Target="PauseKerfParameter2View" LangName="PauseKerfParameter2View"/>
+		  <Page Target="PauseKerfParameter3View" LangName="PauseKerfParameter3View"/>
+	  </Pages>
+	<LeftToolBox Target="LeftToolBox"/>
+    <ToolBox Target="ToolBox"/>
+  </Body>
+  <Footer Target="Footer" />
+</Layout>

@@ -1,0 +1,140 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.SheetBaselineCalibrationStartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:controls="http://www.maxwell.com/controls"
+             mc:Ignorable="d" d:DesignHeight="830" d:DesignWidth="1200" Unloaded="{s:Action ViewUnload}">
+    <UserControl.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="GroupBox" BasedOn="{StaticResource BaseStyle}">
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding EnablePage, Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <!--顶部控制-->
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0">
+                <ContentControl s:View.Model="{Binding CameraVision}" VerticalAlignment="Top" Margin="0 55 0 0"/>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="基准线校准" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="基准线宽度" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBox Grid.Row="5" Grid.Column="1" VerticalContentAlignment="Center" HorizontalContentAlignment="Right" Text="{Binding  BaseLineHelper.BaseLineWidth,StringFormat=F3, Mode=OneWay}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="3" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                    </Grid>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Background="#6734ff" Click="{s:Action BtnSaveClick}" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Content="基准线缩小" TopLeftContent="F4" IconGeometry="{StaticResource UnidirectionalAlignmentViewF4Geometry}" Style="{StaticResource BottomButtonStyle}" PreviewMouseDown="{s:Action ReduceBaseLineStart}" PreviewMouseUp="{s:Action StopAdBaseLineMouseUp}" MouseLeave="{s:Action StopAdBaseLineMouseLeave}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Content="光量" TopLeftContent="F7" IconGeometry="{StaticResource ManualAlignmentViewF7Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action LightAdjustmentCmd}">
+                    <s:IconButton.InputBindings>
+                        <KeyBinding Key="F7" Command="{Binding Path=YourCommand}" CommandParameter="{Binding ElementName=YourButton}"/>
+                    </s:IconButton.InputBindings>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Content="对焦" TopLeftContent="F8" IconGeometry="{StaticResource ManualAlignmentViewF8Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action FocusAdjustmentCmd}" IsNeedRedMark="True">
+                    <s:IconButton.InputBindings>
+                        <KeyBinding Key="F8" Command="{Binding Path=YourCommand}" CommandParameter="{Binding ElementName=YourButton}"/>
+                    </s:IconButton.InputBindings>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Content="基准线扩大" TopLeftContent="F9" IconGeometry="{StaticResource UnidirectionalAlignmentViewF9Geometry}" Style="{StaticResource BottomButtonStyle}" PreviewMouseDown="{s:Action IncreaseBaseLineStart}" PreviewMouseUp="{s:Action StopAdBaseLineMouseUp}" MouseLeave="{s:Action StopAdBaseLineMouseLeave}">
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Content="倍率切换" TopLeftContent="F10" IconGeometry="{StaticResource CutPause2ViewF10Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnCameraChangeClick}" IsNeedRedMark="True">
+                    <s:IconButton.InputBindings>
+                        <KeyBinding Key="F10" Command="{Binding Path=YourCommand}" CommandParameter="{Binding ElementName=YourButton}"/>
+                    </s:IconButton.InputBindings>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

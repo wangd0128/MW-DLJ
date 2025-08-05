@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProcessOperationStatus xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <RuntimeSettingItem>
+    <IsNeedTableSizeCheck>false</IsNeedTableSizeCheck>
+    <IsNeedSensorSetupZ1>false</IsNeedSensorSetupZ1>
+    <IsNeedSensorSetupZ2>false</IsNeedSensorSetupZ2>
+    <IsNeedSubCTSetupZ1>false</IsNeedSubCTSetupZ1>
+    <IsNeedSubCTSetupZ2>false</IsNeedSubCTSetupZ2>
+    <IsNeedPreCut>false</IsNeedPreCut>
+    <ProcessedCount>0</ProcessedCount>
+    <IsSoftEMOTriggered>false</IsSoftEMOTriggered>
+  </RuntimeSettingItem>
+</ProcessOperationStatus>

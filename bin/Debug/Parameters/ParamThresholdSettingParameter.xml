@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParamThresholdSettingParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <TapeThicknessMax>12</TapeThicknessMax>
+    <TapeThicknessMin>0</TapeThicknessMin>
+    <BladeHeightMax>12</BladeHeightMax>
+    <BladeHeightMin>0.01</BladeHeightMin>
+    <Z2ShortCutSpeedMax>100</Z2ShortCutSpeedMax>
+    <Z2ShortCutSpeedMin>0.1</Z2ShortCutSpeedMin>
+    <Z2ShortCutDepthMax>1</Z2ShortCutDepthMax>
+    <Z2ShortCutDepthMin>0.001</Z2ShortCutDepthMin>
+    <Z2ShortCutLengthMax>100</Z2ShortCutLengthMax>
+    <Z2ShortCutLengthMin>0.1</Z2ShortCutLengthMin>
+  </Item>
+</ParamThresholdSettingParameter>

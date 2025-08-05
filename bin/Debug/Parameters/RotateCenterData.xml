@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<RotateCenterData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <StartDeg xsi:nil="true" />
+  <DegSpace xsi:nil="true" />
+  <AxisPoint1X xsi:nil="true" />
+  <AxisPoint1Y xsi:nil="true" />
+  <PixPoint1X xsi:nil="true" />
+  <PixPoint1Y xsi:nil="true" />
+  <PixPoint2X xsi:nil="true" />
+  <PixPoint2Y xsi:nil="true" />
+  <PixPoint3X xsi:nil="true" />
+  <PixPoint3Y xsi:nil="true" />
+  <PixPoint4X xsi:nil="true" />
+  <PixPoint4Y xsi:nil="true" />
+  <PixPoint5X xsi:nil="true" />
+  <PixPoint5Y xsi:nil="true" />
+  <AxisPoint2X xsi:nil="true" />
+  <AxisPoint2Y xsi:nil="true" />
+  <AxisPoint3X xsi:nil="true" />
+  <AxisPoint3Y xsi:nil="true" />
+  <AxisPoint4X xsi:nil="true" />
+  <AxisPoint4Y xsi:nil="true" />
+  <AxisPoint5X xsi:nil="true" />
+  <AxisPoint5Y xsi:nil="true" />
+  <RotateCenterX xsi:nil="true" />
+  <RotateCenterY xsi:nil="true" />
+  <VerifyRotateDeg xsi:nil="true" />
+</RotateCenterData>

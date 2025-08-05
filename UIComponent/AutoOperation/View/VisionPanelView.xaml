@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.AutoOperation.View.VisionPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.AutoOperation.View"
+             xmlns:mwControls ="http://www.maxwell-gp.com/"
+             xmlns:controls ="http://www.maxwell.com/controls"
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.AutoOperation.ViewModel"
+             d:DataContext="{d:DesignInstance Type=viewmodel:VisionPanelViewModel}"
+             mc:Ignorable="d" 
+             Height="500" Width="535"
+             d:DesignHeight="505" d:DesignWidth="580" Unloaded="{mwControls:Action VisionPanelView_Unloaded}">
+    <UserControl.Resources>
+        <mwControls:BoolToVisibilityConverter x:Key="BoolConverter"  TrueVisibility="Visible" FalseVisibility="Hidden"/>
+        <mwControls:BoolToVisibilityConverter x:Key="BoolConverter1" TrueVisibility="Collapsed"  FalseVisibility="Visible" />
+    </UserControl.Resources>
+    <Border BorderBrush="LightGray" BorderThickness="0">
+        <Grid >
+            <Grid Grid.Row="0" Name="VisionGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Name="gridQ1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <controls:DesignPanel x:Name="Demo" FillColor="{Binding CCD_L_LocationRes.FillColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Source="{Binding CCD_L_LocationRes.Image,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="0" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CCD_L_LocationRes.DisplayItems,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                    <controls:DesignPanel FillColor="{Binding CH1AngleFineAdjustResult1.FillColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Source="{Binding CH1AngleFineAdjustResult1.Image,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CH1AngleFineAdjustResult1.DisplayItems,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                    <controls:DesignPanel FillColor="#4Fc843" Grid.Row="1" Grid.Column="0" Visibility="Visible" Margin="1" IsImagePix="Collapsed"/>
+                    <controls:DesignPanel FillColor="{Binding CH2AngleFineAdjustResult1.FillColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Source="{Binding CH2AngleFineAdjustResult1.Image,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="1" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CH2AngleFineAdjustResult1.DisplayItems,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Grid Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Visibility="{Binding Z2CheckVisible}">
+                        <controls:DesignPanel FillColor="#4Fc843" Source="{Binding Z2TResultImage}" RenderOptions.BitmapScalingMode="HighQuality"  Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2"  Margin="1" IsImagePix="Collapsed" Items="{Binding Z2TResultItems}"/>
+                    </Grid>
+                </Grid>
+                
+                <Grid Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" Grid.ColumnSpan="2" Name="gridQ2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <controls:DesignPanel FillColor="{Binding CH1AngleFineAdjustResult2.FillColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Source="{Binding CH1AngleFineAdjustResult2.Image,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="0" Visibility="Visible" Margin="1" IsImagePix="Collapsed"  Items="{Binding CH1AngleFineAdjustResult2.DisplayItems,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" />
+                    <controls:DesignPanel FillColor="#4Fc843" Source="{Binding CH1MarkResultImage}" Grid.Row="0" Grid.Column="1" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CH1MarkResultItems}" IsVirtualPix="{Binding CH1VirtualPixVisibility}" VirtualHeight="{Binding CutBaseLineWidthFix }" VirtualWidth="{Binding CutBaseLineWidthFix }"/>
+                    <controls:DesignPanel FillColor="{Binding CH2AngleFineAdjustResult2.FillColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Source="{Binding CH2AngleFineAdjustResult2.Image,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Grid.Column="0" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CH2AngleFineAdjustResult2.DisplayItems,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                    <controls:DesignPanel FillColor="#4Fc843" Source="{Binding CH2MarkResultImage}" Grid.Row="1" Grid.Column="1" Visibility="Visible" Margin="1" IsImagePix="Collapsed" Items="{Binding CH2MarkResultItems}" IsVirtualPix="{Binding CH2VirtualPixVisibility}" VirtualHeight="{Binding CutBaseLineWidthFix }" VirtualWidth="{Binding CutBaseLineWidthFix }"/>
+                </Grid>
+
+                <controls:DesignPanel Source="{Binding ContinousImage}" Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="1" IsImagePix="Collapsed"  />
+
+                <controls:DesignPanel  FillColor="#4Fc843" Source="{Binding Z1TResultImage }"  IsImagePix="Collapsed" Items="{Binding Z1TResultItems }" RenderOptions.BitmapScalingMode="HighQuality"
+                                       Grid.Row="2" Grid.Column="2" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="1"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

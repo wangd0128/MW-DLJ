@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameSizeParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Items>
+      <FrameSizeItem>
+        <FrameName>8inch-25</FrameName>
+        <Floor>25</Floor>
+        <ProdectFloorDistance>6.35</ProdectFloorDistance>
+        <ProdectFirstFloorLoadLocation>24.019</ProdectFirstFloorLoadLocation>
+        <ProdectFirstFloorCheckLocation>1.15</ProdectFirstFloorCheckLocation>
+        <WaferSize>Inch_12</WaferSize>
+      </FrameSizeItem>
+      <FrameSizeItem>
+        <FrameName>6 inch-25</FrameName>
+        <Floor>13</Floor>
+        <ProdectFloorDistance>10</ProdectFloorDistance>
+        <ProdectFirstFloorLoadLocation>32</ProdectFirstFloorLoadLocation>
+        <ProdectFirstFloorCheckLocation>11</ProdectFirstFloorCheckLocation>
+        <WaferSize>Inch_12</WaferSize>
+      </FrameSizeItem>
+    </Items>
+    <SelectIndex>0</SelectIndex>
+  </Item>
+</FrameSizeParameter>

@@ -1,0 +1,23 @@
+﻿<Application x:Class="MXSDC2023.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MXSDC2023"
+             xmlns:programEntry="clr-namespace:MXSDC2023.ProgramEntry"
+            xmlns:s="http://www.maxwell-gp.com/">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaxwellControl;component/Themes/SkinSDC.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MXSDC2023;component/Resources/Themes/SelfGeometry.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MXSDC2023;component/Resources/Themes/IconGeometry.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MXSDC2023;component/Resources/Themes/GlobalStyle.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/MXSDC2023;component/Resources/Themes/ProcessBarStyle.xaml"/>
+                <s:ApplicationLoader>
+                    <s:ApplicationLoader.Bootstrapper>
+                        <programEntry:StartBootstrapper/>
+                    </s:ApplicationLoader.Bootstrapper>
+                </s:ApplicationLoader>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

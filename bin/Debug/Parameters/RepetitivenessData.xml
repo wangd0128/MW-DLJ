@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<RepetitivenessData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Rows xsi:nil="true" />
+  <RowStep xsi:nil="true" />
+  <Columns xsi:nil="true" />
+  <ColumnStep xsi:nil="true" />
+  <Times>1</Times>
+  <Speed>0.1</Speed>
+  <CameraZPos>3.63</CameraZPos>
+  <Max_dis xsi:nil="true" />
+</RepetitivenessData>

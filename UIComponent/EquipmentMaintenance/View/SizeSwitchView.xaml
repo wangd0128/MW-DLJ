@@ -1,0 +1,144 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.EquipmentMaintenance.View.SizeSwitchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.EquipmentMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/" 
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.EquipmentMaintenance.ViewModel" 
+             d:DataContext="{d:DesignInstance Type=viewmodel:SizeSwitchViewModel}"
+             mc:Ignorable="d">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <GroupBox Grid.Row="1" Grid.Column="1" Width="160" Height="150" Header="框架选择">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="1" Text="现在的框架名" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="3" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}" Text="{Binding SDCParameter.SDCSizeChangeParameter.CurrentFrame.FrameName}"/>
+                        <TextBlock Grid.Row="5" Text="新的框架名" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Row="7" Width="125" ItemsSource="{Binding SDCParameter.SDCSizeChangeParameter.FrameSizeItems}" DisplayMemberPath="FrameName" SelectedValue="{Binding CurFrame,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                </GroupBox>
+                <s:IconButton Command="{s:Action UpperArmMoveAction}" Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF14Geometry}" TopLeftContent="F1">
+                    <TextBlock TextAlignment="Center">上臂移动<LineBreak/>C/T↔S/T</TextBlock>
+                </s:IconButton>
+                <s:IconButton Command="{s:Action LowerArmMoveAction}" Grid.Row="1" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF15Geometry}" TopLeftContent="F2">
+                    <TextBlock TextAlignment="Center">下臂移动<LineBreak/>C/T↔S/T</TextBlock>
+                </s:IconButton>
+                <s:IconButton Command="{s:Action ReleaseProcessTableAction}" Grid.Row="1" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource SizeSwitchF3Geometry}" TopLeftContent="F3">
+                    <TextBlock TextAlignment="Center">取下工作盘<LineBreak/>(ON/OFF)</TextBlock>
+                </s:IconButton>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource SizeSwitchF4Geometry}" TopLeftContent="F4" Content="焦距维护" Click="{s:Action ToFocusMaintenance}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource MainButtonStyle}" TopLeftContent="F5" IconGeometry="{StaticResource BladeAltimetryMaintanceF3Geometry}" Click="{s:Action ToBladeSensorAltimetryMaintance}">
+                    <TextBlock TextAlignment="Center">传感器位置<LineBreak/>调准测高</TextBlock>
+                </s:IconButton>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+
+    </Grid>
+</UserControl>

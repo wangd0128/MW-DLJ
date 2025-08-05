@@ -1,0 +1,159 @@
+﻿<UserControl
+    x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.BladeNonContactAltimetryMaintanceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="http://www.maxwell-gp.com/"
+    xmlns:ui="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.UIControls"
+    xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+    xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:BladeNonContactAltimetryMaintanceViewModel}"
+    Unloaded="{s:Action ViewUnload}"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="180" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145" />
+        </Grid.ColumnDefinitions>
+
+        <Border
+            HorizontalAlignment="Stretch"
+            BorderBrush="{DynamicResource PrimaryControlToolBrush}"
+            BorderThickness="0,0,2,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="10" />
+                </Grid.ColumnDefinitions>
+                <ui:BladeInfoUC Grid.Column="1" IsContactedAltimetryMaintance="False" />
+
+            </Grid>
+        </Border>
+
+        <!--  底部控制栏  -->
+        <Border
+            Grid.Row="1"
+            HorizontalAlignment="Stretch"
+            BorderBrush="{DynamicResource PrimaryControlToolBrush}"
+            BorderThickness="0,0,2,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="10" />
+                </Grid.RowDefinitions>
+
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Click="{s:Action BtnZ1NonTouchSetUpClick}"
+                    Content="非接触测高Z1"
+                    IconGeometry="{StaticResource AltimetryMaintF1Geometry}"
+                    IsNeedRedMark="True"
+                    Style="{StaticResource BottomButtonStyle}"
+                    TopLeftContent="F1" />
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Click="{s:Action BtnZ2NonTouchSetUpClick}"
+                    Content="非接触测高Z2"
+                    IconGeometry="{StaticResource AltimetryMaintF2Geometry}"
+                    IsNeedRedMark="True"
+                    Style="{StaticResource BottomButtonStyle}"
+                    TopLeftContent="F2" />
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="5"
+                    Click="{s:Action BtnBothNonTouchSetUpClick}"
+                    Content="非接触测高Z1&amp;Z2"
+                    IconGeometry="{StaticResource AltimetryMaintF3Geometry}"
+                    IsNeedRedMark="True"
+                    Style="{StaticResource BottomButtonStyle}"
+                    TopLeftContent="F3" />
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="7"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="9"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="1"
+                    Grid.Column="11"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="3"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="5"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="7"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="9"
+                    Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton
+                    Grid.Row="3"
+                    Grid.Column="11"
+                    Style="{StaticResource BottomButtonStyle}" />
+            </Grid>
+        </Border>
+
+        <!--  右侧控制  -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="10" />
+            </Grid.RowDefinitions>
+
+            <s:IconButton
+                Grid.Row="1"
+                Background="#ffad01"
+                Click="{s:Action GoBack}"
+                IconGeometry="{StaticResource EXITGeometry}"
+                IconText="EXIT"
+                Style="{StaticResource RightButtonStyle}" />
+
+        </Grid>
+
+    </Grid>
+</UserControl>

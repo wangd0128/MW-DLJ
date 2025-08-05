@@ -1,0 +1,407 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManufacturerMaintenance.View.AccuracyVerifyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManufacturerMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}"/>
+        <UserControl x:Key="XStraightnessVerify">
+            <GroupBox Header="X轴直线度验证">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="距离(mm)"/>
+                    <s:NumberBox Grid.Row="1" Grid.Column="3" HorizontalAlignment="Left" Value="{Binding XStraightnessVerifyItem.MoveDistance}"/>
+
+                    <DataGrid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Height="200" ItemsSource="{Binding XStraightnessVerifyItem.Points}" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="序号" Binding="{Binding Index}" Width="50"/>
+                            <DataGridTextColumn Header="位置" Binding="{Binding Position}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="角度"/>
+                    <TextBlock Grid.Row="5" Grid.Column="3" Text="{Binding XStraightnessVerifyItem.XDeg}"/>
+
+                    <DataGrid Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Height="200" ItemsSource="{Binding XStraightnessVerifyItem.Error,StringFormat=F8}" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="值(mm)" Binding="{Binding}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="9" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="开始验证" Click="{s:Action XStraightnessVerifyStart}"/>
+                    <Button Grid.Row="9" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="结束" Click="{s:Action XStraightnessVerifyEnd}"/>
+                </Grid>
+            </GroupBox>
+        </UserControl>
+        <UserControl x:Key="YPosAccuracyCompensateCalib">
+            <GroupBox Header="Y轴定位精度补偿标定">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="轴距离阈值"/>
+                    <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding YPosAccuracyCompensateCalibItem.AxisDistanceThreshold}"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="偏差下限"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="3" DecimalPlaces="4" Value="{Binding YPosAccuracyCompensateCalibItem.ValueThreshold}"
+                                 Minimum="0.0001" Maximum="{Binding YPosAccuracyCompensateCalibItem.ValueThresholdMax}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="5" Text="偏差上限"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="7" DecimalPlaces="4" Value="{Binding YPosAccuracyCompensateCalibItem.ValueThresholdMax}"
+                                 Minimum="{Binding YPosAccuracyCompensateCalibItem.ValueThreshold}" Maximum="0.1"/>
+
+                    <DataGrid Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="7" Height="500" ItemsSource="{Binding YPosAccuracyCompensateCalibItem.DiffList}" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="理论值与实际值差值(mm)" Binding="{Binding}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    
+                    <Button Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource PageButtonStyle}" Content="开始" Click="{s:Action YPosAccuracyCompensateCalibStart}"/>
+                    <Button Grid.Row="7" Grid.Column="5" Grid.ColumnSpan="3" Style="{StaticResource PageButtonStyle}" Content="停止" Click="{s:Action YPosAccuracyCompensateCalibEnd}"/>
+                </Grid>
+            </GroupBox>
+        </UserControl>
+        <UserControl x:Key="YPosAccuracyVerify">
+            <GroupBox Header="Y轴定位精度验证">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Height="300" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding YPosAccuracyVerifyItem.OffsetList}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="值(mm)" Binding="{Binding}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="均值(mm)"/>
+                    <TextBlock Grid.Row="5" Grid.Column="3" Text="{Binding YPosAccuracyVerifyItem.Mean}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="方差(mm²)"/>
+                    <TextBlock Grid.Row="7" Grid.Column="3" Text="{Binding YPosAccuracyVerifyItem.SigmaSquare}"/>
+                    <TextBlock Grid.Row="9" Grid.Column="1" Text="3sigma"/>
+                    <TextBlock Grid.Row="9" Grid.Column="3" Text="{Binding YPosAccuracyVerifyItem.Sigma3}"/>
+
+                    <Button Grid.Row="11" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="开始" Click="{s:Action YPosAccuracyVerifyStart}"/>
+                    <Button Grid.Row="11" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="结束" Click="{s:Action YPosAccuracyVerifyEnd}"/>
+                </Grid>
+            </GroupBox>
+        </UserControl>
+        <UserControl x:Key="YRepeatabilityAccuracyVerify">
+            <GroupBox Header="Y轴重复性精度验证">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="次数(次)"/>
+                    <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding YRepeatabilityAccuracyVerifyItem.SetTimes}"/>
+
+                    <DataGrid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Height="300" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding YRepeatabilityAccuracyVerifyItem.DiffList}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="值(mm)" Binding="{Binding}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="均方差"/>
+                    <TextBlock Grid.Row="5" Grid.Column="3" Text="{Binding YRepeatabilityAccuracyVerifyItem.DiffResult}"/>
+
+                    <Button Grid.Row="7" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="开始" Click="{s:Action YRepeatabilityAccuracyVerifyStart}"/>
+                    <Button Grid.Row="7" Grid.Column="3" Style="{StaticResource PageButtonStyle}" Content="停止" Click="{s:Action YRepeatabilityAccuracyVerifyEnd}"/>
+                </Grid>
+            </GroupBox>
+        </UserControl>
+        <UserControl x:Key="CutYCameraYRelationshipCalib">
+            <GroupBox Header="切割刀轮Y轴与相机Y轴关系标定">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="7" Width="300" Style="{StaticResource PageButtonStyle}" Content="获取当前相机坐标并移动到下一条切割道" Click="{s:Action CutYCameraYRelationshipCalibGetCurrentPos}"/>
+
+                    <DataGrid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="7" ItemsSource="{Binding CutYCameraYRelationshipCalibItem.DataList}" Height="340" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="序号" Binding="{Binding Index}" Width="50"/>
+                            <DataGridTextColumn Header="理论值" Binding="{Binding CameraPos,StringFormat=F6}" Width="*"/>
+                            <DataGridTextColumn Header="真实值" Binding="{Binding SensorPos,StringFormat=F6}" Width="*"/>
+                            <DataGridTextColumn Header="差值" Binding="{Binding Diff,StringFormat=F6}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="轴距离阈值"/>
+                    <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding CutYCameraYRelationshipCalibItem.AxisDistanceThreshold}"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="偏差下限"/>
+                    <s:NumberBox Grid.Row="7" Grid.Column="3" DecimalPlaces="4" Value="{Binding CutYCameraYRelationshipCalibItem.ValueThreshold}"
+                                                 Minimum="0.0001" Maximum="{Binding CutYCameraYRelationshipCalibItem.ValueThresholdMax}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="偏差上限"/>
+                    <s:NumberBox Grid.Row="7" Grid.Column="7" DecimalPlaces="4" Value="{Binding CutYCameraYRelationshipCalibItem.ValueThresholdMax}"
+                                              Minimum="{Binding CutYCameraYRelationshipCalibItem.ValueThreshold}" Maximum="0.1"/>
+
+                    <Button Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource PageButtonStyle}" Content="刀痕数据保存" Click="{s:Action CutYCameraYRelationshipCalibSaveBladeData}"/>
+                    <Button Grid.Row="9" Grid.Column="5" Grid.ColumnSpan="3" Style="{StaticResource PageButtonStyle}" Content="存储结果" Click="{s:Action CutYCameraYRelationshipCalibSaveData}"/>
+                </Grid>
+            </GroupBox>
+        </UserControl>
+        <UserControl x:Key="CutAccuracyMeasurement">
+            <GroupBox Header="切割精度测量">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="10"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="设定标准距离" Click="{s:Action SetStandardDiff}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="标准距离" HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding CutAccuracyMeasurementItem.TheoryCutLineTargetDistance,StringFormat=F6}"/>
+
+                    <Button Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Width="300" Style="{StaticResource PageButtonStyle}" Content="获取当前相机坐标并移动到下一条切割道" Click="{s:Action CutAccuracyMeasurementGetCurrentPos}"/>
+
+                    <DataGrid Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" ItemsSource="{Binding CutAccuracyMeasurementItem.ResultList}" Height="300" CanUserSortColumns="False" SelectionMode="Single" MaxHeight="393" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="序号" Binding="{Binding Index}" Width="50"/>
+                            <DataGridTextColumn Header="真实值" Binding="{Binding ActualDiff,StringFormat=F6}" Width="*"/>
+                            <DataGridTextColumn Header="差值" Binding="{Binding Diff,StringFormat=F6}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="9" Grid.Column="1" Style="{StaticResource PageButtonStyle}" Content="存储结果" Click="{s:Action CutAccuracyMeasurementSaveData}"/>
+
+                </Grid>
+            </GroupBox>
+        </UserControl>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="55"/>
+                    <RowDefinition/>
+                    <RowDefinition Height="20"/>
+                </Grid.RowDefinitions>
+                <ContentControl Grid.Row="1" Grid.Column="1" s:View.Model="{Binding CameraVision}" VerticalAlignment="Top"/>
+                <ContentControl Grid.Row="1" Grid.Column="3">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="XStraightnessVerify">
+                                    <Setter Property="Content" Value="{StaticResource XStraightnessVerify}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="YPosAccuracyCompensateCalib">
+                                    <Setter Property="Content" Value="{StaticResource YPosAccuracyCompensateCalib}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="YPosAccuracyVerify">
+                                    <Setter Property="Content" Value="{StaticResource YPosAccuracyVerify}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="YRepeatabilityAccuracyVerify">
+                                    <Setter Property="Content" Value="{StaticResource YRepeatabilityAccuracyVerify}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="CutYCameraYRelationshipCalib">
+                                    <Setter Property="Content" Value="{StaticResource CutYCameraYRelationshipCalib}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ContentKey}" Value="CutAccuracyMeasurement">
+                                    <Setter Property="Content" Value="{StaticResource CutAccuracyMeasurement}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" TopLeftContent="F1" Content="X轴直线度验证" Click="{s:Action XStraightnessVerify}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" TopLeftContent="F2" Content="Y轴定位精度补偿标定" Click="{s:Action YPosAccuracyCompensateCalib}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" TopLeftContent="F3" Content="Y轴定位精度验证" Click="{s:Action YPosAccuracyVerify}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" TopLeftContent="F4" Content="Y轴重复性精度验证" Click="{s:Action YRepeatabilityAccuracyVerify}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" TopLeftContent="F5" Content="Y轴与相机关系标定" Click="{s:Action CutYCameraYRelationshipCalib}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}" TopLeftContent="F6" Content="切割精度测量" Click="{s:Action CutAccuracyMeasurement}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource GrayIconButtonStyle}" Click="{s:Action ChangeCamera}" Content="倍率切换"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource GrayIconButtonStyle}" Content="基准线扩大" IconGeometry="{StaticResource ManualAlignmentViewF9Geometry}" PreviewMouseDown="{s:Action IncreaseBaseLineStart}" PreviewMouseUp="{s:Action StopAdBaseLineMouseUp}" MouseLeave="{s:Action StopAdBaseLineMouseLeave}"/>
+            <s:IconButton Grid.Row="5" Style="{StaticResource GrayIconButtonStyle}" Content="基准线缩小" IconGeometry="{StaticResource ManualAlignmentViewF4Geometry}" PreviewMouseDown="{s:Action ReduceBaseLineStart}" PreviewMouseUp="{s:Action StopAdBaseLineMouseUp}" MouseLeave="{s:Action StopAdBaseLineMouseLeave}"/>
+            <s:IconButton Grid.Row="7" Style="{StaticResource GrayIconButtonStyle}" Click="{s:Action ThetaAdjust}" Content="手动拉直"/>
+            <s:IconButton Grid.Row="9" Style="{StaticResource GrayIconButtonStyle}" Click="{s:Action AutoThetaAdjust}" Content="自动拉直"/>
+            <s:IconButton Grid.Row="11" Style="{StaticResource RightButtonStyle}" Click="{s:Action Goback}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

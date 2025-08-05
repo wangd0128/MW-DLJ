@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<RepeatLocationParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <MainAxis>Z1</MainAxis>
+    <DropDistance>10</DropDistance>
+    <MeasureTime>5</MeasureTime>
+    <CurrentTime>0</CurrentTime>
+    <WaitTime>5</WaitTime>
+    <IsEnabled>true</IsEnabled>
+  </Item>
+</RepeatLocationParameter>

@@ -1,0 +1,14 @@
+2023-11-02 15:56:54.023 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 15:56:53
+
+2023-11-02 15:56:54.149 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0138269
+
+2023-11-02 15:56:55.479 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:01.3299835
+
+2023-11-02 15:56:57.863 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 继续
+Path: MaxwellFramework.Views.RootView
+User: 工程师
+Time: 2023/11/2 15:56:57
+

@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.UC.Voltage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.UC"
+             xmlns:converter="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d"
+             x:Name="voltage">
+    <UserControl.Resources>
+        <converter:DecimalFormatConverter x:Key="DecimalFormatConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0" Text="{Binding Header,ElementName=voltage}" HorizontalAlignment="Center"/>
+
+        <Border Grid.Column="1" Height="{Binding ElementName=progressBar,Path=Height}" Width="80" Background="#182445">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="18"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Foreground="Red" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{StaticResource DecimalFormatConverter}">
+                            <Binding Path="Value" ElementName="progressBar"/>
+                            <Binding Path="DecimalPlace" ElementName="voltage"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Grid.Column="1" Text="{Binding Unit,ElementName=voltage}" FontSize="14" Foreground="#fff" FontWeight="Bold" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="3" x:Name="barContent" Width="220" BorderBrush="LightGray" BorderThickness="1">
+            <ProgressBar x:Name="progressBar" Minimum="{Binding Minimum,ElementName=voltage}" Maximum="{Binding Maximum,ElementName=voltage}" Value="{Binding Value,ElementName=voltage}"
+                         s:BorderElement.CornerRadius="0">
+                <ProgressBar.Style>
+                    <Style TargetType="ProgressBar" BasedOn="{StaticResource ProgressBarStyle1}">
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=5.1,FallbackValue=false}" Value="False"/>
+                                    <Condition Binding="{Binding IsNCS,ElementName=voltage}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush2}"/>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=4.9,FallbackValue=false}" Value="True"/>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=5.1,FallbackValue=false}" Value="False"/>
+                                    <Condition Binding="{Binding IsNCS,ElementName=voltage}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush1}"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ProgressBar.Style>
+            </ProgressBar>
+        </Border>
+
+        <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding ElementName=progressBar,Path=Maximum}" HorizontalAlignment="Right" FontSize="14"/>
+        <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding ElementName=progressBar,Path=Minimum}" HorizontalAlignment="Left" FontSize="14"/>
+
+    </Grid>
+</UserControl>

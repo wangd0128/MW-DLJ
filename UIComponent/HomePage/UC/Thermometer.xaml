@@ -1,0 +1,129 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.UC.Thermometer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.UC"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d"
+             x:Name="thermometer">
+    <UserControl.Resources>
+        <uiHelper:RangeCheckMultiConverter x:Key="RangeCheckMultiConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel Orientation="Vertical" Margin="5,5,5,0">
+            <TextBlock Text="{Binding Header,ElementName=thermometer}" HorizontalAlignment="Center"/>
+            <Border Width="{Binding ElementName=barContent,Path=Width}" Background="#182445" Margin="0,0,0,5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="18"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Path=Value,ElementName=progressBar,StringFormat={}{0:F1}}" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Value="False">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{StaticResource RangeCheckMultiConverter}">
+                                                <Binding ElementName="thermometer" Path="Value"/>
+                                                <Binding ElementName="thermometer" Path="RangeMin"/>
+                                                <Binding ElementName="thermometer" Path="RangeMax"/>
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter Property="Foreground" Value="#FFC72424"/>
+                                    </DataTrigger>
+                                    <DataTrigger Value="True">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{StaticResource RangeCheckMultiConverter}">
+                                                <Binding ElementName="thermometer" Path="Value"/>
+                                                <Binding ElementName="thermometer" Path="RangeMin"/>
+                                                <Binding ElementName="thermometer" Path="RangeMax"/>
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter Property="Foreground" Value="#FF1AB04A"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Grid.Column="1" Text="{Binding Unit,ElementName=thermometer}" FontSize="14" Foreground="#fff" FontWeight="Bold" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+            <Border x:Name="barContent" Width="80" Height="250" BorderBrush="LightGray" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="25"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ProgressBar Grid.Column="1" x:Name="progressBar" Height="250" Minimum="{Binding Minimum,ElementName=thermometer}" Maximum="{Binding Maximum,ElementName=thermometer}" Value="{Binding ElementName=thermometer,Path=Value}" Orientation="Vertical" s:BorderElement.CornerRadius="0">
+                        <ProgressBar.Style>
+                            <Style TargetType="ProgressBar">
+                                <Style.Triggers>
+                                    <DataTrigger Value="False">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{StaticResource RangeCheckMultiConverter}">
+                                                <Binding ElementName="thermometer" Path="Value"/>
+                                                <Binding ElementName="thermometer" Path="RangeMin"/>
+                                                <Binding ElementName="thermometer" Path="RangeMax"/>
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush2}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Value="True">
+                                        <DataTrigger.Binding>
+                                            <MultiBinding Converter="{StaticResource RangeCheckMultiConverter}">
+                                                <Binding ElementName="thermometer" Path="Value"/>
+                                                <Binding ElementName="thermometer" Path="RangeMin"/>
+                                                <Binding ElementName="thermometer" Path="RangeMax"/>
+                                            </MultiBinding>
+                                        </DataTrigger.Binding>
+                                        <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush1}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                        <TextBlock Text="{Binding RangeMin,ElementName=thermometer}" VerticalAlignment="Top"/>
+                        <Border x:Name="min_Border" Grid.Column="1" BorderBrush="Orange" BorderThickness="0,2,0,0" Height="{Binding RangeMinHeight,ElementName=thermometer}" Width="{Binding ElementName=progressBar,Path=Width}" VerticalAlignment="Bottom"/>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=min_Border,Path=Height}" Value="0">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                        <TextBlock Text="{Binding RangeMax,ElementName=thermometer}" VerticalAlignment="Top"/>
+                        <Border x:Name="max_Border" Grid.Column="1" BorderBrush="Orange" BorderThickness="0,2,0,0" Height="{Binding RangeMaxHeight,ElementName=thermometer}" Width="{Binding ElementName=progressBar,Path=Width}" VerticalAlignment="Bottom"/>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=max_Border,Path=Height}" Value="0">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                    </StackPanel>
+                    <TextBlock Grid.Column="3" Text="{Binding ElementName=progressBar,Path=Maximum}" VerticalAlignment="Top" FontSize="14"/>
+                    <TextBlock Grid.Column="3" Text="{Binding ElementName=progressBar,Path=Minimum}" VerticalAlignment="Bottom" FontSize="14"/>
+                    <!--<Border Grid.Column="3" VerticalAlignment="Bottom" Height="{Binding RangeMinHeight,ElementName=thermometer}">
+                        <TextBlock Text="{Binding RangeMin,ElementName=thermometer}" VerticalAlignment="Top" Foreground="Orange"/>
+                    </Border>
+                    <Border Grid.Column="3" VerticalAlignment="Bottom" Height="{Binding RangeMaxHeight,ElementName=thermometer}">
+                        <TextBlock Text="{Binding RangeMax,ElementName=thermometer}" VerticalAlignment="Top" Foreground="Orange"/>
+                    </Border>-->
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,187 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.EquipmentMaintenance.View.SharpeningTableReplaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.EquipmentMaintenance"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:s="http://www.maxwell-gp.com/" 
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.EquipmentMaintenance.ViewModel" 
+             d:DataContext="{d:DesignInstance Type=viewmodel:SharpeningTableReplaceViewModel}"
+             mc:Ignorable="d"
+             Unloaded="{s:Action UnloadView}">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="BladeSharpenMainAxisEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:BladeSharpenMainAxisNew"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Grid.Row="1" Header="Z1轴磨刀板" IsEnabled="False">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="磨刀板状态" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding SubCTEQParam.Z1SharpenSurplus,Mode=TwoWay}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="真空状态" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBox Grid.Row="3" Grid.Column="3" IsEnabled="False" Text="{Binding Z1VacuumState,Mode=TwoWay}" HorizontalContentAlignment="Right"/>
+
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Grid.Row="1" Header="Z2轴磨刀板" IsEnabled="False">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="磨刀板状态" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding SubCTEQParam.Z2SharpenSurplus,Mode=TwoWay}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="真空状态" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBox Grid.Row="3" Grid.Column="3" Text="{Binding Z2VacuumState,Mode=TwoWay}" IsEnabled="False" HorizontalContentAlignment="Right"/>
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+
+            </Grid>
+        </Border>
+
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="Z1磨刀台真空OFF" TopLeftContent="F2" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnReleaseKnifeboardClick}" IconGeometry="{StaticResource SharpeningTableReplaceF2Geometry}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="Z1磨刀台真空ON" TopLeftContent="F2" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding IsKnifeboardOFF}" Click="{s:Action BtnFixedKnifeboardClick}" IconGeometry="{StaticResource SharpeningTableReplaceF2Geometry}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="Z2磨刀台真空OFF" TopLeftContent="F3" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnReleaseKnifeboardClick2}" IconGeometry="{StaticResource SharpeningTableReplaceF2Geometry}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="Z2磨刀台真空ON" TopLeftContent="F3" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding IsKnifeboardOFF2}" Click="{s:Action BtnFixedKnifeboardClick2}" IconGeometry="{StaticResource SharpeningTableReplaceF2Geometry}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="1" Text="磨刀台" Margin="20,10,0,5" Style="{StaticResource TextBlockStyle}"/>
+            <ComboBox Grid.Row="3" HorizontalAlignment="Center" Width="120" ItemsSource="{Binding Source={StaticResource BladeSharpenMainAxisEnum}}" SelectedValue="{Binding SelectedSharpen}"/>
+            <s:IconButton Grid.Row="5" Style="{StaticResource RightButtonStyle}" Click="{s:Action Finished}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="7" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

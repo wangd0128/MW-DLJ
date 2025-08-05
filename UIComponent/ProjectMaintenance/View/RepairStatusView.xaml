@@ -1,0 +1,207 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProjectMaintenance.View.RepairStatusView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProjectMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:common="clr-namespace:MXSDC2023.Models.Parameter.System"
+             mc:Ignorable="d" Unloaded="{s:Action ViewUnload}" >
+    <UserControl.Resources>
+        <uiHelper:EnumDescriptionConverter x:Key="EnumConverter"/>
+        <ObjectDataProvider x:Key="BladeModeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:BladeMode"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="MainAxisEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:MainAxis"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="EndFaceDressingTypeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:EndFaceDressingType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding EnablePage, Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch" IsEnabled="False" >
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="模式" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="1" Grid.Column="3" Width="120" ItemsSource="{Binding Source={StaticResource BladeModeEnum}}" SelectedValue="{Binding EndFaceDressingParam.BladeMode,Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Grid.Row="1" Grid.Column="5" Text="主轴转速" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="1" Grid.Column="7" Value="{Binding EndFaceDressingParam.SpindleRev,Mode=TwoWay}" DecimalPlaces="0" />
+                <TextBlock Grid.Row="1" Grid.Column="9" Text="/min" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="11" Text="X轴低速" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="1" Grid.Column="13" Value="{Binding EndFaceDressingParam.XAxisSlowSpeed,Mode=TwoWay}"/>
+                <TextBlock Grid.Row="1" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="轴" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="3" Grid.Column="3" Width="120" ItemsSource="{Binding Source={StaticResource MainAxisEnum}}" SelectedValue="{Binding EndFaceDressingParam.MainAxis,Mode=TwoWay}"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="5" Text="X轴行程" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="3" Grid.Column="7" Value="{Binding EndFaceDressingParam.Xstroke,Mode=TwoWay}"/>
+                <TextBlock Grid.Row="3" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="11" Text="Y1/Y2轴低速" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="3" Grid.Column="13" Value="{Binding EndFaceDressingParam.Y1Y2SlowSpeed,Mode=TwoWay}"/>
+                <TextBlock Grid.Row="3" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="动作类型" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="5" Grid.Column="3" Width="120" ItemsSource="{Binding Source={StaticResource EndFaceDressingTypeEnum}}" SelectedValue="{Binding EndFaceDressingParam.DressingType,Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Grid.Row="5" Grid.Column="5" Text="Y1/Y2步进" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="5" Grid.Column="7" Value="{Binding EndFaceDressingParam.Index_Y1Y2,Mode=TwoWay}"/>
+                <TextBlock Grid.Row="5" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="11" Text="当前次数" Style="{StaticResource TextBlockStyle}"/>
+                <Grid Grid.Row="7" Grid.Column="11" Grid.ColumnSpan="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <s:IntNumberBox Grid.Column="1" IsReadOnly="True" Value="{Binding CurrentNumber ,Mode=TwoWay }" />
+                    <TextBlock Text="/" Grid.Column="3" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <s:IntNumberBox Grid.Column="5" Value="{Binding EndFaceDressingParam.Dwell ,Mode=TwoWay }"  IsReadOnly="True"/>
+                </Grid>
+
+                <TextBlock Grid.Row="7" Grid.Column="5" Text="进刀速度" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="7" Grid.Column="7" Value="{Binding EndFaceDressingParam.FeedSpeed,Mode=TwoWay}"/>
+                <TextBlock Grid.Row="7" Grid.Column="9" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                
+
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+
+            </Grid>
+        </Border>
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+            <!--<s:IconButton Grid.Row="1" Visibility="{Binding StartVisibility}" Style="{StaticResource RightButtonStyle}" Click="{s:Action StartCmd}" Background="#42de23" IconText="START" IconGeometry="{StaticResource STARTGeometry}"/>-->
+            <s:IconButton Grid.Row="1"  Style="{StaticResource RightButtonStyle}" Click="{s:Action StopCmd}" Background="#fa0100" IconText="STOP" IconGeometry="{StaticResource STOPGeometry}"/>
+            <s:IconButton Grid.Row="5" IsEnabled="{Binding IsExitEnable}" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<MotionCommonConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Axis_X>
+    <Speed>100</Speed>
+    <Acceleration>1000</Acceleration>
+    <Deceleration>1000</Deceleration>
+    <Jerk>10000</Jerk>
+  </Axis_X>
+  <Axis_Y>
+    <Speed>100</Speed>
+    <Acceleration>1000</Acceleration>
+    <Deceleration>1000</Deceleration>
+    <Jerk>10000</Jerk>
+  </Axis_Y>
+  <Axis_Z>
+    <Speed>10</Speed>
+    <Acceleration>100</Acceleration>
+    <Deceleration>100</Deceleration>
+    <Jerk>1000</Jerk>
+  </Axis_Z>
+  <Axis_Turn>
+    <Speed>30</Speed>
+    <Acceleration>300</Acceleration>
+    <Deceleration>300</Deceleration>
+    <Jerk>3000</Jerk>
+  </Axis_Turn>
+</MotionCommonConfig>

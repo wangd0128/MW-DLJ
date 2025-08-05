@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LevelingParam xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Datas>
+    <LevelingItem>
+      <Id>Low_CCD</Id>
+      <XDistance>-74.647018432617188</XDistance>
+      <MatchDone>false</MatchDone>
+      <FirstX>264.96371459960938</FirstX>
+      <FirstY>454.15179443359375</FirstY>
+      <SecondX>190.31669616699219</SecondX>
+      <SecondY>454.15170288085938</SecondY>
+      <Deg>7.0271866075953947E-05</Deg>
+      <Threshold xsi:nil="true" />
+    </LevelingItem>
+    <LevelingItem>
+      <Id>High_CCD1</Id>
+      <XDistance>-287.28240966796875</XDistance>
+      <MatchDone>true</MatchDone>
+      <FirstX>518.9818115234375</FirstX>
+      <FirstY>460.497314453125</FirstY>
+      <SecondX>231.697998046875</SecondX>
+      <SecondY>460.49850463867188</SecondY>
+      <Deg>-0.00023737017358492211</Deg>
+      <Threshold xsi:nil="true" />
+    </LevelingItem>
+  </Datas>
+</LevelingParam>

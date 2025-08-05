@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProcessSettingParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <StartLayer>1</StartLayer>
+    <EndLayer>13</EndLayer>
+    <StartWaferCheck>0</StartWaferCheck>
+    <IntervalWaferCheck>0</IntervalWaferCheck>
+    <NeedTableTypeCheck>false</NeedTableTypeCheck>
+    <IsNeedStageFocus>false</IsNeedStageFocus>
+  </Item>
+</ProcessSettingParameter>

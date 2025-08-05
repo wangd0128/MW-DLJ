@@ -1,0 +1,132 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.EquipmentMaintenance.View.CassetteParamUCView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.EquipmentMaintenance.View"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <uiHelper:EnumDescriptionConverter x:Key="EnumConverter" />
+        <ObjectDataProvider x:Key="WaferSizeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:EWaferSize"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <s:BoolToVisibilityConverter x:Key="BoolConverter" />
+        <s:BoolToVisibilityConverter x:Key="BoolConverterBack" TrueVisibility="Collapsed" FalseVisibility="Visible" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="0"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="10"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+            <DataGrid Grid.Row="1" x:Name="dataselected" ItemsSource="{Binding SDCSizeChangeParameter.FrameSizeItems}" SelectedIndex="{Binding Index,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectionMode="Single" AutoGenerateColumns="False" CanUserSortColumns="False" VerticalScrollBarVisibility="Auto" SelectedItem="{Binding SelectedParam}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Width="*" Header="框架程式列表" Binding="{Binding FrameName}" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Grid Grid.Column="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="1" BorderBrush="#FFB0B9C4" BorderThickness="1">
+                <Grid Margin="0 20 0 30" VerticalAlignment="Top" Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="30"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="料盒名称" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding SelectedParam.FrameName}" IsEnabled="False"/>
+
+                    <TextBlock Text="晶圆尺寸" Grid.Row="1" Grid.Column="7" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox Grid.Row="1" Grid.Column="9" ItemsSource="{Binding Source={StaticResource WaferSizeEnum}}" SelectedItem="{Binding SelectedParam.WaferSize,Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="料片首层取料位置" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding SelectedParam.ProdectFirstFloorLoadLocation,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding CassetteAxisParam.MinPosition,Mode=TwoWay}" Maximum="{Binding CassetteAxisParam.MaxPosition,Mode=TwoWay}" DecimalPlaces="3" HorizontalContentAlignment="Right" />
+                    <TextBlock Grid.Row="3" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="料片首层回料位置" Grid.Row="3" Grid.Column="7" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="9" Value="{Binding SelectedParam.ProdectFirstFloorUnLoadLocation,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding CassetteAxisParam.MinPosition,Mode=TwoWay}" Maximum="{Binding CassetteAxisParam.MaxPosition,Mode=TwoWay}" DecimalPlaces="3" HorizontalContentAlignment="Right" />
+                    <TextBlock Grid.Row="3" Grid.Column="11" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="料盘层数" Grid.Row="5" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:IntNumberBox Value="{Binding SelectedParam.Floor,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Grid.Row="5" Grid.Column="3"
+                            Minimum="1" Maximum="25"  
+                            HorizontalContentAlignment="Right"/>
+                    <TextBlock Grid.Row="5" Grid.Column="5" Text="层" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="料盘层距" Grid.Row="5" Grid.Column="7" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="5" Grid.Column="9" Value="{Binding SelectedParam.ProdectFloorDistance,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="21" HorizontalContentAlignment="Right"/>
+                    <TextBlock Grid.Row="5" Grid.Column="11" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="料片首层检料位" Grid.Row="7" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding SelectedParam.ProdectFirstFloorCheckLocation,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding CassetteAxisParam.MinPosition,Mode=TwoWay}" Maximum="{Binding CassetteAxisParam.MaxPosition,Mode=TwoWay}" DecimalPlaces="3" HorizontalContentAlignment="Right"/>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="9" Grid.Column="1" Text="工件厚度" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="11" Grid.Column="1" Text="最大" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding SelectedParam.MaxThickness,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10"/>
+                    <TextBlock Grid.Row="11" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="13" Grid.Column="1" Text="最小" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding SelectedParam.MinThickness,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10"/>
+                    <TextBlock Grid.Row="13" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                </Grid>
+            </Border>
+        </Grid>
+
+
+    </Grid>
+</UserControl>

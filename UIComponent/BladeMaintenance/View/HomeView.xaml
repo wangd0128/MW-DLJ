@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:attach ="clr-namespace:MaxwellFramework.Core.Attach;assembly=MaxwellFramework.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+             xmlns:foot="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" >
+    <Grid IsEnabled="{Binding IsEnable}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145" />
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+                <s:IconButton Grid.Row="1" Grid.Column="1" IconGeometry="{StaticResource BladeMaintenanceF1Geometry}" Content="刀片更换" TopLeftContent="F1" Style="{StaticResource MainButtonStyle}" IconWidth="85" Command="{s:Action ShowBladeReplacementMaintance}" attach:UserRightAttach.FullId ="ShowBladeReplacementMaintanceRightId" attach:UserRightAttach.Id ="ShowBladeReplacementMaintanceRightId" />
+                <s:IconButton Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource BladeMaintenanceF2Geometry}" Content="BBD调整" TopLeftContent="F2" Style="{StaticResource MainButtonStyle}" Command="{s:Action ShowBladeBBDMaintance}" attach:UserRightAttach.FullId ="ShowBladeBBDMaintanceRightId" attach:UserRightAttach.Id ="ShowBladeBBDMaintanceRightId" />
+                <s:IconButton Grid.Row="1" Grid.Column="5" IconGeometry="{StaticResource BladeMaintenanceF3Geometry}" Content="刀片测高" TopLeftContent="F3" Style="{StaticResource MainButtonStyle}" Command="{s:Action ShowBladeAltimetryMaintance}" attach:UserRightAttach.FullId ="ShowBladeAltimetryMaintanceRightId" attach:UserRightAttach.Id ="ShowBladeAltimetryMaintanceRightId"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" IconGeometry="{StaticResource BladeMaintenanceF4Geometry}" Content="磨刀" TopLeftContent="F4" Style="{StaticResource MainButtonStyle}" IconWidth="85" Command="{s:Action ShowBladeSharpeningProgramListMaintance}" attach:UserRightAttach.FullId ="ShowBladeSharpeningProgramListMaintanceRightId" attach:UserRightAttach.Id ="ShowBladeSharpeningProgramListMaintanceRightId" />
+                <s:IconButton Grid.Row="1" Grid.Column="9" IconGeometry="{StaticResource BladeMaintenanceF5Geometry}" Content="基准线校准" TopLeftContent="F5" Style="{StaticResource MainButtonStyle}" IconWidth="85" Command="{s:Action BaselineCalibrationCmd}" attach:UserRightAttach.FullId ="BaselineCalibrationRightId" attach:UserRightAttach.Id ="BaselineCalibrationRightId" />
+                <s:IconButton Grid.Row="3" Grid.Column="1" IconGeometry="{StaticResource BladeMaintenanceF6Geometry}" Content="刀片信息" TopLeftContent="F6" Style="{StaticResource MainButtonStyle}" Command="{s:Action BladeInfoCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" IconGeometry="{StaticResource ParameterSettingF4Geometry}" Content="测高参数" TopLeftContent="F7" Style="{StaticResource MainButtonStyle}" IconWidth="75" Command="{s:Action HeightMeasureParamCmd}" attach:UserRightAttach.FullId ="HeightMeasureRightId" attach:UserRightAttach.Id ="HeightMeasureRightId" />
+                <s:IconButton Grid.Row="3" Grid.Column="5" IconGeometry="{StaticResource BladeMaintenanceF7Geometry}" Content="NCS清洁" TopLeftContent="F8" Style="{StaticResource MainButtonStyle}" Command="{s:Action NCSCleaningCmd}" attach:UserRightAttach.FullId ="NCSCleaningRightId" attach:UserRightAttach.Id ="NCSCleaningRightId" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+           
+        </Border>
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Command="{s:Action Goback}" IconGeometry="{StaticResource EXITGeometry}" IconText="EXIT" Background="#ffad01"/>
+        </Grid>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<DistortionData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Type>area_scan_division</Type>
+  <Focus xsi:nil="true" />
+  <Kappa xsi:nil="true" />
+  <Sx xsi:nil="true" />
+  <Sy xsi:nil="true" />
+  <Cx xsi:nil="true" />
+  <Cy xsi:nil="true" />
+  <Width xsi:nil="true" />
+  <Height xsi:nil="true" />
+</DistortionData>

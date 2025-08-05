@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<KerfCheckDataGovernanceItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <KerfCheckMode>Operator</KerfCheckMode>
+  <KerfScore_Z1>60</KerfScore_Z1>
+  <KerfScore_Z2>60</KerfScore_Z2>
+  <KerfScoreError>Call</KerfScoreError>
+  <KerfCenterOffset_Z1>0.003</KerfCenterOffset_Z1>
+  <KerfCenterOffset_Z2>0.003</KerfCenterOffset_Z2>
+  <KerfCenterOffsetError>Call</KerfCenterOffsetError>
+  <KerfAutoAdjust_Z1>0.001</KerfAutoAdjust_Z1>
+  <KerfAutoAdjust_Z2>0.001</KerfAutoAdjust_Z2>
+  <KerfMaxWidth_Z1>0.025</KerfMaxWidth_Z1>
+  <KerfMaxWidth_Z2>0.025</KerfMaxWidth_Z2>
+  <KerfMaxWidthError>Retry</KerfMaxWidthError>
+  <KerfMinWidth_Z1>0.02</KerfMinWidth_Z1>
+  <HalfKerfMinWidth_Z1>0.01</HalfKerfMinWidth_Z1>
+  <KerfMinWidth_Z2>0.02</KerfMinWidth_Z2>
+  <HalfKerfMinWidth_Z2>0.01</HalfKerfMinWidth_Z2>
+  <KerfMinWidthError>Retry</KerfMinWidthError>
+  <KerfWidthChipping_Z1>0.05</KerfWidthChipping_Z1>
+  <KerfWidthChipping_Z2>0.05</KerfWidthChipping_Z2>
+  <KerfWidthChippingError>Retry</KerfWidthChippingError>
+  <KerfCenterChipping_Z1>0.025</KerfCenterChipping_Z1>
+  <KerfCenterChipping_Z2>0.025</KerfCenterChipping_Z2>
+  <KerfCenterChippingError>Retry</KerfCenterChippingError>
+  <KerfSizeChipping_Z1>0.05</KerfSizeChipping_Z1>
+  <KerfSizeChipping_Z2>0.05</KerfSizeChipping_Z2>
+  <KerfSizeChippingError>Retry</KerfSizeChippingError>
+  <KerfAreaChipping_Z1>5000</KerfAreaChipping_Z1>
+  <KerfAreaChipping_Z2>5000</KerfAreaChipping_Z2>
+  <KerfAreaChippingError>Retry</KerfAreaChippingError>
+  <Yoffset>0.006</Yoffset>
+  <YoffsetIsEnable>true</YoffsetIsEnable>
+</KerfCheckDataGovernanceItem>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<CleaningParamItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WashRecipeItem>
+    <WashingTime>30</WashingTime>
+    <WashingRPM>1000</WashingRPM>
+    <RinsingTime>0</RinsingTime>
+    <RinsingRPM>0</RinsingRPM>
+    <DryingTime>10</DryingTime>
+    <DryingRPM>1500</DryingRPM>
+    <WashingStroke>0</WashingStroke>
+    <ExitAngle>0</ExitAngle>
+  </WashRecipeItem>
+  <CutWaterRecipeItem>
+    <WaterFlowBladeZ1>1.2</WaterFlowBladeZ1>
+    <WaterFlowBladeZ1Min>0.5</WaterFlowBladeZ1Min>
+    <WaterFlowShowerZ1>1</WaterFlowShowerZ1>
+    <WaterFlowShowerZ1Min>0.5</WaterFlowShowerZ1Min>
+    <WaterFlowSprayZ1>1</WaterFlowSprayZ1>
+    <WaterFlowSprayZ1Min>0</WaterFlowSprayZ1Min>
+    <WaterFlowBladeZ2>1.2</WaterFlowBladeZ2>
+    <WaterFlowBladeZ2Min>0.5</WaterFlowBladeZ2Min>
+    <WaterFlowShowerZ2>1</WaterFlowShowerZ2>
+    <WaterFlowShowerZ2Min>0.5</WaterFlowShowerZ2Min>
+    <WaterFlowSprayZ2>1</WaterFlowSprayZ2>
+    <WaterFlowSprayZ2Min>0</WaterFlowSprayZ2Min>
+  </CutWaterRecipeItem>
+  <UVPassingSpeed>20</UVPassingSpeed>
+  <UVTime>60</UVTime>
+  <UVIrraddiation>500</UVIrraddiation>
+  <UVN2>false</UVN2>
+</CleaningParamItem>

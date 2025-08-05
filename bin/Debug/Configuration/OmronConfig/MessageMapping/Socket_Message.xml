@@ -1,0 +1,145 @@
+<message name="SOCKET_CONNECT">
+	<object id="SCOMMONService" method="HandleCONNECT" />
+</message>
+<message name="SOCKET_DISCONNECT">
+  <object id="SCOMMONService" method="HandleDISCONNECT" />
+</message>
+<message name="SOCKET_NICEDAY_I">
+	<object id="NICEDAYService" method="HandleNICEDAY" />
+</message>
+<message name="SOCKET_DATETIMESYNC_I">
+	<object id="DATETIMESYNCService" method="HandleDATETIMESYNC" />
+</message>
+<message name="SOCKET_RECIPEREPORT_I">
+	<object id="RECIPEREPORTService" method="HandleRECIPEREPORT" />
+</message>
+<message name="SOCKET_EQPINITIAL_I">
+	<object id="EQPINITIALService" method="HandleEQPINITIAL" />
+</message>
+<message name="SOCKET_CIMSTATUS_I">
+	<object id="CIMSTATUSService" method="HandleCIMSTATUS" />
+</message>
+<message name="SOCKET_EQPALARM_I">
+	<object id="EQPALARMService" method="HandleEQPALARM" />
+</message>
+<message name="SOCKET_EQPSENSOR_I">
+	<object id="EQPSENSORService" method="HandleEQPSENSOR" />
+</message>
+<message name="SOCKET_EQPPIO_I">
+	<object id="EQPPIOService" method="HandleEQPPIO" />
+</message>
+<message name="SOCKET_EQPSTATUS_I">
+	<object id="EQPSTATUSService" method="HandleEQPSTATUS" />
+</message>
+<message name="SOCKET_EQPSETMODE_I">
+	<object id="EQPSETMODEService" method="HandleEQPSETMODE" />
+</message>
+<message name="SOCKET_TRANSFERREQ_I">
+	<object id="TRANSFERREQService" method="HandleTRANSFERREQ" />
+</message>
+<message name="SOCKET_TRANSFERCMD_I">
+  <object id="TRANSFERCMDService" method="HandleTRANSFERCMD" />
+</message>
+<message name="SOCKET_EQPREADY_I">
+  <object id="EQPREADYService" method="HandleEQPREADY" />
+</message>
+<message name="SOCKET_GLSQUERY_I">
+  <object id="GLSQUERYService" method="HandleGLSQUERY" />
+</message>
+<message name="SOCKET_GLSDOWNLOAD_I">
+  <object id="GLSDOWNLOADService" method="HandleGLSDOWNLOAD" />
+</message>
+<message name="SOCKET_PROCESSOVER_I">
+  <object id="PROCESSOVERService" method="HandlePROCESSOVER" />
+</message>
+<message name="SOCKET_EDCREPORT_I">
+  <object id="EDCREPORTService" method="HandleEDCREPORT" />
+</message>
+<message name="SOCKET_GLSREMOVE_I">
+  <object id="GLSREMOVEService" method="HandleGLSREMOVE" />
+</message>
+<message name="SOCKET_VCRREPORT_I">
+  <object id="VCRREPORTService" method="HandleVCRREPORT" />
+</message>
+<message name="SOCKET_DAILYCHECK_I">
+  <object id="DAILYCHECKService" method="HandleDAILYCHECK" />
+</message>
+<message name="SOCKET_ENERGYREPORT_I">
+  <object id="ENERGYREPORTService" method="HandleENERGYREPORT" />
+</message>
+<message name="SOCKET_RECIPEQUERY_I">
+  <object id="RECIPEQUERYService" method="HandleRECIPEQUERY" />
+</message>
+<message name="SOCKET_RUNMODESET_I">
+  <object id="RUNMODESETService" method="HandleRUNMODESET" />
+</message>
+<message name="SOCKET_VCRMODESET_I">
+  <object id="VCRMODESETService" method="HandleVCRMODESET" />
+</message>
+<message name="SOCKET_BUZZERCMD_I">
+  <object id="BUZZERCMDService" method="HandleBUZZERCMD" />
+</message>
+<message name="SOCKET_CIMDATAQUERY_I">
+  <object id="CIMDATAQUERYService" method="HandleCIMDATAQUERY" />
+</message>
+<message name="SOCKET_EQPDATAQUERY_I">
+  <object id="EQPDATAQUERYService" method="HandleEQPDATAQUERY" />
+</message>
+<message name="SOCKET_EQPPOSITION_I">
+  <object id="EQPPOSITIONService" method="HandleEQPPOSITION" />
+</message>
+<message name="SOCKET_OPLOGIN_I">
+  <object id="OPLOGINService" method="HandleOPLOGIN" />
+</message>
+<message name="SOCKET_MATERIALCHANGE_I">
+  <object id="MATERIALSTATUSService" method="HandleMATERIALSTATUS" />
+</message>
+
+<message name="SOCKET_TRAYSTATUS_I">
+  <object id="TRAYSTATUSService" method="HandleTRAYSTATUS" />
+</message>
+<message name="SOCKET_TRAYPROCESS_I">
+  <object id="TRAYPROCESSService" method="HandleTRAYPROCESS" />
+</message>
+<message name="SOCKET_CELLSTATUS_I">
+  <object id="CELLSTATUSService" method="HandleCELLSTATUS" />
+</message>
+<message name="SOCKET_PORTCOMMAND_I">
+  <object id="PORTCOMMANDService" method="HandlePORTCOMMAND" />
+</message>
+<message name="SOCKET_TRAYREQUEST_I">
+  <object id="TRAYREQUESTService" method="HandleTRAYREQUEST" />
+</message>
+<message name="SOCKET_JOBINUNIT_I">
+  <object id="JOBINUNITService" method="HandleJOBINUNIT" />
+</message>
+<message name="SOCKET_JOBOUTUNIT_I">
+  <object id="JOBOUTUNITService" method="HandleJOBOUTUNIT" />
+</message>
+<message name="SOCKET_PROCESSSTART_I">
+  <object id="PROCESSSTARTService" method="HandlePROCESSSTART" />
+</message>
+<message name="SOCKET_PROCESSEND_I">
+  <object id="PROCESSENDService" method="HandlePROCESSEND" />
+</message>
+<message name="SOCKET_GLSCUTOVER_I">
+  <object id="GLSCUTOVERService" method="HandleGLSCUTOVER" />
+</message>
+<message name="SOCKET_GLSSCRAP_I">
+  <object id="GLSSCRAPService" method="HandleGLSSCRAP" />
+</message>
+<message name="SOCKET_PANELJUDGE_I">
+  <object id="PANELJUDGEService" method="HandlePANELJUDGE" />
+</message>
+<message name="SOCKET_PORTUSETYPE_I">
+  <object id="PORTUSETYPEService" method="HandlePORTUSETYPE" />
+</message>
+<message name="SOCKET_DFSREQUEST_I">
+  <object id="DFSREQUESTService" method="HandleDFSREQUEST" />
+</message>
+<message name="SOCKET_CIMMODE_I">
+	<object id="CIMMODEService" method="HandleCIMMODE" />
+</message>
+
+
+

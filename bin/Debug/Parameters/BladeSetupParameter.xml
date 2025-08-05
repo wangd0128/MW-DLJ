@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BladeSetupParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Z1High>0</Z1High>
+    <Z2High>22.697300593058273</Z2High>
+    <Z1Schedule>0</Z1Schedule>
+    <Z1SensorVoltage>0</Z1SensorVoltage>
+    <Z2Schedule>0</Z2Schedule>
+    <Z2SensorVoltage>0</Z2SensorVoltage>
+    <Z1BladeSetupPos>0</Z1BladeSetupPos>
+    <Z2BladeSetupPos>22.70826674906413</Z2BladeSetupPos>
+    <Z1TouchHighSensorCalib>22.670499801635742</Z1TouchHighSensorCalib>
+    <Z1TouchHighSensorCalibTemp>0</Z1TouchHighSensorCalibTemp>
+    <Z1NCSHighSensorCalib>32.089967091878258</Z1NCSHighSensorCalib>
+    <Z1NCSHighSensorCalibTemp>0</Z1NCSHighSensorCalibTemp>
+    <Z2TouchHighSensorCalib>22.71619987487793</Z2TouchHighSensorCalib>
+    <Z2TouchHighSensorCalibTemp>22.71619987487793</Z2TouchHighSensorCalibTemp>
+    <Z2NCSHighSensorCalib>34.151766459147133</Z2NCSHighSensorCalib>
+    <Z2NCSHighSensorCalibTemp>34.151766459147133</Z2NCSHighSensorCalibTemp>
+    <Z1BladeSharpenSetupPos>1</Z1BladeSharpenSetupPos>
+    <Z2BladeSharpenSetupPos>1</Z2BladeSharpenSetupPos>
+    <Z1BladeNCSSetupPos>32.100301106770836</Z1BladeNCSSetupPos>
+    <Z1BladeNCSSetupPos1>32.100299835205078</Z1BladeNCSSetupPos1>
+    <Z1BladeNCSSetupPos2>32.099601745605469</Z1BladeNCSSetupPos2>
+    <Z1BladeNCSSetupPos3>32.101001739501953</Z1BladeNCSSetupPos3>
+    <Z2BladeNCSSetupPos>34.132867177327476</Z2BladeNCSSetupPos>
+    <Z2BladeNCSSetupPos1>34.132900238037109</Z2BladeNCSSetupPos1>
+    <Z2BladeNCSSetupPos2>34.132900238037109</Z2BladeNCSSetupPos2>
+    <Z2BladeNCSSetupPos3>34.1328010559082</Z2BladeNCSSetupPos3>
+    <Z1SensorVoltageNoTouch>4.2231249809265137</Z1SensorVoltageNoTouch>
+    <Z2SensorVoltageNoTouch>3.1837499141693115</Z2SensorVoltageNoTouch>
+    <Z1SensorVoltageCTTouch>5</Z1SensorVoltageCTTouch>
+    <Z2SensorVoltageCTTouch>4.8975000381469727</Z2SensorVoltageCTTouch>
+    <Z1SensorVoltageSubTouch>0</Z1SensorVoltageSubTouch>
+    <Z2SensorVoltageSubTouch>4.9375</Z2SensorVoltageSubTouch>
+    <Z1LengthCTToNCS>9.4194672902425154</Z1LengthCTToNCS>
+    <Z2LengthCTToNCS>11.435566584269203</Z2LengthCTToNCS>
+    <Z1SubTCStartNub>0</Z1SubTCStartNub>
+    <Z1SubTCStartPos>-1</Z1SubTCStartPos>
+    <Z1BladerIsFirtSubSharpen>true</Z1BladerIsFirtSubSharpen>
+    <Z2BladerIsFirtSubSharpen>true</Z2BladerIsFirtSubSharpen>
+    <Z2SubTCStartNub>0</Z2SubTCStartNub>
+    <Z2SubTCStartPos>-1</Z2SubTCStartPos>
+    <Z1NeedSetup>true</Z1NeedSetup>
+    <Z2NeedSetup>true</Z2NeedSetup>
+  </Item>
+</BladeSetupParameter>

@@ -1,0 +1,378 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.Sub_IndexView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:ui="http://www.maxwell.com/controls"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"           
+             xmlns:semi="clr-namespace:Maxwell.SemiFramework.Data.SemiTermDef;assembly=Maxwell.SemiFramework.Data"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:mwControl="http://www.maxwell.com/controls"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <uiHelper:EnumToBoolInveter x:Key="enumToBoolInverter"/>
+        <ui:BoolInverterConverter x:Key="InverterBool"/>
+        <s:BoolToVisibilityConverter x:Key="BoolConverter" />
+        <uiHelper:EnumToVisibilityConverter x:Key="EnumConverter"/>
+        <ObjectDataProvider x:Key="CutModeSub" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CutMode_Sub"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="CutMethod" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CutMethod"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="CutDirection" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CutDirection"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="SubStartNo" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:SubStartNo"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource InverterBool}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="10" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.ColumnSpan="3" Grid.RowSpan="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Row="1" Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DataContextParam.ChannelType}" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="θ"/>
+                            <s:NumberBox Grid.Row="1" Grid.Column="5" Value="{Binding DataContextParam.ThetaValue}" Minimum="{Binding ThetaAxisParam.MinPosition}" Maximum="{Binding ThetaAxisParam.MaxPosition}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="7" Text="°"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="切割模式"/>
+                            <ComboBox Grid.Row="3" Grid.Column="5" Grid.ColumnSpan="3" Width="130" ItemsSource="{Binding Source={StaticResource CutModeSub}}" SelectedValue="{Binding DataContextParam.CutMode}"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="切割方法"/>
+                            <ComboBox Grid.Row="5" Grid.Column="5" Grid.ColumnSpan="3" Width="130" ItemsSource="{Binding Source={StaticResource CutMethod}}" SelectedValue="{Binding DataContextParam.CutMethod}"/>
+
+                            <TextBlock Grid.Row="7" Grid.Column="1" Text="切割方向"/>
+                            <ComboBox Grid.Row="7" Grid.Column="5" Grid.ColumnSpan="3" Width="130" IsEnabled="{Binding DataContextParam.CutDirectionEnable}" ItemsSource="{Binding Source={StaticResource CutDirection}}" SelectedValue="{Binding DataContextParam.CutDirection}"/>
+
+                            <TextBlock Grid.Row="9" Grid.Column="1" Text="切割开始No."/>
+                            <ComboBox Grid.Row="9" IsEnabled="{Binding IsNormal,Converter={StaticResource InverterBool}}" Grid.Column="5" Grid.ColumnSpan="3" Width="130" ItemsSource="{Binding Source={StaticResource SubStartNo}}" SelectedValue="{Binding DataContextParam.StartNo}"/>
+
+                            <TextBlock Grid.Row="11" Grid.Column="1" Text="切割条数"/>
+                            <s:IntNumberBox Grid.Row="11" Grid.Column="5" IsEnabled="{Binding IsNormal,Converter={StaticResource InverterBool}}" Value="{Binding DataContextParam.LineTotalNub}"/>
+                            <TextBlock Grid.Row="11" Grid.Column="7" Text="lines"/>
+
+                            <TextBlock Grid.Row="13" Grid.Column="1" Text="偏移量"/>
+                            <s:NumberBox Grid.Row="13" Grid.Column="5" Value="{Binding DataContextParam.AlignYOffset}" Minimum="0" Maximum="300" DecimalPlaces="4"/>
+                            <TextBlock Grid.Row="13" Grid.Column="7" Text="mm"/>
+
+                            <TextBlock Grid.Row="15" Grid.Column="1" Text="绑定通道" Visibility="{Binding DataContextParam.ChannelBoundVisibility}"/>
+                            <TextBlock Grid.Row="15" Grid.Column="5"  Text="{Binding DataContextParam.BindingCH,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding DataContextParam.ChannelBoundVisibility}"/>
+
+                            <TextBlock Grid.Row="17" Grid.Column="1" Text="绑定通道选择" Visibility="{Binding DataContextParam.ChannelBoundVisibility}"/>
+                            <ComboBox Grid.Row="17" Grid.Column="5" Grid.ColumnSpan="3" Width="130" ItemsSource="{Binding DataContextParam.BindingCHList,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding DataContextParam.BindingCH,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding DataContextParam.ChannelBoundVisibility}"/>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="10"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="切割顺序(切割向)" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <s:IntNumberBox IsEnabled="{Binding IsNormal}" Minimum="1" Maximum="4321" Value="{Binding Parameter.ChOrder,Mode=TwoWay}" Height="35" Width="160" Margin="0,0,20,0"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="3" Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="3" HorizontalAlignment="Center">
+                                <TextBlock TextAlignment="Center">刀片高度1<LineBreak/>[mm]</TextBlock>
+                            </TextBlock>
+                            <TextBlock Grid.Row="1" Grid.Column="5" HorizontalAlignment="Center">
+                                <TextBlock TextAlignment="Center">刀片高度2<LineBreak/>[mm]</TextBlock>
+                            </TextBlock>
+                            <TextBlock Grid.Row="1" Grid.Column="7" HorizontalAlignment="Center">
+                                <TextBlock TextAlignment="Center">进刀速度<LineBreak/>[mm/s]</TextBlock>
+                            </TextBlock>
+                            <TextBlock Grid.Row="1" Grid.Column="9" HorizontalAlignment="Center">
+                                <TextBlock TextAlignment="Center">Y步进<LineBreak/>[mm]</TextBlock>
+                            </TextBlock>
+                            <TextBlock Grid.Row="1" Grid.Column="11" HorizontalAlignment="Center">
+                                <TextBlock TextAlignment="Center">次数<LineBreak/>[次]</TextBlock>
+                            </TextBlock>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="1"/>
+                            <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[0].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[0].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[0].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="3" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[0].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="3" Grid.Column="9" Tag="0" LostFocus="{s:Action Step_LostFocus}" Value="{Binding DataContextParam.CutLinesList[0].StepShow}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="3" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[0].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="2"/>
+                            <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[1].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[1].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[1].Z2Enable }" />
+                            <s:NumberBox Grid.Row="5" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[1].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="5" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[1].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="5" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[1].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="7" Grid.Column="1" Text="3"/>
+                            <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[2].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="7" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[2].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[2].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="7" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[2].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="7" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[2].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="7" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[2].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="9" Grid.Column="1" Text="4"/>
+                            <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[3].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="9" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[3].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[3].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="9" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[3].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="9" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[3].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="9" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[3].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="11" Grid.Column="1" Text="5"/>
+                            <s:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[4].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="11" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[4].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[4].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="11" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[4].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="11" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[4].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="11" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[4].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="13" Grid.Column="1" Text="6"/>
+                            <s:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[5].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="13" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[5].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[5].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="13" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[5].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="13" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[5].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="13" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[5].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="15" Grid.Column="1" Text="7"/>
+                            <s:NumberBox Grid.Row="15" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[6].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="15" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[6].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[6].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="15" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[6].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="15" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[6].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="15" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[6].CutCount}" Minimum="0" Maximum="999"/>
+
+                            <TextBlock Grid.Row="17" Grid.Column="1" Text="8"/>
+                            <s:NumberBox Grid.Row="17" Grid.Column="3" Value="{Binding DataContextParam.CutLinesList[7].Z1CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                            <s:NumberBox Grid.Row="17" Grid.Column="5" Value="{Binding DataContextParam.CutLinesList[7].Z2CutHight}" Minimum="0" Maximum="12" IsEnabled="{Binding DataContextParam.CutLinesList[7].Z2Enable}"/>
+                            <s:NumberBox Grid.Row="17" Grid.Column="7" Value="{Binding DataContextParam.CutLinesList[7].Speed}" Minimum="0" Maximum="600"/>
+                            <s:NumberBox DecimalPlaces="4" Grid.Row="17" Grid.Column="9" Value="{Binding DataContextParam.CutLinesList[7].Step}" Minimum="0" Maximum="{Binding ODiameter}"/>
+                            <s:IntNumberBox Grid.Row="17" Grid.Column="11" Value="{Binding DataContextParam.CutLinesList[7].CutCount}" Minimum="0" Maximum="999"/>
+
+                        </Grid>
+
+                    </Grid>
+                </Grid>
+
+            </Grid>
+        </Border>
+
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Content="CH1" TopLeftContent="F1" Style="{StaticResource BottomButtonStyle}" Click="{s:Action CH1Content}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding DataContextParam.ChannelType, Converter={StaticResource EnumConverter},ConverterParameter={x:Static semi:EChannelType.CH1}}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="CH2" TopLeftContent="F2" Style="{StaticResource BottomButtonStyle}" Click="{s:Action CH2Content}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding DataContextParam.ChannelType, Converter={StaticResource EnumConverter},ConverterParameter={x:Static semi:EChannelType.CH2}}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="CH3" TopLeftContent="F3" Style="{StaticResource BottomButtonStyle}" Click="{s:Action CH3Content}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding DataContextParam.ChannelType, Converter={StaticResource EnumConverter},ConverterParameter={x:Static semi:EChannelType.CH3}}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Content="CH4" TopLeftContent="F4" Style="{StaticResource BottomButtonStyle}" Click="{s:Action CH4Content}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource BottomButtonStyle}" Visibility="{Binding DataContextParam.ChannelType, Converter={StaticResource EnumConverter},ConverterParameter={x:Static semi:EChannelType.CH4}}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <!--右侧控制栏-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="1" Text="通道启用" HorizontalAlignment="Center"/>
+                <CheckBox Grid.Row="3" Content="CH1" IsChecked="{Binding Parameter.CH1Parameter.EnableCH}" HorizontalAlignment="Center" IsEnabled="False"/>
+                <CheckBox Grid.Row="5" Content="CH2" IsChecked="{Binding Parameter.CH2Parameter.EnableCH}" HorizontalAlignment="Center" IsEnabled="False"/>
+                <CheckBox Grid.Row="7" Content="CH3" IsChecked="{Binding Parameter.CH3Parameter.EnableCH}" HorizontalAlignment="Center"/>
+                <CheckBox Grid.Row="9" Content="CH4" IsChecked="{Binding Parameter.CH4Parameter.EnableCH}" HorizontalAlignment="Center"/>
+            </Grid>
+
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource InverterBool}}"/>
+            <s:IconButton Grid.Row="5" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+
+    </Grid>
+</UserControl>

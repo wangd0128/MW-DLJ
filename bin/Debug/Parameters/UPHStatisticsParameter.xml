@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UPHStatisticsParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <ProcessStartTime>2024-06-25T09:45:42.7324432+08:00</ProcessStartTime>
+    <ProcessEndTime>2024-06-25T09:45:42.7324432+08:00</ProcessEndTime>
+    <CuttingStartTime>2024-06-25T09:45:42.7324432+08:00</CuttingStartTime>
+    <CuttingEndTime>2024-06-25T09:45:42.7324432+08:00</CuttingEndTime>
+    <ProcessRatePercent>0</ProcessRatePercent>
+    <CuttingProgressRate>0</CuttingProgressRate>
+  </Item>
+</UPHStatisticsParameter>

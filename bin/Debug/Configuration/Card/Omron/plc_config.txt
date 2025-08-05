@@ -1,0 +1,2150 @@
+﻿//支持的参数类型为：PulseOffOn\PulseOnOff\PulseOffOnOff\PulseOffOnOff\Up\Down或bool\float\double\short\int\long
+
+#CardType : Omron
+
+ID = [0 to 15]
+Trigger = [0 to 10]
+
+//下面部分都是点位控制的内容
+
+//料盒升降轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(0)
+{
+    InplaceSignal()
+    {
+		bool Inplace_0_0 (0) : InPosFlag_0
+		bool Inplace_0_1 (1) : InPosFlag_1
+		bool Inplace_0_2 (2) : InPosFlag_2
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(0)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_0_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_0_1 (1)  : PosMove_sw_1
+		PulseOffOnOff PositionTrigger_0_2 (2)  : PosMove_sw_2
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(0)
+{
+    Poses()
+    {
+		float 料盒升降轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)  : Pos_0
+		float 料盒升降轴抽屉位 (1, min: 0.000, max: 1000.000, default: 0.000)  : Pos_1
+		float 料盒升降轴UV位 (2, min: 0.000, max: 1000.000, default: 0.000)  : Pos_2
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(0)
+{
+    Vels()
+    {
+		float vel_0_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_0_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+		float vel_0_2 (2, min: 1.0, max: 300.0, default: 1.0)  : Vel_2
+	}
+}
+
+//导轨轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(1)
+{
+    InplaceSignal()
+    {
+		bool Inplace_1_0 (0) : InPosFlag_0
+		bool Inplace_1_1 (1) : InPosFlag_1
+		bool Inplace_1_2 (2) : InPosFlag_2
+		bool Inplace_1_3 (3) : InPosFlag_3
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(1)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_1_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_1_1 (1)  : PosMove_sw_1
+		PulseOffOnOff PositionTrigger_1_2 (2)  : PosMove_sw_2
+		PulseOffOnOff PositionTrigger_1_3 (3)  : PosMove_sw_3
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(1)
+{
+    Poses()
+    {
+		float 导轨轴零点位 (0, min: 0.000, max: 1000.000, default: 0.000)  : Pos_0
+		float 导轨轴拉料位 (1, min: 0.000, max: 1000.000, default: 0.000)  : Pos_1
+		float 导轨轴回料位 (2, min: 0.000, max: 1000.000, default: 0.000)  : Pos_2
+		float 导轨轴夹紧位 (3, min: 0.000, max: 1000.000, default: 0.000)  : Pos_3
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(1)
+{
+    Vels()
+    {
+		float vel_1_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_1_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+		float vel_1_2 (2, min: 1.0, max: 300.0, default: 1.0)  : Vel_2
+		float vel_1_3 (3, min: 1.0, max: 300.0, default: 1.0)  : Vel_3
+	}
+}
+//上料Z轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(2)
+{
+    InplaceSignal()
+    {
+		bool Inplace_2_0 (0) : InPosFlag_0
+		bool Inplace_2_1 (1) : InPosFlag_1
+		bool Inplace_2_2 (2) : InPosFlag_2
+		bool Inplace_2_3 (3) : InPosFlag_3
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(2)    
+{
+    PositionTrigger()
+    {
+		PulseOffOnOff PositionTrigger_2_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_2_1 (1)  : PosMove_sw_1
+		PulseOffOnOff PositionTrigger_2_2 (2)  : PosMove_sw_2
+		PulseOffOnOff PositionTrigger_2_3 (3)  : PosMove_sw_3
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(2)
+{
+    Poses()
+    {
+		float 上料Z轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)  : Pos_0
+		float 上料Z轴待机位 (1, min: 0.000, max: 1000.000, default: 0.000)  : Pos_1
+		float 上料Z轴导轨取放料位 (2, min: 0.000, max: 1000.000, default: 0.000)  : Pos_2
+		float 上料Z轴切割载台取放料位 (3, min: 0.000, max: 1000.000, default: 0.000)  : Pos_3
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(2)
+{
+    Vels()
+    {
+		float vel_2_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_2_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+		float vel_2_2 (2, min: 1.0, max: 300.0, default: 1.0)  : Vel_2
+		float vel_2_3 (3, min: 1.0, max: 300.0, default: 1.0)  : Vel_3
+	}
+}
+//搬运X轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(3)
+{
+    InplaceSignal()
+    {
+		bool Inplace_3_0 (0) : InPosFlag_0
+		bool Inplace_3_1 (1) : InPosFlag_1
+		bool Inplace_3_2 (2) : InPosFlag_2
+		bool Inplace_3_3 (3) : InPosFlag_3
+		bool Inplace_3_4 (4) : InPosFlag_4
+		bool Inplace_3_5 (5) : InPosFlag_5
+		bool Inplace_3_6 (6) : InPosFlag_6
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(3)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_3_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_3_1 (1)  : PosMove_sw_1
+		PulseOffOnOff PositionTrigger_3_2 (2)  : PosMove_sw_2
+		PulseOffOnOff PositionTrigger_3_3 (3)  : PosMove_sw_3
+		PulseOffOnOff PositionTrigger_3_4 (4)  : PosMove_sw_4
+		PulseOffOnOff PositionTrigger_3_5 (5)  : PosMove_sw_5
+		PulseOffOnOff PositionTrigger_3_6 (6)  : PosMove_sw_6
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(3)
+{
+    Poses()
+    {
+		float 搬运X轴原点偏移 (0, min: -100.000, max: 1000.000, default: 0.000)  : Pos_0
+		float 搬运X轴料盒取料待机位 (1, min: 0.000, max: 1000.000, default: 0.000)  : Pos_1
+		float 搬运X轴清洗取放料位 (2, min: 0.000, max: 1000.000, default: 0.000)  : Pos_2
+		float 搬运X轴切割取放料位 (3, min: 0.000, max: 1000.000, default: 0.000)  : Pos_3
+		float 搬运X轴料盒取料位 (4, min: 0.000, max: 1000.000, default: 0.000)  : Pos_4
+		float 搬运X轴UV及检查层取料位 (5, min: 0.000, max: 1000.000, default: 0.000)  : Pos_5
+		float 搬运X轴拉料推送位 (6, min: 0.000, max: 1000.000, default: 0.000)  : Pos_6
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(3)
+{
+    Vels()
+    {
+		float vel_3_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_3_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+		float vel_3_2 (2, min: 1.0, max: 300.0, default: 1.0)  : Vel_2
+		float vel_3_3 (3, min: 1.0, max: 300.0, default: 1.0)  : Vel_3
+		float vel_3_4 (4, min: 1.0, max: 300.0, default: 1.0)  : Vel_4
+		float vel_3_5 (5, min: 1.0, max: 300.0, default: 1.0)  : Vel_5
+		float vel_3_6 (6, min: 1.0, max: 300.0, default: 1.0)  : Vel_6
+	}
+}
+//搬运Z轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(4)
+{
+    InplaceSignal()
+    {
+		bool Inplace_4_0 (0) : InPosFlag_0
+		bool Inplace_4_1 (1) : InPosFlag_1
+		bool Inplace_4_2 (2) : InPosFlag_2
+		bool Inplace_4_3 (3) : InPosFlag_3
+		bool Inplace_4_4 (4) : InPosFlag_4		
+		bool Inplace_4_5 (5) : InPosFlag_5		
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(4)    
+{
+    PositionTrigger()
+    {
+		PulseOffOnOff PositionTrigger_4_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_4_1 (1)  : PosMove_sw_1
+		PulseOffOnOff PositionTrigger_4_2 (2)  : PosMove_sw_2
+		PulseOffOnOff PositionTrigger_4_3 (3)  : PosMove_sw_3
+		PulseOffOnOff PositionTrigger_4_4 (4)  : PosMove_sw_4
+		PulseOffOnOff PositionTrigger_4_5 (5)  : PosMove_sw_5
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(4)
+{
+    Poses()
+    {
+		float 搬运Z轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)  : Pos_0
+		float 搬运Z轴载台取放料待机位 (1, min: 0.000, max: 1000.000, default: 0.000)  : Pos_1
+		float 搬运Z轴导轨夹料位 (2, min: 0.000, max: 1000.000, default: 0.000)  : Pos_2
+		float 搬运Z轴导轨取放料位 (3, min: 0.000, max: 1000.000, default: 0.000)  : Pos_3
+		float 搬运Z轴切割载台取放料位 (4, min: 0.000, max: 1000.000, default: 0.000)  : Pos_4
+		float 搬运Z轴清洗载台取放料位 (5, min: 0.000, max: 1000.000, default: 0.000)  : Pos_5
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(4)
+{
+    Vels()
+    {
+		float vel_4_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_4_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+		float vel_4_2 (2, min: 1.0, max: 300.0, default: 1.0)  : Vel_2
+		float vel_4_3 (3, min: 1.0, max: 300.0, default: 1.0)  : Vel_3
+		float vel_4_4 (4, min: 1.0, max: 300.0, default: 1.0)  : Vel_4
+		float vel_4_5 (5, min: 1.0, max: 300.0, default: 1.0)  : Vel_5
+	}
+}
+//主轴1
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(5)
+{
+    InplaceSignal()
+    {
+		bool Inplace_5_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(5)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_5_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(5)
+{
+    Poses()
+    {
+			float 主轴1原点偏移无用 (0, min: 0.000, max: 1000.000, default: 0.000)  : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(5)
+{
+    Vels()
+    {
+		float vel_5_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+//主轴2
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(6)
+{
+    InplaceSignal()
+    {
+		bool Inplace_6_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(6)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_6_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(6)
+{
+    Poses()
+    {
+	     float 主轴2原点偏移无用 (0, min: 0.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(6)
+{
+    Vels()
+    {
+		float vel_6_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+//Theta轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(7)
+{
+    InplaceSignal()
+    {
+		bool Inplace_7_0 (0) : InPosFlag_0
+		bool Inplace_7_1 (1) : InPosFlag_1
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(7)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_7_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_7_1 (1)  : PosMove_sw_1
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(7)
+{
+    Poses()
+    {
+		float Theta轴原点偏移 (0, min: -100.000, max: 1000.000, default: 0.000)   : Pos_0
+		float Theta轴上下料位 (1, min: -100.000, max: 1000.000, default: 0.000)   : Pos_1
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(7)
+{
+    Vels()
+    {
+		float vel_7_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_7_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+	}
+}
+//X轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(8)
+{
+    InplaceSignal()
+    {
+		bool Inplace_8_0 (0) : InPosFlag_0
+		bool Inplace_8_1 (1) : InPosFlag_1
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(8)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_8_0 (0)  : PosMove_sw_0
+		PulseOffOnOff PositionTrigger_8_1 (1)  : PosMove_sw_1
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(8)
+{
+    Poses()
+    {
+		float X轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)   : Pos_0
+		float X轴上下料位 (1, min: -100.000, max: 1000.000, default: 0.000)   : Pos_1
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(8)
+{
+    Vels()
+    {
+		float vel_8_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_8_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+	}
+}
+
+//Y1轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(9)
+{
+    InplaceSignal()
+    {
+		bool Inplace_9_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(9)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_9_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(9)
+{
+    Poses()
+    {
+		float Y1轴原点偏移 (0, min: -500.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(9)
+{
+    Vels()
+    {
+		float vel_9_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+//Y2轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(10)
+{
+    InplaceSignal()
+    {
+		bool Inplace_10_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(10)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_10_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(10)
+{
+    Poses()
+    {
+		float Y2轴原点偏移 (0, min: -5000.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(10)
+{
+    Vels()
+    {
+		float vel_10_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+//Z1轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(11)
+{
+    InplaceSignal()
+    {
+		bool Inplace_11_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(11)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_11_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(11)
+{
+    Poses()
+    {
+		float Z1轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(11)
+{
+    Vels()
+    {
+		float vel_11_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+//Z2轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(12)
+{
+    InplaceSignal()
+    {
+		bool Inplace_12_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(12)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_12_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(12)
+{
+    Poses()
+    {
+		float Z2轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(12)
+{
+    Vels()
+    {
+		float vel_12_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+
+//清洗旋转轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(13)
+{
+    InplaceSignal()
+    {
+		bool Inplace_13_0 (0) : InPosFlag_0
+		bool Inplace_13_1 (1) : InPosFlag_1
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(13)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_13_0 (0)  : PosMove_sw_0
+    	PulseOffOnOff PositionTrigger_13_1 (1)  : PosMove_sw_1
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(13)
+{
+    Poses()
+    {
+		float 清洗旋转轴原点偏移 (0, min: -90.000, max: 1000.000, default: 0.000)   : Pos_0
+		float 清洗旋转退料角度 (1, min: -90.000, max: 1000.000, default: 0.000)   : Pos_1
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(13)
+{
+    Vels()
+    {
+		float vel_13_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+		float vel_13_1 (1, min: 1.0, max: 300.0, default: 1.0)  : Vel_1
+	}
+}
+//清洗摆臂轴
+[Mode = Position, GroupName = State]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(14)
+{
+    InplaceSignal()
+    {
+		bool Inplace_14_0 (0) : InPosFlag_0
+	}
+}
+[Mode = Position, GroupName = Control]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(14)    
+{
+    PositionTrigger()
+    {
+    	PulseOffOnOff PositionTrigger_14_0 (0)  : PosMove_sw_0
+	}
+}
+[Mode = Position, GroupName = Value]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(14)
+{
+    Poses()
+    {
+		float 清洗摆臂轴原点偏移 (0, min: 0.000, max: 1000.000, default: 0.000)   : Pos_0
+	}
+}
+[Mode = Position, GroupName = Velocity]
+SDC_AXIS_MotionPAR.SDC_AXIS_MotionPAR_Struct_Block.ListOfAxisMotionPara(14)
+{
+    Vels()
+    {
+		float vel_14_0 (0, min: 1.0, max: 300.0, default: 1.0)  : Vel_0
+	}
+}
+
+
+
+
+
+
+
+
+
+//轴控制部分
+[Mode =	AxisControl]
+SDC_AXIS_CMD.SDC_AXIS_CMD_Struct_Block.ListOfAxisCMDStruct(ID)
+{
+ //回零点
+ Home()
+ {
+  Nop
+  PulseOffOnOff GoHome(30) : Home_sw
+ }
+ 
+ JogPositive()
+ {
+  float JogVelocity : JogVel
+  float JogAccelerate : JogAccDec
+  Up JogPositiveTrigger : JogFwd_sw 
+ }
+ 
+ JogPositiveStop()
+ {
+  float JogVelocity
+  float JogAccelerate 
+  Down JogPositiveTrigger : JogFwd_sw
+ }
+ 
+ JogNegative()
+ {
+  float JogVelocity
+  float JogAccelerate 
+  Up JogNegativeTrigger : JogBwd_sw
+ }
+ 
+ JogNegativeStop()
+ {
+  float JogVelocity
+  float JogAccelerate 
+  Down JogNegativeTrigger : JogBwd_sw
+ }
+ 
+ JogStop()
+ {
+  float JogVelocity
+  float JogAccelerate 
+  PulseOffOnOff Stop : Stop_sw
+ }
+  
+ AbsoluteMove()
+ {
+  float Destination : AbsPos
+  float Velocity : Vel
+  float Acceleration : Acc
+  float Deceleration : Dec
+  float Jerk : Jerk
+  PulseOffOnOff AbsoluteTrigger : AbsMove_sw
+ }
+ 
+ RelativeMove()
+ {
+  float Distance : IncPos
+  float Velocity
+  float Acceleration
+  float Deceleration
+  float Jerk
+  PulseOffOnOff RelativeTrigger : IncMove_sw
+ }
+ 
+ Servo()
+ {
+  bool Servo : ServoOnOff_sw
+ }
+ 
+ SoftMel()
+ {
+  float MelPosition : SoftLimBwd
+ }
+ 
+ SoftPel()
+ {
+  float PelPosition : SoftLimFwd
+ }
+ 
+ //Zero()
+ //{
+ // Zero :  原点补偿
+ //}
+ 
+ StopMove()
+ {
+  PulseOffOnOff Stop : Stop_sw
+ }
+ 
+ Reset()
+ {
+  bool Reset : Reset_sw
+ }
+
+ SetMoveDone()
+ {
+  PulseOnOff MoveDone(50) : MoveDone
+ }
+}
+
+//轴状态部分
+[Mode = AxisStatus]
+SDC_AXIS_STATUS.SDC_AXIS_STATUS_Struct_Block.ListOfAxisStatusStruct(ID)
+{
+	AxisStatus()
+	{
+		float ActualPosition : ActPos
+		float ActualVelocity : ActVel
+		float Force : ActTrq
+		long ErrorCode : ErrCode
+		
+		bool IsServo : ServoOn
+		
+		bool CanMove : MoveAble
+		bool HomeFinished : Homed
+		bool CanControl : ServoOn
+		bool Exceptional : ServoFault
+		bool PEL : PLS
+		bool MEL : NLS
+		bool Homing : Homing
+		bool Stillness : Moving
+		bool MoveDoneFlag : MoveDoneFlag
+		
+	}
+}
+
+
+SDC_CMD.SDC_CMD_Struct_Block()
+{
+	SomeCMD()
+	{
+		bool Start: Start
+		bool CMD_Manual        : Manual        
+		bool CMD_Auto          : Auto          
+		bool CMD_Stop          : Stop          
+		bool CMD_Home          : Home          
+		bool CMD_Reset         : Reset         
+		bool CMD_ParaPause     : ParaPause     
+		bool CMD_Pause         : Pause
+	}
+	Pause()
+	{
+		PulseOnOff CMD_Pause
+	}
+}
+
+SDC_STATUS.SDC_STATUS_Struct_Block()
+{
+	SomeState()
+	{
+		bool State_Pause         : Pause   
+	}
+}
+
+
+RecipeArr = [0 to 199]
+TPArr = [0 to 255]
+[Mode = Para]
+SDC_PARA.SDC_PARA_Struct_Block()
+{
+	Recipe(RecipeArr)
+	{
+		float Recipe : Recipe_($RecipeArr)
+	}
+	TP(TPArr)
+	{
+		bool TP : TP_($TPArr)
+	}
+}
+
+InputArr = [0 to 63]
+//TL部分，仅用于TP变量的状态显示
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	TL(TPArr)
+	{
+		bool TL : TL_($TPArr)
+	}
+}
+
+//IO控制部分
+[Mode = IOCmd, GroupName = Whole, GroupIndex = 0]
+SDC_PARA.SDC_PARA_Struct_Block()
+{
+	IOControls()
+	{
+          bool	料盒更新	(  0, 	 "电梯维护" 	 -> TL_0 ) 	   : TP_0
+          bool	上料安全门_锁定	(  1, 	 "预留" 	 -> TL_1 ) 	   : TP_1
+          bool	上料安全门_解锁	(  2,	 "预留" 	 -> TL_2 ) 	   : TP_2
+          bool	预留	(  3,	 "预留" 	 -> TL_3 )	   : TP_3
+          bool	预留	(  4,	 "预留" 	 -> TL_4 )	   : TP_4
+          bool	预留	(  5,	 "预留" 	 -> TL_5 )	   : TP_5
+          bool	预留	(  6,	 "预留" 	 -> TL_6 )	   : TP_6
+          bool	预留	(  7,	 "预留" 	 -> TL_7 )	   : TP_7
+          bool	预留	(  8,	 "预留" 	 -> TL_8 )	   : TP_8
+          bool	预留	(  9,	 "预留" 	 -> TL_9 )	   : TP_9
+          bool	上料吸盘真空_吸	(  10,	 "电梯维护" 	 -> TL_10 )	   : TP_10
+          bool	上料吸盘真空_破	(  11,	 "电梯维护" 	 -> TL_11 )	   : TP_11
+          bool	下料吸盘真空_吸	(  12,	 "电梯维护" 	 -> TL_12 )	   : TP_12
+          bool	下料吸盘真空_破	(  13,	 "电梯维护" 	 -> TL_13 )	   : TP_13
+          
+          bool	清洗盘真空_吸	(  14,	 "清洗维护" 	 -> TL_14 )	   : TP_14
+          bool	清洗盘真空_破	(  15,	 "清洗维护" 	 -> TL_15 )	   : TP_15
+
+          bool	预留	(  20,	 "预留" 	 -> TL_20 )	   : TP_20
+          bool	预留	(  21,	 "预留" 	 -> TL_21 )	   : TP_21
+          bool	预留	(  22,	 "预留" 	 -> TL_22 )	   : TP_22
+          bool	预留	(  23,	 "预留" 	 -> TL_23 )	   : TP_23
+          bool	预留	(  24,	 "预留" 	 -> TL_24 )	   : TP_24
+          bool	预留	(  25,	 "预留" 	 -> TL_25 )	   : TP_25
+          bool	预留	(  26,	 "预留" 	 -> TL_26 )	   : TP_26
+          bool	预留	(  27,	 "预留" 	 -> TL_27 )	   : TP_27
+          bool	预留	(  28,	 "预留" 	 -> TL_28 )	   : TP_28
+          bool	预留	(  29,	 "预留" 	 -> TL_29 )	   : TP_29
+          bool	夹爪防撞气缸_前进	(  30,	 "电梯维护" 	 -> TL_30 )	   : TP_30
+          bool	夹爪防撞气缸_后退	(  31,	 "电梯维护" 	 -> TL_31 )	   : TP_31
+          bool	夹爪_松开	(  32,	 "电梯维护" 	 -> TL_32 )	   : TP_32
+          bool	夹爪_夹紧	(  33,	 "电梯维护" 	 -> TL_33 )	   : TP_33
+          bool	Z1刀架气缸_推出	(  34,	 "载台维护" 	 -> TL_34 )	   : TP_34
+          bool	Z1刀架气缸_返回	(  35,	 "载台维护" 	 -> TL_35 )	   : TP_35
+          bool	Z2刀架气缸_推出	(  36,	 "载台维护" 	 -> TL_36 )	   : TP_36
+          bool	Z2刀架气缸_返回	(  37,	 "载台维护" 	 -> TL_37 )	   : TP_37
+          bool	片环气缸_压紧	(  38,	 "载台维护" 	 -> TL_38 )	   : TP_38
+          bool	片环气缸_释放	(  39,	 "载台维护" 	 -> TL_39 )	   : TP_39
+          bool	Z1NCSCover_打开	(  40,	 "载台维护" 	 -> TL_40 )	   : TP_40
+          bool	Z1NCSCover_关闭	(  41,	 "载台维护" 	 -> TL_41 )	   : TP_41
+          bool	Z2NCSCover_打开	(  42,	 "载台维护" 	 -> TL_42 )	   : TP_42
+          bool	Z2NCSCover_关闭	(  43,	 "载台维护" 	 -> TL_43 )	   : TP_43
+          bool	清洗挡水帘_开	(  44,	 "清洗维护" 	 -> TL_44 )	   : TP_44
+          bool	清洗挡水帘_关	(  45,	 "清洗维护" 	 -> TL_45 )	   : TP_45
+          bool	切割防护门_锁定	(  46,	 "载台维护" 	 -> TL_46 )	   : TP_46
+          bool	切割防护门_解锁	(  47,	 "载台维护" 	 -> TL_47 )	   : TP_47
+          bool	BASE真空_吸	(  16,	 "载台维护" 	 -> TL_16 )	   : TP_16
+          bool	BASE真空_破	(  17,	 "载台维护" 	 -> TL_17 )	   : TP_17
+          bool	加工盘真空_吸	(  18,	 "载台维护" 	 -> TL_18 )	   : TP_18
+          bool	加工盘真空_破	(  19,	 "载台维护" 	 -> TL_19 )	   : TP_19
+          bool	预留	(  48,	 "预留" 	 -> TL_48 )	   : TP_48
+          bool	预留	(  49,	 "预留" 	 -> TL_49 )	   : TP_49
+          bool	上料处离子风_开	(  50,	 "电梯维护" 	 -> TL_50 )	   : TP_50
+          bool	上料处离子风_关	(  51,	 "电梯维护" 	 -> TL_51 )	   : TP_51
+          bool	清洗处离子风_开	(  52,	 "清洗维护" 	 -> TL_52 )	   : TP_52
+          bool	清洗处离子风_关	(  53,	 "清洗维护" 	 -> TL_53 )	   : TP_53
+          bool	Z1刀片吹气_开	(  54,	 "载台维护" 	 -> TL_54 )	   : TP_54
+          bool	Z1刀片吹气_关	(  55,	 "载台维护" 	 -> TL_55 )	   : TP_55
+          bool	Z2刀片吹气_开	(  56,	 "载台维护" 	 -> TL_56 )	   : TP_56
+          bool	Z2刀片吹气_关	(  57,	 "载台维护" 	 -> TL_57 )	   : TP_57
+          bool	清洗吹气_开	(  58,	 "清洗维护" 	 -> TL_58 )	   : TP_58
+          bool	清洗吹气_关	(  59,	 "清洗维护" 	 -> TL_59 )	   : TP_59
+          bool	Z1NCS吹气_开	(  60,	 "载台维护" 	 -> TL_60 )	   : TP_60
+          bool	Z1NCS吹气_关	(  61,	 "载台维护" 	 -> TL_61 )	   : TP_61
+          bool	Z2NCS吹气_开	(  62,	 "载台维护" 	 -> TL_62 )	   : TP_62
+          bool	Z2NCS吹气_关	(  63,	 "载台维护" 	 -> TL_63 )	   : TP_63
+          bool	气帘_开	(  64,	 "载台维护" 	 -> TL_64 )	   : TP_64
+          bool	气帘_关	(  65,	 "载台维护" 	 -> TL_65 )	   : TP_65
+          bool	Z1精相机切割道吹气_开	(  66,	 "载台维护" 	 -> TL_66 )	   : TP_66
+          bool	Z1精相机切割道吹气_关	(  67,	 "载台维护" 	 -> TL_67 )	   : TP_67
+          bool	Z2精相机切割道吹气_开	(  68,	 "载台维护" 	 -> TL_68 )	   : TP_68
+          bool	Z2精相机切割道吹气_关	(  69,	 "载台维护" 	 -> TL_69 )	   : TP_69
+          bool	Z1主轴_锁定	(  70,	 "载台维护" 	 -> TL_70 )	   : TP_70
+          bool	Z1主轴_解锁	(  71,	 "载台维护" 	 -> TL_71 )	   : TP_71
+          bool	Z2主轴_锁定	(  72,	 "载台维护" 	 -> TL_72 )	   : TP_72
+          bool	Z2主轴_解锁	(  73,	 "载台维护" 	 -> TL_73 )	   : TP_73
+          bool	预留	(  74,	 "预留" 	 -> TL_74 )	   : TP_74
+          bool	预留	(  75,	 "预留" 	 -> TL_75 )	   : TP_75
+          bool	预留	(  76,	 "预留" 	 -> TL_76 )	   : TP_76
+          bool	预留	(  77,	 "预留" 	 -> TL_77 )	   : TP_77
+            bool	上手臂平移气缸_前进	(  78,	 "电梯维护" 	 -> TL_78 )	   : TP_78
+          bool	上手臂平移气缸_后退	(  79,	 "电梯维护" 	 -> TL_79 )	   : TP_79
+          bool	Z1Blade_开	(  80,	 "载台维护" 	 -> TL_80 )	   : TP_80
+          bool	Z1Blade_关	(  81,	 "载台维护" 	 -> TL_81 )	   : TP_81
+          bool	Z1Shower_开	(  82,	 "载台维护" 	 -> TL_82 )	   : TP_82
+          bool	Z1Shower_关	(  83,	 "载台维护" 	 -> TL_83 )	   : TP_83
+          bool	Z1Spray_开	(  84,	 "载台维护" 	 -> TL_84 )	   : TP_84
+          bool	Z1Spray_关	(  85,	 "载台维护" 	 -> TL_85 )	   : TP_85
+          bool	Z2Blade_开	(  88,	 "载台维护" 	 -> TL_88 )	   : TP_88
+          bool	Z2Blade_关	(  89,	 "载台维护" 	 -> TL_89 )	   : TP_89
+          bool	Z2Shower_开	(  90,	 "载台维护" 	 -> TL_90 )	   : TP_90
+          bool	Z2Shower_关	(  91,	 "载台维护" 	 -> TL_91 )	   : TP_91
+          bool	Z2Spray_开	(  92,	 "载台维护" 	 -> TL_92 )	   : TP_92
+          bool	Z2Spray_关	(  93,	 "载台维护" 	 -> TL_93 )	   : TP_93
+          bool	清洗桶喷水_开	(  96,	 "清洗维护" 	 -> TL_96 )	   : TP_96
+          bool	清洗桶喷水_关	(  97,	 "清洗维护" 	 -> TL_97 )	   : TP_97
+          bool	水帘_开	(  98,	 "载台维护" 	 -> TL_98 )	   : TP_98
+          bool	水帘_关	(  99,	 "载台维护" 	 -> TL_99 )	   : TP_99
+          bool	Z1NCS喷水_开	(  100,	 "载台维护" 	 -> TL_100 )	   : TP_100
+          bool	Z1NCS喷水_关	(  101,	 "载台维护" 	 -> TL_101 )	   : TP_101
+          bool	Z2NCS喷水_开	(  102,	 "载台维护" 	 -> TL_102 )	   : TP_102
+          bool	Z2NCS喷水_关	(  103,	 "载台维护" 	 -> TL_103 )	   : TP_103
+          bool	氮气_开	(  104,	 "预留" 	 -> TL_104 )	   : TP_104
+          bool	氮气_关	(  105,	 "预留" 	 -> TL_105 )	   : TP_105
+          bool	预留	(  106,	 "预留" 	 -> TL_106 )	   : TP_106
+          bool	预留	(  107,	 "预留" 	 -> TL_107 )	   : TP_107
+          bool	预留	(  108,	 "预留" 	 -> TL_108 )	   : TP_108
+          bool	预留	(  109,	 "预留" 	 -> TL_109 )	   : TP_109
+          bool	正常切割完成标志	(  110,	 "预留" 	 -> TL_110 )	   : TP_110
+          bool	切割中断结束标志	(  111,	 "预留" 	 -> TL_111 )	   : TP_111
+          bool	启用安全门锁标志	(  112,	 "预留" 	 -> TL_112 )	   : TP_112
+          bool	启用料片检查标志	(  113,	 "预留" 	 -> TL_113 )	   : TP_113
+          bool	料片送回抽屉标志	(  114,	 "预留" 	 -> TL_114 )	   : TP_114
+          bool	启用UV光照标志	(  115,	 "预留" 	 -> TL_115 )	   : TP_115
+          bool	启用清洗载台标志	(  116,	 "预留" 	 -> TL_116 )	   : TP_116
+          bool	禁用清洗流程标志	(  117,	 "预留" 	 -> TL_117 )	   : TP_117
+          bool	预留	(  118,	 "预留" 	 -> TL_118 )	   : TP_118
+          bool	检查料片结束标志标志	(  119,	 "预留" 	 -> TL_119 )	   : TP_119
+          bool	检查料片时启用强制暂停标志	(  120,	 "预留" 	 -> TL_120 )	   : TP_120
+          bool	离子风强制关闭标志	(  121,	 "预留" 	 -> TL_121 )	   : TP_121
+          bool	离子风强制开启标志	(  122,	 "预留" 	 -> TL_122 )	   : TP_122
+          bool	预留	(  123,	 "预留" 	 -> TL_123 )	   : TP_123
+          bool	预留	(  124,	 "预留" 	 -> TL_124 )	   : TP_124
+          bool	预留	(  125,	 "预留" 	 -> TL_125 )	   : TP_125
+          bool	预留	(  126,	 "预留" 	 -> TL_126 )	   : TP_126
+          bool	预留	(  127,	 "预留" 	 -> TL_127 )	   : TP_127
+          bool	四色灯标志位1	(  128,	 "预留" 	 -> TL_128 )	   : TP_128
+          bool	四色灯标志位2	(  129,	 "预留" 	 -> TL_129 )	   : TP_129
+          bool	四色灯标志位3	(  130,	 "预留" 	 -> TL_130 )	   : TP_130
+          bool	预留	(  131,	 "预留" 	 -> TL_131 )	   : TP_131
+          bool	静音触发信号	(  132,	 "预留" 	 -> TL_132 )	   : TP_132
+	}                                        
+}
+[Mode = IOCmd, GroupName = 电梯维护, GroupIndex = 1]
+SDC_PARA.SDC_PARA_Struct_Block()
+{
+	IOControls1()
+	{
+          bool	上料吸盘真空_吸	(  10,	 "电梯维护" 	 -> TL_10 )
+          bool	上料吸盘真空_破	(  11,	 "电梯维护" 	 -> TL_11 )		
+	} 
+	IOControls2()
+	{
+          bool	下料吸盘真空_吸	(  12,	 "电梯维护" 	 -> TL_12 )
+          bool	下料吸盘真空_破	(  13,	 "电梯维护" 	 -> TL_13 )		
+	} 
+	IOControls3()
+	{
+          bool	夹爪防撞气缸_前进	(  30,	 "电梯维护" 	 -> TL_30 )
+          bool	夹爪防撞气缸_后退	(  31,	 "电梯维护" 	 -> TL_31 )		
+	}   
+	
+    IOControls4()
+	{
+          bool	夹爪_松开	(  32,	 "电梯维护" 	 -> TL_32 )
+          bool	夹爪_夹紧	(  33,	 "电梯维护" 	 -> TL_33 )
+	}    	
+	
+	IOControls5()
+	{
+          bool	上料处离子风_开	(  50,	 "电梯维护" 	 -> TL_50 )
+          bool	上料处离子风_关	(  51,	 "电梯维护" 	 -> TL_51 )  
+	}
+IOControls6()
+	{
+          bool	上料安全门_锁定	(  1,	 "电梯维护" 	 -> TL_1 )
+          bool	上料安全门_解锁	(  2,	 "电梯维护" 	 -> TL_2 )		
+	} 
+IOControls7()
+	{
+          bool	氮气_开	(  104,	 "电梯维护" 	 -> TL_104 )
+          bool	氮气_关	(  105,	 "电梯维护" 	 -> TL_105 )		
+	} 
+IOControls8()
+	{
+          bool	上手臂平移气缸_前进	(  78,	 "电梯维护" 	 -> TL_78 )
+          bool	上手臂平移气缸_后退	(  79,	 "电梯维护" 	 -> TL_79 )		
+	} 
+}
+
+[Mode = IOCmd, GroupName = 载台维护, GroupIndex = 2]
+SDC_PARA.SDC_PARA_Struct_Block()
+{
+	IOControls1()
+	{
+          bool	切割防护门_锁定	(  46,	 "载台维护" 	 -> TL_46 )
+          bool	切割防护门_解锁	(  47,	 "载台维护" 	 -> TL_47 )
+	}    
+	IOControls2()
+	{
+          bool	BASE真空_吸	(  16,	 "载台维护" 	 -> TL_16 )
+          bool	BASE真空_破	(  17,	 "载台维护" 	 -> TL_17 )
+	}   
+	IOControls3()
+	{
+          bool	加工盘真空_吸	(  18,	 "载台维护" 	 -> TL_18 )
+          bool	加工盘真空_破	(  19,	 "载台维护" 	 -> TL_19 )
+	}   
+	IOControls4()
+	{
+          bool	片环气缸_压紧	(  38,	 "载台维护" 	 -> TL_38 )
+          bool	片环气缸_释放	(  39,	 "载台维护" 	 -> TL_39 )
+	}   
+	IOControls5()
+	{
+          bool	Z1主轴_锁定	(  70,	 "载台维护" 	 -> TL_70 )
+          bool	Z1主轴_解锁	(  71,	 "载台维护" 	 -> TL_71 )
+	}   
+	IOControls6()
+	{
+          bool	Z2主轴_锁定	(  72,	 "载台维护" 	 -> TL_72 )
+          bool	Z2主轴_解锁	(  73,	 "载台维护" 	 -> TL_73 )
+	}   
+	IOControls7()
+	{
+          bool	Z1Blade_开	(  80,	 "载台维护" 	 -> TL_80 )
+          bool	Z1Blade_关	(  81,	 "载台维护" 	 -> TL_81 )
+          
+	}   
+	IOControls8()
+	{
+          bool	Z1Shower_开	(  82,	 "载台维护" 	 -> TL_82 )
+          bool	Z1Shower_关	(  83,	 "载台维护" 	 -> TL_83 )
+	}
+	IOControls9()
+	{
+          bool	Z1Spray_开	(  84,	 "载台维护" 	 -> TL_84 )
+          bool	Z1Spray_关	(  85,	 "载台维护" 	 -> TL_85 )
+	}   
+	IOControls10()
+	{
+          bool	Z1刀架气缸_推出	(  34,	 "载台维护" 	 -> TL_34 )
+          bool	Z1刀架气缸_返回	(  35,	 "载台维护" 	 -> TL_35 )
+	}   
+	IOControls11()
+	{
+          bool	Z1刀片吹气_开	(  54,	 "载台维护" 	 -> TL_54 )
+          bool	Z1刀片吹气_关	(  55,	 "载台维护" 	 -> TL_55 )
+          
+	}   
+          IOControls12()
+	{
+          bool	Z1精相机切割道吹气_开	(  66,	 "载台维护" 	 -> TL_66 )
+          bool	Z1精相机切割道吹气_关	(  67,	 "载台维护" 	 -> TL_67 )
+	}  
+	IOControls13()
+	{
+          bool	Z2Blade_开	(  88,	 "载台维护" 	 -> TL_88 )
+          bool	Z2Blade_关	(  89,	 "载台维护" 	 -> TL_89 )
+	}   
+	IOControls14()
+	{
+          bool	Z2Shower_开	(  90,	 "载台维护" 	 -> TL_90 )
+          bool	Z2Shower_关	(  91,	 "载台维护" 	 -> TL_91 )
+	}
+	IOControls15()
+	{
+          bool	Z2Spray_开	(  92,	 "载台维护" 	 -> TL_92 )
+          bool	Z2Spray_关	(  93,	 "载台维护" 	 -> TL_93 )
+	}   
+	IOControls16()
+	{
+          bool	Z2刀架气缸_推出	(  36,	 "载台维护" 	 -> TL_36 )
+          bool	Z2刀架气缸_返回	(  37,	 "载台维护" 	 -> TL_37 )
+	}   
+	IOControls17()
+	{
+          bool	Z2刀片吹气_开	(  56,	 "载台维护" 	 -> TL_56 )
+          bool	Z2刀片吹气_关	(  57,	 "载台维护" 	 -> TL_57 )
+	}   
+          IOControls18()
+	{
+          bool	Z2精相机切割道吹气_开	(  68,	 "载台维护" 	 -> TL_68 )
+          bool	Z2精相机切割道吹气_关	(  69,	 "载台维护" 	 -> TL_69 )
+	}
+	IOControls19()
+	{
+           bool	Z1NCSCover_打开	(  40,	 "载台维护" 	 -> TL_40 )
+          bool	Z1NCSCover_关闭	(  41,	 "载台维护" 	 -> TL_41 )
+	}   
+	IOControls20()
+	{
+          bool	Z1NCS喷水_开	(  100,	 "载台维护" 	 -> TL_100 )
+          bool	Z1NCS喷水_关	(  101,	 "载台维护" 	 -> TL_101 )
+	}   
+	IOControls21()
+	{
+          bool	Z1NCS吹气_开	(  60,	 "载台维护" 	 -> TL_60 )
+          bool	Z1NCS吹气_关	(  61,	 "载台维护" 	 -> TL_61 )
+	}  
+	IOControls22()
+	{
+          bool	Z2NCSCover_打开	(  42,	 "载台维护" 	 -> TL_42 )
+          bool	Z2NCSCover_关闭	(  43,	 "载台维护" 	 -> TL_43 )
+	}  
+	IOControls23()
+	{
+          bool	Z2NCS喷水_开	(  102,	 "载台维护" 	 -> TL_102 )
+          bool	Z2NCS喷水_关	(  103,	 "载台维护" 	 -> TL_103 )
+	}
+	IOControls24()
+	{
+          bool	Z2NCS吹气_开	(  62,	 "载台维护" 	 -> TL_62 )
+          bool	Z2NCS吹气_关	(  63,	 "载台维护" 	 -> TL_63 )
+	}
+         IOControls25()
+	{
+          bool	水帘_开	(  98,	 "载台维护" 	 -> TL_98 )
+          bool	水帘_关	(  99,	 "载台维护" 	 -> TL_99 )
+	}  	
+	IOControls26()
+	{
+          bool	气帘_开	(  64,	 "载台维护" 	 -> TL_64 )
+          bool	气帘_关	(  65,	 "载台维护" 	 -> TL_65 )
+	}  
+	
+}
+[Mode = IOCmd, GroupName = 清洗维护, GroupIndex = 3]
+SDC_PARA.SDC_PARA_Struct_Block()
+{
+	IOControls1()
+	{
+          bool	清洗盘真空_吸	(  14,	 "清洗维护" 	 -> TL_14 )
+          bool	清洗盘真空_破	(  15,	 "清洗维护" 	 -> TL_15 ) 
+	}
+	IOControls3()
+	{
+          bool	清洗处离子风_开	(  52,	 "清洗维护" 	 -> TL_52 )
+          bool	清洗处离子风_关	(  53,	 "清洗维护" 	 -> TL_53 )
+	}
+	
+	IOControls4()
+	{
+          bool	清洗吹气_开	(  58,	 "清洗维护" 	 -> TL_58 )
+          bool	清洗吹气_关	(  59,	 "清洗维护" 	 -> TL_59 )
+	}
+	
+	IOControls5()
+	{
+          bool	清洗桶喷水_开	(  96,	 "清洗维护" 	 -> TL_96 )
+          bool	清洗桶喷水_关	(  97,	 "清洗维护" 	 -> TL_97 )
+	}     
+IOControls6()
+	{
+          bool	清洗挡水帘_开	(  44,	 "清洗维护" 	 -> TL_44 )
+          bool	清洗挡水帘_关	(  45,	 "清洗维护" 	 -> TL_45 )
+	}                                       
+}
+//IO状态部分
+[Mode = IOState, GroupName = ReadOnlyState, GroupIndex = 4]
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	ReadOnlyState()
+	{
+		bool 小料盒在位检测    	(  0, "预留") : TL_0
+	}
+}
+
+[Mode = IOState, GroupName = Input, GroupIndex = 5]
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	Input()
+	{
+        bool	EMO急停开关	  (  0, "X10010") : Input_0
+        bool	UPS在线信号	  (  1, "X10011") : Input_1
+        bool	UPS电池在线信号	  (  2, "X10012") : Input_2
+        bool	维护开关	  (  3, "X10013") : Input_3
+        bool	DD漏水检测信号	  (  4, "X10014") : Input_4
+        bool	X轴漏水检测信号	  (  5, "X10015") : Input_5
+        bool	水路板漏水检测信号	  (  6, "X10016") : Input_6
+        bool	排水管漏水检测信号	  (  7, "X10017") : Input_7
+        bool	上料处离子风报警	  (  8, "X10018") : Input_8
+        bool	下料处离子风报警	  (  9, "X10019") : Input_9
+        bool	左侧安全门锁定信号	  (  10, "X1001A") : Input_10
+        bool	预留	  (  11, "X1001B") : Input_11
+        bool	左侧安全门感应信号	  (  12, "X1001C") : Input_12
+        bool	右侧安全门感应信号	  (  13, "X1001D") : Input_13
+        bool	右侧安全门锁定信号	  (  14, "X1001E") : Input_14
+        bool	预留	  (  15, "X1001F") : Input_15
+        bool	小料盒在位检测1	  (  16, "X10020") : Input_16
+        bool	预留	  (  17, "X10021") : Input_17
+        bool	大料盒在位检测1	  (  18, "X10022") : Input_18
+        bool	预留	  (  19, "X10023") : Input_19
+        bool	检料抽屉在位检测	  (  20, "X10024") : Input_20
+        bool	UV抽屉在位检测	  (  21, "X10025") : Input_21
+        bool	检料料片在位检测	  (  22, "X10026") : Input_22
+        bool	UV料片在位检测	  (  23, "X10027") : Input_23
+        bool	规整Frame在位检测1	  (  24, "X10028") : Input_24
+        bool	规整Frame在位检测2	  (  25, "X10029") : Input_25
+        bool	预留	  (  26, "X1002A") : Input_26
+        bool	预留	  (  27, "X1002B") : Input_27
+        bool	预留	  (  28, "X1002C") : Input_28
+        bool	预留	  (  29, "X1002D") : Input_29
+        bool	料库门关闭信号	  (  30, "X1002E") : Input_30
+        bool	预留	  (  31, "X1002F") : Input_31
+        bool	夹爪防撞气缸前进检	  (  32, "X10030") : Input_32
+        bool	夹爪防撞气缸后退检	  (  33, "X10031") : Input_33
+        bool	夹爪松开检	  (  34, "X10032") : Input_34
+        bool	夹爪夹紧检	  (  35, "X10033") : Input_35
+        bool	左刀轮推杆气缸推出检	(  36, "X10034") : Input_36
+        bool	左刀轮推杆气缸返回检	  (  37, "X10035") : Input_37
+        bool	右刀轮推杆气缸推出检	  (  38, "X10036") : Input_38
+        bool	右刀轮推杆气缸返回检	  (  39, "X10037") : Input_39
+        bool	预留	  (  40, "X10038") : Input_40
+        bool	预留	  (  41, "X10039") : Input_41
+        bool	NCS左护罩打开检	  (  42, "X1003A") : Input_42
+        bool	NCS左护罩关闭检	  (  43, "X1003B") : Input_43
+        bool	NCS右护罩打开检	  (  44, "X1003C") : Input_44
+        bool	NCS右护罩关闭检	  (  45, "X1003D") : Input_45
+        bool	预留	  (  46, "X1003E") : Input_46
+        bool	预留	  (  47, "X1003F") : Input_47
+        bool	左侧刀片冷却水流量检	  (  48, "X10040") : Input_48
+        bool	左侧刀片切割道冲洗水流量检	  (  49, "X10041") : Input_49
+        bool	左侧刀片外冲洗水流量检	  (  50, "X10042") : Input_50
+        bool	预留	  (  51, "X10043") : Input_51
+        bool	右侧刀片冷却水流量检	  (  52, "X10044") : Input_52
+        bool	右侧刀片切割道冲洗水流量检	  (  53, "X10045") : Input_53
+        bool	右侧刀片外冲洗水流量检	  (  54, "X10046") : Input_54
+        bool	预留	  (  55, "X10047") : Input_55
+        bool	清洗桶喷水流量检	  (  56, "X10048") : Input_56
+        bool	左侧主轴冷却水流量检	  (  57, "X10049") : Input_57
+        bool	右侧主轴冷却水流量检	  (  58, "X1004A") : Input_58
+        bool	主轴1BBD磨损阈值检测	  (  59, "X1004B") : Input_59
+        bool	主轴2BBD破损阈值检测	  (  60, "X1004C") : Input_60
+        bool	主轴1BBD磨损阈值检测	  (  61, "X1004D") : Input_61
+        bool	主轴2BBD破损阈值检测	  (  62, "X1004E") : Input_62
+        bool	预留	  (  63, "X1004F") : Input_63
+        bool	上手臂平移气缸返回位	  (  64, "X10050") : Input_64
+        bool	上手臂平移气缸动作位	  (  65, "X10051") : Input_65
+        bool	切割区维护开关信号	  (  66, "X10052") : Input_66
+        bool	搬运区维护开关信号	  (  67, "X10053") : Input_67
+        bool	清洗桶盖打开状态检1	  (  68, "X10054") : Input_68
+        bool	清洗桶盖闭合状态检	  (  69, "X10055") : Input_69
+        bool	王冬用的	  (  70, "X10056") : Input_70
+        bool	预留	  (  71, "X10057") : Input_71
+        bool	预留	  (  72, "X10058") : Input_72
+        bool	预留	  (  73, "X10059") : Input_73
+        bool	料盒检料光纤1	  (  74, "X1005A") : Input_74
+        bool	料盒检料光纤2	  (  75, "X1005B") : Input_75
+        bool	料盒偏出检	  (  76, "X1005C") : Input_76
+        bool	钥匙开关	  (  77, "X1005D") : Input_77
+        bool	动力上电信号	  (  78, "X1005E") : Input_78
+        bool	风机上电	  (  79, "X1005F") : Input_79
+        bool	预留	  (  80, "X10060") : Input_80
+        bool	X轴液位检测	  (  81, "X10061") : Input_81
+        bool	Y1运动干涉检	  (  82, "X10062") : Input_82
+        bool	预留	  (  83, "X10063") : Input_83
+        bool	预留	  (  84, "X10064") : Input_84
+        bool	预留	  (  85, "X10065") : Input_85	
+		bool 预留 				(  86, "X10066") : Input_86
+		bool 预留 			(  87, "X10067") : Input_87
+		bool 预留 					(  88, "X10068") : Input_88
+        bool	切割安全门气缸1锁定检	  (  89, "X10069") : Input_89
+        bool	切割安全门气缸1解锁检	  (  90, "X1006A") : Input_90
+        bool	切割安全门气缸2锁定检	  (  91, "X1006B") : Input_91
+        bool	切割安全门气缸2解锁检	  (  92, "X1006C") : Input_92
+        bool	切割门1关闭检	  (  93, "X1006D") : Input_93
+        bool	切割门2到位检	  (  94, "X1006E") : Input_94
+        bool	预留	  (  95, "X1006F") : Input_95
+        bool	预留	  (  96, "X10070") : Input_96
+        bool	预留	  (  97, "X10071") : Input_97
+        bool	预留	  (  98, "X10072") : Input_98
+        bool	预留	  (  99, "X10073") : Input_99
+        bool	预留	  (  100, "X10074") : Input_100
+        bool	预留	  (  101, "X10075") : Input_101
+        bool	预留	  (  102, "X10076") : Input_102
+        bool	预留	  (  103, "X10077") : Input_103
+        bool	预留	  (  104, "X10078") : Input_104
+        bool	预留	  (  105, "X10079") : Input_105
+        bool	预留	  (  106, "X1007A") : Input_106
+        bool	预留	  (  107, "X1007B") : Input_107
+        bool	预留	  (  108, "X1007C") : Input_108
+        bool	预留	  (  109, "X1007D") : Input_109
+        bool	预留	  (  110, "X1007E") : Input_110
+        bool	预留	  (  111, "X1007F") : Input_111
+	}
+}
+
+
+[Mode = IOState, GroupName = Output, GroupIndex = 12]
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	Output()
+	{
+        bool	关机请求信号	  (  0, "Y10080") : Output_0
+        bool	伺服STO信号	  (  1, "Y10081") : Output_1
+        bool	主轴STO信号	  (  2, "Y10082") : Output_2
+        bool	预留	  (  3, "Y10083") : Output_3
+        bool	左侧搬送区安全门锁控制1	  (  4, "Y10084") : Output_4
+        bool	右侧搬送区安全门锁控制2	  (  5, "Y10085") : Output_5
+        bool	预留	  (  6, "Y10086") : Output_6
+        bool	预留	  (  7, "Y10087") : Output_7
+        bool	信号灯绿	  (  8, "Y10088") : Output_8
+        bool	信号灯黄	  (  9, "Y10089") : Output_9
+        bool	信号灯红	  (  10, "Y1008A") : Output_10
+        bool	信号灯白	  (  11, "Y1008B") : Output_11
+        bool	信号灯蜂鸣器	  (  12, "Y1008C") : Output_12
+        bool	切割区维护指示灯	  (  13, "Y1008D") : Output_13
+        bool	搬运区维护指示灯	  (  14, "Y1008E") : Output_14
+        bool	预留	  (  15, "Y1008F") : Output_15
+        bool	左侧刀片冷却水电磁阀	  (  16, "Y10090") : Output_16
+        bool	预留	  (  17, "Y10091") : Output_17
+        bool	预留	  (  18, "Y10092") : Output_18
+        bool	预留	  (  19, "Y10093") : Output_19
+        bool	右侧刀片冷却水电磁阀	  (  20, "Y10094") : Output_20
+        bool	预留	  (  21, "Y10095") : Output_21
+        bool	预留	  (  22, "Y10096") : Output_22
+        bool	预留	  (  23, "Y10097") : Output_23
+        bool	清洗桶喷水电磁阀	  (  24, "Y10098") : Output_24
+        bool	水帘电磁阀	  (  25, "Y10099") : Output_25
+        bool	NCS左侧喷水电磁阀	  (  26, "Y1009A") : Output_26
+        bool	NCS右侧喷水电磁阀	  (  27, "Y1009B") : Output_27
+        bool	UV_N2电磁阀	  (  28, "Y1009C") : Output_28
+        bool	上手臂平移阀返回	  (  29, "Y1009D") : Output_29
+        bool	上手臂平移阀动作	  (  30, "Y1009E") : Output_30
+        bool	预留	  (  31, "Y1009F") : Output_31
+        bool	清洗盘加工物吸真空阀(  32, "Y10100") : Output_32
+        bool	清洗盘加工物破真空阀	  (  33, "Y10101") : Output_33
+        bool	BASE板吸真空电磁阀	  (  34, "Y10102") : Output_34
+        bool	BASE板破真空电磁阀	  (  35, "Y10103") : Output_35
+        bool	加工盘吸真空电磁阀	  (  36, "Y10104") : Output_36
+        bool	加工盘破真空电磁阀	  (  37, "Y10105") : Output_37
+        bool	接触式测高切换继电器K1	  (  38, "Y10106") : Output_38
+        bool	接触式测高切换继电器K2	  (  39, "Y10107") : Output_39
+        bool	接触式测高切换继电器K3	  (  40, "Y10108") : Output_40
+        bool	接触式测高切换继电器K4	  (  41, "Y10109") : Output_41
+        bool	接触式测高切换继电器K5	  (  42, "Y1010A") : Output_42
+        bool	搬运区灯光LED1	(  43, "Y1010B") : Output_43
+        bool	切割区灯光LED2	  (  44, "Y1010C") : Output_44
+        bool	预留	  (  45, "Y1010D") : Output_45
+        bool	预留	  (  46, "Y1010E") : Output_46
+        bool	预留	  (  47, "Y1010F") : Output_47
+        bool	上料处离子风	  (  48, "Y10110") : Output_48
+        bool	清洗处离子风	  (  49, "Y10111") : Output_49
+        bool	Z1刀片吹气	  (  50, "Y10112") : Output_50
+        bool	Z2刀片吹气	  (  51, "Y10113") : Output_51
+        bool	清洗吹气	  (  52, "Y10114") : Output_52
+        bool	Z1_NCS吹气	  (  53, "Y10115") : Output_53
+        bool	Z2_NCS吹气	  (  54, "Y10116") : Output_54
+        bool	气帘电磁阀	  (  55, "Y10117") : Output_55
+        bool	Z1相机吹气	  (  56, "Y10118") : Output_56
+        bool	预留	  (  57, "Y10119") : Output_57
+        bool	Z1主轴锁止	  (  58, "Y1011A") : Output_58
+        bool	Z2主轴锁止	  (  59, "Y1011B") : Output_59
+        bool	清洗桶盖闭合	  (  60, "Y1011C") : Output_60
+        bool	清洗桶盖打开	  (  61, "Y1011D") : Output_61
+        bool	预留	  (  62, "Y1011E") : Output_62
+        bool	预留	  (  63, "Y1011F") : Output_63
+        bool	预留	  (  64, "Y10110") : Output_64
+        bool	预留	  (  65, "Y10111") : Output_65
+        bool	预留	  (  66, "Y10112") : Output_66
+        bool	预留	  (  67, "Y10113") : Output_67
+        bool	预留	  (  68, "Y10114") : Output_68
+        bool	预留	  (  69, "Y10115") : Output_69
+        bool	预留	  (  70, "Y10116") : Output_70
+        bool	预留	  (  71, "Y10117") : Output_71
+        bool	预留	  (  72, "Y10118") : Output_72
+        bool	预留	  (  73, "Y10119") : Output_73
+        bool	预留	  (  74, "Y1011A") : Output_74
+        bool	预留	  (  75, "Y1011B") : Output_75
+        bool	预留	  (  76, "Y1011C") : Output_76
+        bool	预留	  (  77, "Y1011D") : Output_77
+        bool	预留	  (  78, "Y1011E") : Output_78
+        bool	预留	  (  79, "Y1011F") : Output_79
+	}
+}
+
+
+//PLC报警
+[Mode = Alarm]
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	Alarms()
+	{
+		bool Alarm_0
+		(
+			0
+		) : Alarm_0
+		bool Alarm_1(1) : Alarm_1
+		bool Alarm_2(2) : Alarm_2
+		bool Alarm_3(3) : Alarm_3
+		bool Alarm_4(4) : Alarm_4
+		bool Alarm_5(5) : Alarm_5
+		bool Alarm_6(6) : Alarm_6
+		bool Alarm_7(7) : Alarm_7
+		bool Alarm_8(8) : Alarm_8
+		bool Alarm_9(9) : Alarm_9
+		bool Alarm_10(10) : Alarm_10
+		bool Alarm_11(11) : Alarm_11
+		bool Alarm_12(12) : Alarm_12
+		bool Alarm_13(13) : Alarm_13
+		bool Alarm_14(14) : Alarm_14
+		bool Alarm_15(15) : Alarm_15
+		bool Alarm_16(16) : Alarm_16
+		bool Alarm_17(17) : Alarm_17
+		bool Alarm_18(18) : Alarm_18
+		bool Alarm_19(19) : Alarm_19
+		bool Alarm_20(20) : Alarm_20
+		bool Alarm_21(21) : Alarm_21
+		bool Alarm_22(22) : Alarm_22
+		bool Alarm_23(23) : Alarm_23
+		bool Alarm_24(24) : Alarm_24
+		bool Alarm_25(25) : Alarm_25
+		bool Alarm_26(26) : Alarm_26
+		bool Alarm_27(27) : Alarm_27
+		bool Alarm_28(28) : Alarm_28
+		bool Alarm_29(29) : Alarm_29
+		bool Alarm_30(30) : Alarm_30
+		bool Alarm_31(31) : Alarm_31
+		bool Alarm_32(32) : Alarm_32
+		bool Alarm_33(33) : Alarm_33
+		bool Alarm_34(34) : Alarm_34
+		bool Alarm_35(35) : Alarm_35
+		bool Alarm_36(36) : Alarm_36
+		bool Alarm_37(37) : Alarm_37
+		bool Alarm_38(38) : Alarm_38
+		bool Alarm_39(39) : Alarm_39
+		bool Alarm_40(40) : Alarm_40
+		bool Alarm_41(41) : Alarm_41
+		bool Alarm_42(42) : Alarm_42
+		bool Alarm_43(43) : Alarm_43
+		bool Alarm_44(44) : Alarm_44
+		bool Alarm_45(45) : Alarm_45
+		bool Alarm_46(46) : Alarm_46
+		bool Alarm_47(47) : Alarm_47
+		bool Alarm_48(48) : Alarm_48
+		bool Alarm_49(49) : Alarm_49
+		bool Alarm_50(50) : Alarm_50
+		bool Alarm_51(51) : Alarm_51
+		bool Alarm_52(52) : Alarm_52
+		bool Alarm_53(53) : Alarm_53
+		bool Alarm_54(54) : Alarm_54
+		bool Alarm_55(55) : Alarm_55
+		bool Alarm_56(56) : Alarm_56
+		bool Alarm_57(57) : Alarm_57
+		bool Alarm_58(58) : Alarm_58
+		bool Alarm_59(59) : Alarm_59
+		bool Alarm_60(60) : Alarm_60
+		bool Alarm_61(61) : Alarm_61
+		bool Alarm_62(62) : Alarm_62
+		bool Alarm_63(63) : Alarm_63
+		bool Alarm_64(64) : Alarm_64
+		bool Alarm_65(65) : Alarm_65
+		bool Alarm_66(66) : Alarm_66
+		bool Alarm_67(67) : Alarm_67
+		bool Alarm_68(68) : Alarm_68
+		bool Alarm_69(69) : Alarm_69
+		bool Alarm_70(70) : Alarm_70
+		bool Alarm_71(71) : Alarm_71
+		bool Alarm_72(72) : Alarm_72
+		bool Alarm_73(73) : Alarm_73
+		bool Alarm_74(74) : Alarm_74
+		bool Alarm_75(75) : Alarm_75
+		bool Alarm_76(76) : Alarm_76
+		bool Alarm_77(77) : Alarm_77
+		bool Alarm_78(78) : Alarm_78
+		bool Alarm_79(79) : Alarm_79
+		bool Alarm_80(80) : Alarm_80
+		bool Alarm_81(81) : Alarm_81
+		bool Alarm_82(82) : Alarm_82
+		bool Alarm_83(83) : Alarm_83
+		bool Alarm_84(84) : Alarm_84
+		bool Alarm_85(85) : Alarm_85
+		bool Alarm_86(86) : Alarm_86
+		bool Alarm_87(87) : Alarm_87
+		bool Alarm_88(88) : Alarm_88
+		bool Alarm_89(89) : Alarm_89
+		bool Alarm_90(90) : Alarm_90
+		bool Alarm_91(91) : Alarm_91
+		bool Alarm_92(92) : Alarm_92
+		bool Alarm_93(93) : Alarm_93
+		bool Alarm_94(94) : Alarm_94
+		bool Alarm_95(95) : Alarm_95
+		bool Alarm_96(96) : Alarm_96
+		bool Alarm_97(97) : Alarm_97
+		bool Alarm_98(98) : Alarm_98
+		bool Alarm_99(99) : Alarm_99
+		bool Alarm_100(100) : Alarm_100
+		bool Alarm_101(101) : Alarm_101
+		bool Alarm_102(102) : Alarm_102
+		bool Alarm_103(103) : Alarm_103
+		bool Alarm_104(104) : Alarm_104
+		bool Alarm_105(105) : Alarm_105
+		bool Alarm_106(106) : Alarm_106
+		bool Alarm_107(107) : Alarm_107
+		bool Alarm_108(108) : Alarm_108
+		bool Alarm_109(109) : Alarm_109
+		bool Alarm_110(110) : Alarm_110
+		bool Alarm_111(111) : Alarm_111
+		bool Alarm_112(112) : Alarm_112
+		bool Alarm_113(113) : Alarm_113
+		bool Alarm_114(114) : Alarm_114
+		bool Alarm_115(115) : Alarm_115
+		bool Alarm_116(116) : Alarm_116
+		bool Alarm_117(117) : Alarm_117
+		bool Alarm_118(118) : Alarm_118
+		bool Alarm_119(119) : Alarm_119
+		bool Alarm_120(120) : Alarm_120
+		bool Alarm_121(121) : Alarm_121
+		bool Alarm_122(122) : Alarm_122
+		bool Alarm_123(123) : Alarm_123
+		bool Alarm_124(124) : Alarm_124
+		bool Alarm_125(125) : Alarm_125
+		bool Alarm_126(126) : Alarm_126
+		bool Alarm_127(127) : Alarm_127
+		bool Alarm_128(128) : Alarm_128
+		bool Alarm_129(129) : Alarm_129
+		bool Alarm_130(130) : Alarm_130
+		bool Alarm_131(131) : Alarm_131
+		bool Alarm_132(132) : Alarm_132
+		bool Alarm_133(133) : Alarm_133
+		bool Alarm_134(134) : Alarm_134
+		bool Alarm_135(135) : Alarm_135
+		bool Alarm_136(136) : Alarm_136
+		bool Alarm_137(137) : Alarm_137
+		bool Alarm_138(138) : Alarm_138
+		bool Alarm_139(139) : Alarm_139
+		bool Alarm_140(140) : Alarm_140
+		bool Alarm_141(141) : Alarm_141
+		bool Alarm_142(142) : Alarm_142
+		bool Alarm_143(143) : Alarm_143
+		bool Alarm_144(144) : Alarm_144
+		bool Alarm_145(145) : Alarm_145
+		bool Alarm_146(146) : Alarm_146
+		bool Alarm_147(147) : Alarm_147
+		bool Alarm_148(148) : Alarm_148
+		bool Alarm_149(149) : Alarm_149
+		bool Alarm_150(150) : Alarm_150
+		bool Alarm_151(151) : Alarm_151
+		bool Alarm_152(152) : Alarm_152
+		bool Alarm_153(153) : Alarm_153
+		bool Alarm_154(154) : Alarm_154
+		bool Alarm_155(155) : Alarm_155
+		bool Alarm_156(156) : Alarm_156
+		bool Alarm_157(157) : Alarm_157
+		bool Alarm_158(158) : Alarm_158
+		bool Alarm_159(159) : Alarm_159
+		bool Alarm_160(160) : Alarm_160
+		bool Alarm_161(161) : Alarm_161
+		bool Alarm_162(162) : Alarm_162
+		bool Alarm_163(163) : Alarm_163
+		bool Alarm_164(164) : Alarm_164
+		bool Alarm_165(165) : Alarm_165
+		bool Alarm_166(166) : Alarm_166
+		bool Alarm_167(167) : Alarm_167
+		bool Alarm_168(168) : Alarm_168
+		bool Alarm_169(169) : Alarm_169
+		bool Alarm_170(170) : Alarm_170
+		bool Alarm_171(171) : Alarm_171
+		bool Alarm_172(172) : Alarm_172
+		bool Alarm_173(173) : Alarm_173
+		bool Alarm_174(174) : Alarm_174
+		bool Alarm_175(175) : Alarm_175
+		bool Alarm_176(176) : Alarm_176
+		bool Alarm_177(177) : Alarm_177
+		bool Alarm_178(178) : Alarm_178
+		bool Alarm_179(179) : Alarm_179
+		bool Alarm_180(180) : Alarm_180
+		bool Alarm_181(181) : Alarm_181
+		bool Alarm_182(182) : Alarm_182
+		bool Alarm_183(183) : Alarm_183
+		bool Alarm_184(184) : Alarm_184
+		bool Alarm_185(185) : Alarm_185
+		bool Alarm_186(186) : Alarm_186
+		bool Alarm_187(187) : Alarm_187
+		bool Alarm_188(188) : Alarm_188
+		bool Alarm_189(189) : Alarm_189
+		bool Alarm_190(190) : Alarm_190
+		bool Alarm_191(191) : Alarm_191
+		bool Alarm_192(192) : Alarm_192
+		bool Alarm_193(193) : Alarm_193
+		bool Alarm_194(194) : Alarm_194
+		bool Alarm_195(195) : Alarm_195
+		bool Alarm_196(196) : Alarm_196
+		bool Alarm_197(197) : Alarm_197
+		bool Alarm_198(198) : Alarm_198
+		bool Alarm_199(199) : Alarm_199
+		bool Alarm_200(200) : Alarm_200
+		bool Alarm_201(201) : Alarm_201
+		bool Alarm_202(202) : Alarm_202
+		bool Alarm_203(203) : Alarm_203
+		bool Alarm_204(204) : Alarm_204
+		bool Alarm_205(205) : Alarm_205
+		bool Alarm_206(206) : Alarm_206
+		bool Alarm_207(207) : Alarm_207
+		bool Alarm_208(208) : Alarm_208
+		bool Alarm_209(209) : Alarm_209
+		bool Alarm_210(210) : Alarm_210
+		bool Alarm_211(211) : Alarm_211
+		bool Alarm_212(212) : Alarm_212
+		bool Alarm_213(213) : Alarm_213
+		bool Alarm_214(214) : Alarm_214
+		bool Alarm_215(215) : Alarm_215
+		bool Alarm_216(216) : Alarm_216
+		bool Alarm_217(217) : Alarm_217
+		bool Alarm_218(218) : Alarm_218
+		bool Alarm_219(219) : Alarm_219
+		bool Alarm_220(220) : Alarm_220
+		bool Alarm_221(221) : Alarm_221
+		bool Alarm_222(222) : Alarm_222
+		bool Alarm_223(223) : Alarm_223
+		bool Alarm_224(224) : Alarm_224
+		bool Alarm_225(225) : Alarm_225
+		bool Alarm_226(226) : Alarm_226
+		bool Alarm_227(227) : Alarm_227
+		bool Alarm_228(228) : Alarm_228
+		bool Alarm_229(229) : Alarm_229
+		bool Alarm_230(230) : Alarm_230
+		bool Alarm_231(231) : Alarm_231
+		bool Alarm_232(232) : Alarm_232
+		bool Alarm_233(233) : Alarm_233
+		bool Alarm_234(234) : Alarm_234
+		bool Alarm_235(235) : Alarm_235
+		bool Alarm_236(236) : Alarm_236
+		bool Alarm_237(237) : Alarm_237
+		bool Alarm_238(238) : Alarm_238
+		bool Alarm_239(239) : Alarm_239
+		bool Alarm_240(240) : Alarm_240
+		bool Alarm_241(241) : Alarm_241
+		bool Alarm_242(242) : Alarm_242
+		bool Alarm_243(243) : Alarm_243
+		bool Alarm_244(244) : Alarm_244
+		bool Alarm_245(245) : Alarm_245
+		bool Alarm_246(246) : Alarm_246
+		bool Alarm_247(247) : Alarm_247
+		bool Alarm_248(248) : Alarm_248
+		bool Alarm_249(249) : Alarm_249
+		bool Alarm_250(250) : Alarm_250
+		bool Alarm_251(251) : Alarm_251
+		bool Alarm_252(252) : Alarm_252
+		bool Alarm_253(253) : Alarm_253
+		bool Alarm_254(254) : Alarm_254
+		bool Alarm_255(255) : Alarm_255
+		bool Alarm_256(256) : Alarm_256
+		bool Alarm_257(257) : Alarm_257
+		bool Alarm_258(258) : Alarm_258
+		bool Alarm_259(259) : Alarm_259
+		bool Alarm_260(260) : Alarm_260
+		bool Alarm_261(261) : Alarm_261
+		bool Alarm_262(262) : Alarm_262
+		bool Alarm_263(263) : Alarm_263
+		bool Alarm_264(264) : Alarm_264
+		bool Alarm_265(265) : Alarm_265
+		bool Alarm_266(266) : Alarm_266
+		bool Alarm_267(267) : Alarm_267
+		bool Alarm_268(268) : Alarm_268
+		bool Alarm_269(269) : Alarm_269
+		bool Alarm_270(270) : Alarm_270
+		bool Alarm_271(271) : Alarm_271
+		bool Alarm_272(272) : Alarm_272
+		bool Alarm_273(273) : Alarm_273
+		bool Alarm_274(274) : Alarm_274
+		bool Alarm_275(275) : Alarm_275
+		bool Alarm_276(276) : Alarm_276
+		bool Alarm_277(277) : Alarm_277
+		bool Alarm_278(278) : Alarm_278
+		bool Alarm_279(279) : Alarm_279
+		bool Alarm_280(280) : Alarm_280
+		bool Alarm_281(281) : Alarm_281
+		bool Alarm_282(282) : Alarm_282
+		bool Alarm_283(283) : Alarm_283
+		bool Alarm_284(284) : Alarm_284
+		bool Alarm_285(285) : Alarm_285
+		bool Alarm_286(286) : Alarm_286
+		bool Alarm_287(287) : Alarm_287
+		bool Alarm_288(288) : Alarm_288
+		bool Alarm_289(289) : Alarm_289
+		bool Alarm_290(290) : Alarm_290
+		bool Alarm_291(291) : Alarm_291
+		bool Alarm_292(292) : Alarm_292
+		bool Alarm_293(293) : Alarm_293
+		bool Alarm_294(294) : Alarm_294
+		bool Alarm_295(295) : Alarm_295
+		bool Alarm_296(296) : Alarm_296
+		bool Alarm_297(297) : Alarm_297
+		bool Alarm_298(298) : Alarm_298
+		bool Alarm_299(299) : Alarm_299
+		bool Alarm_300(300) : Alarm_300
+		bool Alarm_301(301) : Alarm_301
+		bool Alarm_302(302) : Alarm_302
+		bool Alarm_303(303) : Alarm_303
+		bool Alarm_304(304) : Alarm_304
+		bool Alarm_305(305) : Alarm_305
+		bool Alarm_306(306) : Alarm_306
+		bool Alarm_307(307) : Alarm_307
+		bool Alarm_308(308) : Alarm_308
+		bool Alarm_309(309) : Alarm_309
+		bool Alarm_310(310) : Alarm_310
+		bool Alarm_311(311) : Alarm_311
+		bool Alarm_312(312) : Alarm_312
+		bool Alarm_313(313) : Alarm_313
+		bool Alarm_314(314) : Alarm_314
+		bool Alarm_315(315) : Alarm_315
+		bool Alarm_316(316) : Alarm_316
+		bool Alarm_317(317) : Alarm_317
+		bool Alarm_318(318) : Alarm_318
+		bool Alarm_319(319) : Alarm_319
+		bool Alarm_320(320) : Alarm_320
+		bool Alarm_321(321) : Alarm_321
+		bool Alarm_322(322) : Alarm_322
+		bool Alarm_323(323) : Alarm_323
+		bool Alarm_324(324) : Alarm_324
+		bool Alarm_325(325) : Alarm_325
+		bool Alarm_326(326) : Alarm_326
+		bool Alarm_327(327) : Alarm_327
+		bool Alarm_328(328) : Alarm_328
+		bool Alarm_329(329) : Alarm_329
+		bool Alarm_330(330) : Alarm_330
+		bool Alarm_331(331) : Alarm_331
+		bool Alarm_332(332) : Alarm_332
+		bool Alarm_333(333) : Alarm_333
+		bool Alarm_334(334) : Alarm_334
+		bool Alarm_335(335) : Alarm_335
+		bool Alarm_336(336) : Alarm_336
+		bool Alarm_337(337) : Alarm_337
+		bool Alarm_338(338) : Alarm_338
+		bool Alarm_339(339) : Alarm_339
+		bool Alarm_340(340) : Alarm_340
+		bool Alarm_341(341) : Alarm_341
+		bool Alarm_342(342) : Alarm_342
+		bool Alarm_343(343) : Alarm_343
+		bool Alarm_344(344) : Alarm_344
+		bool Alarm_345(345) : Alarm_345
+		bool Alarm_346(346) : Alarm_346
+		bool Alarm_347(347) : Alarm_347
+		bool Alarm_348(348) : Alarm_348
+		bool Alarm_349(349) : Alarm_349
+		bool Alarm_350(350) : Alarm_350
+		bool Alarm_351(351) : Alarm_351
+		bool Alarm_352(352) : Alarm_352
+		bool Alarm_353(353) : Alarm_353
+		bool Alarm_354(354) : Alarm_354
+		bool Alarm_355(355) : Alarm_355
+		bool Alarm_356(356) : Alarm_356
+		bool Alarm_357(357) : Alarm_357
+		bool Alarm_358(358) : Alarm_358
+		bool Alarm_359(359) : Alarm_359
+		bool Alarm_360(360) : Alarm_360
+		bool Alarm_361(361) : Alarm_361
+		bool Alarm_362(362) : Alarm_362
+		bool Alarm_363(363) : Alarm_363
+		bool Alarm_364(364) : Alarm_364
+		bool Alarm_365(365) : Alarm_365
+		bool Alarm_366(366) : Alarm_366
+		bool Alarm_367(367) : Alarm_367
+		bool Alarm_368(368) : Alarm_368
+		bool Alarm_369(369) : Alarm_369
+		bool Alarm_370(370) : Alarm_370
+		bool Alarm_371(371) : Alarm_371
+		bool Alarm_372(372) : Alarm_372
+		bool Alarm_373(373) : Alarm_373
+		bool Alarm_374(374) : Alarm_374
+		bool Alarm_375(375) : Alarm_375
+		bool Alarm_376(376) : Alarm_376
+		bool Alarm_377(377) : Alarm_377
+		bool Alarm_378(378) : Alarm_378
+		bool Alarm_379(379) : Alarm_379
+		bool Alarm_380(380) : Alarm_380
+		bool Alarm_381(381) : Alarm_381
+		bool Alarm_382(382) : Alarm_382
+		bool Alarm_383(383) : Alarm_383
+		bool Alarm_384(384) : Alarm_384
+		bool Alarm_385(385) : Alarm_385
+		bool Alarm_386(386) : Alarm_386
+		bool Alarm_387(387) : Alarm_387
+		bool Alarm_388(388) : Alarm_388
+		bool Alarm_389(389) : Alarm_389
+		bool Alarm_390(390) : Alarm_390
+		bool Alarm_391(391) : Alarm_391
+		bool Alarm_392(392) : Alarm_392
+		bool Alarm_393(393) : Alarm_393
+		bool Alarm_394(394) : Alarm_394
+		bool Alarm_395(395) : Alarm_395
+		bool Alarm_396(396) : Alarm_396
+		bool Alarm_397(397) : Alarm_397
+		bool Alarm_398(398) : Alarm_398
+		bool Alarm_399(399) : Alarm_399
+		bool Alarm_400(400) : Alarm_400
+		bool Alarm_401(401) : Alarm_401
+		bool Alarm_402(402) : Alarm_402
+		bool Alarm_403(403) : Alarm_403
+		bool Alarm_404(404) : Alarm_404
+		bool Alarm_405(405) : Alarm_405
+		bool Alarm_406(406) : Alarm_406
+		bool Alarm_407(407) : Alarm_407
+		bool Alarm_408(408) : Alarm_408
+		bool Alarm_409(409) : Alarm_409
+		bool Alarm_410(410) : Alarm_410
+		bool Alarm_411(411) : Alarm_411
+		bool Alarm_412(412) : Alarm_412
+		bool Alarm_413(413) : Alarm_413
+		bool Alarm_414(414) : Alarm_414
+		bool Alarm_415(415) : Alarm_415
+		bool Alarm_416(416) : Alarm_416
+		bool Alarm_417(417) : Alarm_417
+		bool Alarm_418(418) : Alarm_418
+		bool Alarm_419(419) : Alarm_419
+		bool Alarm_420(420) : Alarm_420
+		bool Alarm_421(421) : Alarm_421
+		bool Alarm_422(422) : Alarm_422
+		bool Alarm_423(423) : Alarm_423
+		bool Alarm_424(424) : Alarm_424
+		bool Alarm_425(425) : Alarm_425
+		bool Alarm_426(426) : Alarm_426
+		bool Alarm_427(427) : Alarm_427
+		bool Alarm_428(428) : Alarm_428
+		bool Alarm_429(429) : Alarm_429
+		bool Alarm_430(430) : Alarm_430
+		bool Alarm_431(431) : Alarm_431
+		bool Alarm_432(432) : Alarm_432
+		bool Alarm_433(433) : Alarm_433
+		bool Alarm_434(434) : Alarm_434
+		bool Alarm_435(435) : Alarm_435
+		bool Alarm_436(436) : Alarm_436
+		bool Alarm_437(437) : Alarm_437
+		bool Alarm_438(438) : Alarm_438
+		bool Alarm_439(439) : Alarm_439
+		bool Alarm_440(440) : Alarm_440
+		bool Alarm_441(441) : Alarm_441
+		bool Alarm_442(442) : Alarm_442
+		bool Alarm_443(443) : Alarm_443
+		bool Alarm_444(444) : Alarm_444
+		bool Alarm_445(445) : Alarm_445
+		bool Alarm_446(446) : Alarm_446
+		bool Alarm_447(447) : Alarm_447
+		bool Alarm_448(448) : Alarm_448
+		bool Alarm_449(449) : Alarm_449
+		bool Alarm_450(450) : Alarm_450
+		bool Alarm_451(451) : Alarm_451
+		bool Alarm_452(452) : Alarm_452
+		bool Alarm_453(453) : Alarm_453
+		bool Alarm_454(454) : Alarm_454
+		bool Alarm_455(455) : Alarm_455
+		bool Alarm_456(456) : Alarm_456
+		bool Alarm_457(457) : Alarm_457
+		bool Alarm_458(458) : Alarm_458
+		bool Alarm_459(459) : Alarm_459
+		bool Alarm_460(460) : Alarm_460
+		bool Alarm_461(461) : Alarm_461
+		bool Alarm_462(462) : Alarm_462
+		bool Alarm_463(463) : Alarm_463
+		bool Alarm_464(464) : Alarm_464
+		bool Alarm_465(465) : Alarm_465
+		bool Alarm_466(466) : Alarm_466
+		bool Alarm_467(467) : Alarm_467
+		bool Alarm_468(468) : Alarm_468
+		bool Alarm_469(469) : Alarm_469
+		bool Alarm_470(470) : Alarm_470
+		bool Alarm_471(471) : Alarm_471
+		bool Alarm_472(472) : Alarm_472
+		bool Alarm_473(473) : Alarm_473
+		bool Alarm_474(474) : Alarm_474
+		bool Alarm_475(475) : Alarm_475
+		bool Alarm_476(476) : Alarm_476
+		bool Alarm_477(477) : Alarm_477
+		bool Alarm_478(478) : Alarm_478
+		bool Alarm_479(479) : Alarm_479
+		bool Alarm_480(480) : Alarm_480
+		bool Alarm_481(481) : Alarm_481
+		bool Alarm_482(482) : Alarm_482
+		bool Alarm_483(483) : Alarm_483
+		bool Alarm_484(484) : Alarm_484
+		bool Alarm_485(485) : Alarm_485
+		bool Alarm_486(486) : Alarm_486
+		bool Alarm_487(487) : Alarm_487
+		bool Alarm_488(488) : Alarm_488
+		bool Alarm_489(489) : Alarm_489
+		bool Alarm_490(490) : Alarm_490
+		bool Alarm_491(491) : Alarm_491
+		bool Alarm_492(492) : Alarm_492
+		bool Alarm_493(493) : Alarm_493
+		bool Alarm_494(494) : Alarm_494
+		bool Alarm_495(495) : Alarm_495
+		bool Alarm_496(496) : Alarm_496
+		bool Alarm_497(497) : Alarm_497
+		bool Alarm_498(498) : Alarm_498
+		bool Alarm_499(499) : Alarm_499
+		bool Alarm_500(500) : Alarm_500
+		bool Alarm_501(501) : Alarm_501
+		bool Alarm_502(502) : Alarm_502
+		bool Alarm_503(503) : Alarm_503
+		bool Alarm_504(504) : Alarm_504
+		bool Alarm_505(505) : Alarm_505
+		bool Alarm_506(506) : Alarm_506
+		bool Alarm_507(507) : Alarm_507
+		bool Alarm_508(508) : Alarm_508
+		bool Alarm_509(509) : Alarm_509
+		bool Alarm_510(510) : Alarm_510
+		bool Alarm_511(511) : Alarm_511
+	}
+}
+//PLC报警
+[Mode = Warning]
+SDC_DATA.SDC_DATA_Struct_Block()
+{
+	Warnings()
+	{
+		bool Warning_0
+		(
+			0
+		) : Warning_0
+		bool Warning_1(1) : Warning_1
+		bool Warning_2(2) : Warning_2
+		bool Warning_3(3) : Warning_3
+		bool Warning_4(4) : Warning_4
+		bool Warning_5(5) : Warning_5
+		bool Warning_6(6) : Warning_6
+		bool Warning_7(7) : Warning_7
+		bool Warning_8(8) : Warning_8
+		bool Warning_9(9) : Warning_9
+		bool Warning_10(10) : Warning_10
+		bool Warning_11(11) : Warning_11
+		bool Warning_12(12) : Warning_12
+		bool Warning_13(13) : Warning_13
+		bool Warning_14(14) : Warning_14
+		bool Warning_15(15) : Warning_15
+		bool Warning_16(16) : Warning_16
+		bool Warning_17(17) : Warning_17
+		bool Warning_18(18) : Warning_18
+		bool Warning_19(19) : Warning_19
+		bool Warning_20(20) : Warning_20
+		bool Warning_21(21) : Warning_21
+		bool Warning_22(22) : Warning_22
+		bool Warning_23(23) : Warning_23
+		bool Warning_24(24) : Warning_24
+		bool Warning_25(25) : Warning_25
+		bool Warning_26(26) : Warning_26
+		bool Warning_27(27) : Warning_27
+		bool Warning_28(28) : Warning_28
+		bool Warning_29(29) : Warning_29
+		bool Warning_30(30) : Warning_30
+		bool Warning_31(31) : Warning_31
+		bool Warning_32(32) : Warning_32
+		bool Warning_33(33) : Warning_33
+		bool Warning_34(34) : Warning_34
+		bool Warning_35(35) : Warning_35
+		bool Warning_36(36) : Warning_36
+		bool Warning_37(37) : Warning_37
+		bool Warning_38(38) : Warning_38
+		bool Warning_39(39) : Warning_39
+		bool Warning_40(40) : Warning_40
+		bool Warning_41(41) : Warning_41
+		bool Warning_42(42) : Warning_42
+		bool Warning_43(43) : Warning_43
+		bool Warning_44(44) : Warning_44
+		bool Warning_45(45) : Warning_45
+		bool Warning_46(46) : Warning_46
+		bool Warning_47(47) : Warning_47
+		bool Warning_48(48) : Warning_48
+		bool Warning_49(49) : Warning_49
+		bool Warning_50(50) : Warning_50
+		bool Warning_51(51) : Warning_51
+		bool Warning_52(52) : Warning_52
+		bool Warning_53(53) : Warning_53
+		bool Warning_54(54) : Warning_54
+		bool Warning_55(55) : Warning_55
+		bool Warning_56(56) : Warning_56
+		bool Warning_57(57) : Warning_57
+		bool Warning_58(58) : Warning_58
+		bool Warning_59(59) : Warning_59
+		bool Warning_60(60) : Warning_60
+		bool Warning_61(61) : Warning_61
+		bool Warning_62(62) : Warning_62
+		bool Warning_63(63) : Warning_63
+		bool Warning_64(64) : Warning_64
+		bool Warning_65(65) : Warning_65
+		bool Warning_66(66) : Warning_66
+		bool Warning_67(67) : Warning_67
+		bool Warning_68(68) : Warning_68
+		bool Warning_69(69) : Warning_69
+		bool Warning_70(70) : Warning_70
+		bool Warning_71(71) : Warning_71
+		bool Warning_72(72) : Warning_72
+		bool Warning_73(73) : Warning_73
+		bool Warning_74(74) : Warning_74
+		bool Warning_75(75) : Warning_75
+		bool Warning_76(76) : Warning_76
+		bool Warning_77(77) : Warning_77
+		bool Warning_78(78) : Warning_78
+		bool Warning_79(79) : Warning_79
+		bool Warning_80(80) : Warning_80
+		bool Warning_81(81) : Warning_81
+		bool Warning_82(82) : Warning_82
+		bool Warning_83(83) : Warning_83
+		bool Warning_84(84) : Warning_84
+		bool Warning_85(85) : Warning_85
+		bool Warning_86(86) : Warning_86
+		bool Warning_87(87) : Warning_87
+		bool Warning_88(88) : Warning_88
+		bool Warning_89(89) : Warning_89
+		bool Warning_90(90) : Warning_90
+		bool Warning_91(91) : Warning_91
+		bool Warning_92(92) : Warning_92
+		bool Warning_93(93) : Warning_93
+		bool Warning_94(94) : Warning_94
+		bool Warning_95(95) : Warning_95
+		bool Warning_96(96) : Warning_96
+		bool Warning_97(97) : Warning_97
+		bool Warning_98(98) : Warning_98
+		bool Warning_99(99) : Warning_99
+		bool Warning_100(100) : Warning_100
+		bool Warning_101(101) : Warning_101
+		bool Warning_102(102) : Warning_102
+		bool Warning_103(103) : Warning_103
+		bool Warning_104(104) : Warning_104
+		bool Warning_105(105) : Warning_105
+		bool Warning_106(106) : Warning_106
+		bool Warning_107(107) : Warning_107
+		bool Warning_108(108) : Warning_108
+		bool Warning_109(109) : Warning_109
+		bool Warning_110(110) : Warning_110
+		bool Warning_111(111) : Warning_111
+		bool Warning_112(112) : Warning_112
+		bool Warning_113(113) : Warning_113
+		bool Warning_114(114) : Warning_114
+		bool Warning_115(115) : Warning_115
+		bool Warning_116(116) : Warning_116
+		bool Warning_117(117) : Warning_117
+		bool Warning_118(118) : Warning_118
+		bool Warning_119(119) : Warning_119
+		bool Warning_120(120) : Warning_120
+		bool Warning_121(121) : Warning_121
+		bool Warning_122(122) : Warning_122
+		bool Warning_123(123) : Warning_123
+		bool Warning_124(124) : Warning_124
+		bool Warning_125(125) : Warning_125
+		bool Warning_126(126) : Warning_126
+		bool Warning_127(127) : Warning_127
+		bool Warning_128(128) : Warning_128
+		bool Warning_129(129) : Warning_129
+		bool Warning_130(130) : Warning_130
+		bool Warning_131(131) : Warning_131
+		bool Warning_132(132) : Warning_132
+		bool Warning_133(133) : Warning_133
+		bool Warning_134(134) : Warning_134
+		bool Warning_135(135) : Warning_135
+		bool Warning_136(136) : Warning_136
+		bool Warning_137(137) : Warning_137
+		bool Warning_138(138) : Warning_138
+		bool Warning_139(139) : Warning_139
+		bool Warning_140(140) : Warning_140
+		bool Warning_141(141) : Warning_141
+		bool Warning_142(142) : Warning_142
+		bool Warning_143(143) : Warning_143
+		bool Warning_144(144) : Warning_144
+		bool Warning_145(145) : Warning_145
+		bool Warning_146(146) : Warning_146
+		bool Warning_147(147) : Warning_147
+		bool Warning_148(148) : Warning_148
+		bool Warning_149(149) : Warning_149
+		bool Warning_150(150) : Warning_150
+		bool Warning_151(151) : Warning_151
+		bool Warning_152(152) : Warning_152
+		bool Warning_153(153) : Warning_153
+		bool Warning_154(154) : Warning_154
+		bool Warning_155(155) : Warning_155
+		bool Warning_156(156) : Warning_156
+		bool Warning_157(157) : Warning_157
+		bool Warning_158(158) : Warning_158
+		bool Warning_159(159) : Warning_159
+		bool Warning_160(160) : Warning_160
+		bool Warning_161(161) : Warning_161
+		bool Warning_162(162) : Warning_162
+		bool Warning_163(163) : Warning_163
+		bool Warning_164(164) : Warning_164
+		bool Warning_165(165) : Warning_165
+		bool Warning_166(166) : Warning_166
+		bool Warning_167(167) : Warning_167
+		bool Warning_168(168) : Warning_168
+		bool Warning_169(169) : Warning_169
+		bool Warning_170(170) : Warning_170
+		bool Warning_171(171) : Warning_171
+		bool Warning_172(172) : Warning_172
+		bool Warning_173(173) : Warning_173
+		bool Warning_174(174) : Warning_174
+		bool Warning_175(175) : Warning_175
+		bool Warning_176(176) : Warning_176
+		bool Warning_177(177) : Warning_177
+		bool Warning_178(178) : Warning_178
+		bool Warning_179(179) : Warning_179
+		bool Warning_180(180) : Warning_180
+		bool Warning_181(181) : Warning_181
+		bool Warning_182(182) : Warning_182
+		bool Warning_183(183) : Warning_183
+		bool Warning_184(184) : Warning_184
+		bool Warning_185(185) : Warning_185
+		bool Warning_186(186) : Warning_186
+		bool Warning_187(187) : Warning_187
+		bool Warning_188(188) : Warning_188
+		bool Warning_189(189) : Warning_189
+		bool Warning_190(190) : Warning_190
+		bool Warning_191(191) : Warning_191
+		bool Warning_192(192) : Warning_192
+		bool Warning_193(193) : Warning_193
+		bool Warning_194(194) : Warning_194
+		bool Warning_195(195) : Warning_195
+		bool Warning_196(196) : Warning_196
+		bool Warning_197(197) : Warning_197
+		bool Warning_198(198) : Warning_198
+		bool Warning_199(199) : Warning_199
+		bool Warning_200(200) : Warning_200
+		bool Warning_201(201) : Warning_201
+		bool Warning_202(202) : Warning_202
+		bool Warning_203(203) : Warning_203
+		bool Warning_204(204) : Warning_204
+		bool Warning_205(205) : Warning_205
+		bool Warning_206(206) : Warning_206
+		bool Warning_207(207) : Warning_207
+		bool Warning_208(208) : Warning_208
+		bool Warning_209(209) : Warning_209
+		bool Warning_210(210) : Warning_210
+		bool Warning_211(211) : Warning_211
+		bool Warning_212(212) : Warning_212
+		bool Warning_213(213) : Warning_213
+		bool Warning_214(214) : Warning_214
+		bool Warning_215(215) : Warning_215
+		bool Warning_216(216) : Warning_216
+		bool Warning_217(217) : Warning_217
+		bool Warning_218(218) : Warning_218
+		bool Warning_219(219) : Warning_219
+		bool Warning_220(220) : Warning_220
+		bool Warning_221(221) : Warning_221
+		bool Warning_222(222) : Warning_222
+		bool Warning_223(223) : Warning_223
+		bool Warning_224(224) : Warning_224
+		bool Warning_225(225) : Warning_225
+		bool Warning_226(226) : Warning_226
+		bool Warning_227(227) : Warning_227
+		bool Warning_228(228) : Warning_228
+		bool Warning_229(229) : Warning_229
+		bool Warning_230(230) : Warning_230
+		bool Warning_231(231) : Warning_231
+		bool Warning_232(232) : Warning_232
+		bool Warning_233(233) : Warning_233
+		bool Warning_234(234) : Warning_234
+		bool Warning_235(235) : Warning_235
+		bool Warning_236(236) : Warning_236
+		bool Warning_237(237) : Warning_237
+		bool Warning_238(238) : Warning_238
+		bool Warning_239(239) : Warning_239
+		bool Warning_240(240) : Warning_240
+		bool Warning_241(241) : Warning_241
+		bool Warning_242(242) : Warning_242
+		bool Warning_243(243) : Warning_243
+		bool Warning_244(244) : Warning_244
+		bool Warning_245(245) : Warning_245
+		bool Warning_246(246) : Warning_246
+		bool Warning_247(247) : Warning_247
+		bool Warning_248(248) : Warning_248
+		bool Warning_249(249) : Warning_249
+		bool Warning_250(250) : Warning_250
+		bool Warning_251(251) : Warning_251
+		bool Warning_252(252) : Warning_252
+		bool Warning_253(253) : Warning_253
+		bool Warning_254(254) : Warning_254
+		bool Warning_255(255) : Warning_255
+	}
+}

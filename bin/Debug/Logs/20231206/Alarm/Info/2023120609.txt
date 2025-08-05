@@ -1,0 +1,27 @@
+2023-12-06 09:19:31.132 ; Info ; Alarm ; [SemiconductorVisionAlgorithm]-[   在 SemiconductorVisionAlgorithm.SemiCalib.CalibManager.get_real_by_ruler(String serial_number_src, String calib_file, Point ruler, Point& realpt)
+   在 Maxwell.SemiFramework.DefaultConfig.Vision.Algorithm.GetReal(Point rulerPoint)
+   在 MXSDC2021._1HomePage.Tools.View.WaferStepControlModel.Load() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\1HomePage\Tools\View\WaferStepControlView.xaml.cs:行号 283]-[System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 SemiconductorVisionAlgorithm.SemiCalib.CalibXY.GetRealByRuler(Point ruler, Point& real)
+   在 SemiconductorVisionAlgorithm.SemiCalib.CalibManager.get_real_by_ruler(String serial_number_src, String calib_file, Point ruler, Point& realpt)System.ApplicationException: System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 SemiconductorVisionAlgorithm.SemiCalib.CalibXY.GetRealByRuler(Point ruler, Point& real)
+   在 SemiconductorVisionAlgorithm.SemiCalib.CalibManager.get_real_by_ruler(String serial_number_src, String calib_file, Point ruler, Point& realpt)
+   在 SemiconductorVisionAlgorithm.SemiCalib.CalibManager.get_real_by_ruler(String serial_number_src, String calib_file, Point ruler, Point& realpt)
+   在 Maxwell.SemiFramework.DefaultConfig.Vision.Algorithm.GetReal(Point rulerPoint)
+   在 MXSDC2021._1HomePage.Tools.View.WaferStepControlModel.Load() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\1HomePage\Tools\View\WaferStepControlView.xaml.cs:行号 283]
+2023-12-06 09:19:31.156 ; Info ; Alarm ; [MXSDC2021]-[   在 MXSDC2021._1HomePage.Tools.View.WaferStepControlModel.Load() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\1HomePage\Tools\View\WaferStepControlView.xaml.cs:行号 288]-[标定数据异常System.Exception: 标定数据异常
+   在 MXSDC2021._1HomePage.Tools.View.WaferStepControlModel.Load() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\1HomePage\Tools\View\WaferStepControlView.xaml.cs:行号 288]
+
+2023-12-06 09:37:02.538 ; Info ; Alarm ; [MaxWellOrmonPlcData]-[   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 891
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 167]-[未将对象引用设置到对象的实例。System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 891
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 167]
+
+2023-12-06 09:42:50.482 ; Info ; Alarm ; [MaxWellOrmonPlcData]-[   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 891
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 167]-[未将对象引用设置到对象的实例。System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 891
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc-language-full\mx-sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 167]
+

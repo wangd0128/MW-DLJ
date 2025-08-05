@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GeneralParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GeneralItem>
+    <WaterFlowBladeZ1>1.512</WaterFlowBladeZ1>
+    <WaterFlowBladeZ2>1.5</WaterFlowBladeZ2>
+    <WaterFlowShowerZ1>1</WaterFlowShowerZ1>
+    <WaterFlowShowerZ2>1</WaterFlowShowerZ2>
+    <WaterFlowSparyZ1>1</WaterFlowSparyZ1>
+    <WaterFlowSparyZ2>1</WaterFlowSparyZ2>
+    <WashingTime>10</WashingTime>
+    <RinsingTime>5</RinsingTime>
+    <DryingTime>10</DryingTime>
+    <WashingRPM>1000</WashingRPM>
+    <RinsingRPM>800</RinsingRPM>
+    <DryingRPM>800</DryingRPM>
+    <WashingStroke>0</WashingStroke>
+    <ExitAngle>0</ExitAngle>
+    <SetupCheckEnable>false</SetupCheckEnable>
+    <SetupChekcPos_Z>0</SetupChekcPos_Z>
+    <SetupChekcPos_X>0</SetupChekcPos_X>
+    <SetupChekcPos_Y>0</SetupChekcPos_Y>
+    <SetupChekcPos_Theta>0</SetupChekcPos_Theta>
+    <FirstCheckForPiece>0</FirstCheckForPiece>
+    <FrequenceCheckForPiece>1</FrequenceCheckForPiece>
+    <IndexCheckCount>0</IndexCheckCount>
+    <FirstCheckForCutline_Ch1>0</FirstCheckForCutline_Ch1>
+    <FrequenceCheckForCutline_Ch1>0</FrequenceCheckForCutline_Ch1>
+    <FirstCheckForCutline_Ch2>0</FirstCheckForCutline_Ch2>
+    <FrequenceCheckForCutline_Ch2>0</FrequenceCheckForCutline_Ch2>
+    <FirstCheckForCutline_Ch3>0</FirstCheckForCutline_Ch3>
+    <FrequenceCheckForCutline_Ch3>0</FrequenceCheckForCutline_Ch3>
+    <FirstCheckForCutline_Ch4>0</FirstCheckForCutline_Ch4>
+    <FrequenceCheckForCutline_Ch4>0</FrequenceCheckForCutline_Ch4>
+  </GeneralItem>
+</GeneralParameter>

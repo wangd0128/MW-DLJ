@@ -1,0 +1,575 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.KerfCheckView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+             xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:mw="http://www.maxwell-gp.com/"
+             xmlns:mwControl="http://www.maxwell.com/controls"
+             xmlns:common="clr-namespace:MXSDC2023.Common"
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.Recipe.ViewModel"
+             d:DataContext="{d:DesignInstance Type=viewmodel:KerfCheckViewModel}"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="KerfCheckMode_Z2" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:KerfCheckMode_Z2"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="KerfCheckMethodZ2" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:KerfCheckMethodZ2"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="KerfCheckMode" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:KerfCheckMode"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="ErrerCountermeasure1" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:ErrerCountermeasure1"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="ErrerCountermeasure2" MethodName="GetErrerCountermeasureValues" ObjectType="{x:Type common:EnumHelper}">
+            <!--<ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:ErrerCountermeasure2" />
+            </ObjectDataProvider.MethodParameters>-->
+        </ObjectDataProvider>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}"/>
+        <mwControl:BoolInverterConverter x:Key="boolInverterConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid Grid.Column="1">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Grid.Row="1" Header="检测频度">
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="18"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="2"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="每"/>
+                                <mw:IntNumberBox Grid.Row="1" Grid.Column="3" Width="80" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckPerPiece}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5" Text="片"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="7" Text="每"/>
+                                <mw:IntNumberBox Grid.Row="1" Grid.Column="9" Width="80" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckPerLine}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="11" Text="条"/>
+                            </Grid>
+
+                            <Grid Grid.Row="3" Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition />
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="2"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="5"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="9" Text="每片加工物的检测频度（条）"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="首次"/>
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="频率"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="3" Text="CH1" HorizontalAlignment="Center"/>
+                                <mw:IntNumberBox Grid.Row="5" Grid.Column="3" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFirstLineCh1}"/>
+                                <mw:IntNumberBox Grid.Row="7" Grid.Column="3" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFrequencyCh1}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="5" Text="CH2" HorizontalAlignment="Center"/>
+                                <mw:IntNumberBox Grid.Row="5" Grid.Column="5" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFirstLineCh2}"/>
+                                <mw:IntNumberBox Grid.Row="7" Grid.Column="5" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFrequencyCh2}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="7" Text="CH3" HorizontalAlignment="Center"/>
+                                <mw:IntNumberBox Grid.Row="5" Grid.Column="7" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFirstLineCh3}"/>
+                                <mw:IntNumberBox Grid.Row="7" Grid.Column="7" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFrequencyCh3}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="9" Text="CH4" HorizontalAlignment="Center"/>
+                                <mw:IntNumberBox Grid.Row="5" Grid.Column="9" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFirstLineCh4}"/>
+                                <mw:IntNumberBox Grid.Row="7" Grid.Column="9" Width="60" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.CheckFrequencyCh4}"/>
+                                
+                            </Grid>
+
+                            <GroupBox Grid.Row="1" Grid.Column="3" Grid.RowSpan="3" Header="Z2检测模式" DataContext="{Binding Parameter}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="0"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="2"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="0"/>
+                                    </Grid.RowDefinitions>
+
+                                    <ComboBox Grid.Row="1" Grid.Column="1" Height="25" ItemsSource="{Binding Source={StaticResource KerfCheckMode_Z2}}" SelectedValue="{Binding KerfCheckModelZ2}"/>
+                                    <ComboBox Grid.Row="3" Grid.Column="1" Height="25" ItemsSource="{Binding Source={StaticResource KerfCheckMode_Z2}}" SelectedValue="{Binding KerfCheckModelZ2Start}"/>
+                                    <ComboBox Grid.Row="5" Grid.Column="1" Height="25" ItemsSource="{Binding Source={StaticResource KerfCheckMode_Z2}}" SelectedValue="{Binding KerfCheckMeode_Z2Fre}"/>
+                                </Grid>
+                            </GroupBox>
+
+                            <GroupBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Header="多点刀痕检测">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition />
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="次数"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="间隔"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="3" Text="CH1" HorizontalAlignment="Center"/>
+                                    <mw:IntNumberBox Grid.Row="3" Grid.Column="3" Width="65" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.MultiCheckTimesCh1}"/>
+                                    <mw:NumberBox Grid.Row="5" Grid.Column="3" Width="65" Height="25" Minimum="0" Maximum="{Binding Parameter.MultiCheckIntervalCh1Max}" Value="{Binding Parameter.MultiCheckIntervalCh1}"/>
+
+
+                                    <TextBlock Grid.Row="1" Grid.Column="5" Text="CH2" HorizontalAlignment="Center"/>
+                                    <mw:IntNumberBox Grid.Row="3" Grid.Column="5" Width="65" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.MultiCheckTimesCh2}"/>
+                                    <mw:NumberBox Grid.Row="5" Grid.Column="5" Width="65" Height="25" Minimum="0" Maximum="{Binding Parameter.MultiCheckIntervalCh2Max}" Value="{Binding Parameter.MultiCheckIntervalCh2}"/>
+
+
+                                    <TextBlock Grid.Row="1" Grid.Column="7" Text="CH3" HorizontalAlignment="Center"/>
+                                    <mw:IntNumberBox Grid.Row="3" Grid.Column="7" Width="65" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.MultiCheckTimesCh3}"/>
+                                    <mw:NumberBox Grid.Row="5" Grid.Column="7" Width="65" Height="25" Minimum="0" Maximum="{Binding Parameter.MultiCheckIntervalCh3Max}" Value="{Binding Parameter.MultiCheckIntervalCh3}"/>
+
+
+                                    <TextBlock Grid.Row="1" Grid.Column="9" Text="CH4" HorizontalAlignment="Center"/>
+                                    <mw:IntNumberBox Grid.Row="3" Grid.Column="9" Width="65" Height="25" Minimum="0" Maximum="999" Value="{Binding Parameter.MultiCheckTimesCh4}"/>
+                                    <mw:NumberBox Grid.Row="5" Grid.Column="9" Width="65" Height="25" Minimum="0" Maximum="{Binding Parameter.MultiCheckIntervalCh4Max}" Value="{Binding Parameter.MultiCheckIntervalCh4}"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="11" Text="mm"/>
+
+                                </Grid>
+                            </GroupBox>
+
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="3" Header="Z2参数(STEP切割时有效)" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" DataContext="{Binding Parameter}">
+                                <TextBlock Text="检测方法"/>
+                                <ComboBox Width="200" Margin="5" ItemsSource="{Binding Source={StaticResource KerfCheckMethodZ2}}" SelectedValue="{Binding KerfCheckMethodZ2}"/>
+                            </StackPanel>
+
+                            <GroupBox Grid.Row="3" Header="检测方法(TWICE时有效)">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="auto"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="切入量"/>
+                                    <mw:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding Parameter.CutDepthZ2}" Minimum="{Binding ParamThresholdSettingItem.Z2ShortCutDepthMin}" Maximum="{Binding ParamThresholdSettingItem.Z2ShortCutDepthMax}" Height="30"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="5" Text="mm"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="进刀速度"/>
+                                    <mw:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding Parameter.CutSpeedZ2}" Minimum="{Binding ParamThresholdSettingItem.Z2ShortCutSpeedMin}" Maximum="{Binding ParamThresholdSettingItem.Z2ShortCutSpeedMax}" Height="30"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="5" Text="mm/s"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="切割长度"/>
+                                    <mw:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding Parameter.CutLength_Z2}" Minimum="{Binding ParamThresholdSettingItem.Z2ShortCutLengthMin}" Maximum="{Binding ParamThresholdSettingItem.Z2ShortCutLengthMax}" Height="30"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="5" Text="mm"/>
+
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="检测位置"/>
+                                    <mw:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding CutCheckPos_Z2}" DataContext="{Binding Parameter}" Minimum="0.1" Maximum="{Binding CutLength_Z2}" Height="30"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="5" Text="mm"/>
+
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Text="重试次数"/>
+                                    <mw:IntNumberBox Grid.Row="9" Grid.Column="3" Value="{Binding RetryTimes_Z2}" DataContext="{Binding Parameter}" Minimum="0" Maximum="99" Height="30"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="5" Text="次"/>
+
+                                    <TextBlock Grid.Row="11" Grid.Column="1" Text="步进"/>
+                                    <mw:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding Parameter.RetryMoveLength_Z2}" Minimum="0.1" Maximum="{Binding ODiameterUI}" Height="30"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="5" Text="mm"/>
+
+
+                                </Grid>
+                            </GroupBox>
+
+                            <Grid Grid.Row="5">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="5"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="Z2灯光"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="直光"/>
+                                <mw:IntNumberBox Grid.Row="3" Grid.Column="3" Value="{Binding Parameter.DirLight_Z2}" Minimum="0" Maximum="255" Height="30"/>
+                                <TextBlock Grid.Row="3" Grid.Column="5" Text="％"/>
+
+
+                                <TextBlock Grid.Row="3" Grid.Column="7" Text="斜光X"/>
+                                <mw:IntNumberBox Grid.Row="3" Grid.Column="9" Value="{Binding Parameter.OblLight_Z2}" Minimum="0" Maximum="255" Height="30"/>
+                                <TextBlock Grid.Row="3" Grid.Column="11" Text="％"/>
+
+
+                                <TextBlock Grid.Row="3" Grid.Column="13" Text="斜光Y"/>
+                                <mw:IntNumberBox Grid.Row="3" Grid.Column="15" Value="{Binding Parameter.OblLightY_Z2}" Minimum="0" Maximum="255" Height="30"/>
+                                <TextBlock Grid.Row="3" Grid.Column="17" Text="％"/>
+
+
+                            </Grid>
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="检测模式" Margin="10,0"/>
+                        <ComboBox Width="150" ItemsSource="{Binding Source={StaticResource KerfCheckMode}}" SelectedValue="{Binding Parameter.KerfCheckMode}" />
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="3" Header="允许值">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="Z1轴" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="1" Grid.Column="5" Text="Z2轴" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="1" Grid.Column="9" Text="处理对策" HorizontalAlignment="Center"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="匹配得分"/>
+                            <mw:IntNumberBox Grid.Row="3" Grid.Column="3" Width="90" Minimum="0" Maximum="100" Value="{Binding Parameter.KerfScore_Z1}"/>
+                            <mw:IntNumberBox Grid.Row="3" Grid.Column="5" Width="90" Minimum="0" Maximum="100" Value="{Binding Parameter.KerfScore_Z2}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="7" Text="％"/>
+                            <ComboBox Grid.Row="3" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure1}}" SelectedValue="{Binding Parameter.KerfScoreError}"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Text="中心偏移"/>
+
+                            <TextBlock Grid.Row="7" Grid.Column="1" Text="呼叫" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="7" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfCenterOffset_Z1}"/>
+                            <mw:NumberBox Grid.Row="7" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfCenterOffset_Z2}"/>
+                            <TextBlock Grid.Row="7" Grid.Column="7" Text="mm"/>
+
+                            <TextBlock Grid.Row="9" Grid.Column="1" Text="自动调整阈值" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="9" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfAutoAdjust_Z1}"/>
+                            <mw:NumberBox Grid.Row="9" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfAutoAdjust_Z2}"/>
+                            <TextBlock Grid.Row="9" Grid.Column="7" Text="mm"/>
+
+                            <TextBlock Grid.Row="11" Grid.Column="1" Text="刀痕宽度(不含崩边)"/>
+
+                            <TextBlock Grid.Row="13" Grid.Column="1" Text="最大" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="13" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfMaxWidth_Z1}"/>
+                            <mw:NumberBox Grid.Row="13" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfMaxWidth_Z2}"/>
+                            <TextBlock Grid.Row="13" Grid.Column="7" Text="mm"/>
+                            <ComboBox Grid.Row="13" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfMaxWidthError}"/>
+
+                            <TextBlock Grid.Row="15" Grid.Column="1" Text="最小" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="15" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfMinWidth_Z1}"/>
+                            <mw:NumberBox Grid.Row="15" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfMinWidth_Z2}"/>
+                            <TextBlock Grid.Row="15" Grid.Column="7" Text="mm"/>
+                            <ComboBox Grid.Row="15" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfMinWidthError}"/>
+
+                            <TextBlock Grid.Row="17" Grid.Column="1" Text="含崩边" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="17" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfWidthChipping_Z1}"/>
+                            <mw:NumberBox Grid.Row="17" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfWidthChipping_Z2}"/>
+                            <TextBlock Grid.Row="17" Grid.Column="7" Text="mm"/>
+                            <ComboBox Grid.Row="17" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfWidthChippingError}"/>
+
+                            <TextBlock Grid.Row="19" Grid.Column="1" Text="中心线-崩边" HorizontalAlignment="Right"/>
+                            <mw:NumberBox Grid.Row="19" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfCenterChipping_Z1}"/>
+                            <mw:NumberBox Grid.Row="19" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfCenterChipping_Z2}"/>
+                            <TextBlock Grid.Row="19" Grid.Column="7" Text="mm"/>
+                            <ComboBox Grid.Row="19" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfCenterChippingError}"/>
+
+                            <TextBlock Grid.Row="21" Grid.Column="1" Text="崩边尺寸"/>
+                            <mw:NumberBox Grid.Row="21" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfSizeChipping_Z1}"/>
+                            <mw:NumberBox Grid.Row="21" Grid.Column="5" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.KerfSizeChipping_Z2}"/>
+                            <TextBlock Grid.Row="21" Grid.Column="7" Text="mm"/>
+                            <ComboBox Grid.Row="21" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfSizeChippingError}"/>
+
+                            <TextBlock Grid.Row="23" Grid.Column="1" Text="崩边面积"/>
+                            <mw:IntNumberBox Grid.Row="23" Grid.Column="3" Width="90" Minimum="0" Maximum="100000" Value="{Binding Parameter.KerfAreaChipping_Z1}"/>
+                            <mw:IntNumberBox Grid.Row="23" Grid.Column="5" Width="90" Minimum="0" Maximum="100000" Value="{Binding Parameter.KerfAreaChipping_Z2}"/>
+                            <TextBlock Grid.Row="23" Grid.Column="7" Text="pixels"/>
+                            <ComboBox Grid.Row="23" Grid.Column="9" ItemsSource="{Binding Source={StaticResource ErrerCountermeasure2}}" SelectedValue="{Binding Parameter.KerfAreaChippingError}"/>
+
+                            <TextBlock Grid.Row="25" Grid.Column="1">Y允许偏移<LineBreak/>(By Target)</TextBlock>
+                            <mw:NumberBox Grid.Row="25" Grid.Column="3" Width="90" Minimum="0" Maximum="{Binding ODiameterUI}" Value="{Binding Parameter.Yoffset}"/>
+                            <TextBlock Grid.Row="25" Grid.Column="5" Text="mm"/>
+
+
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <mw:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="1" Grid.Column="5"  Content="参数2" TopLeftContent="F3" IconGeometry="{StaticResource CutPause2ViewF6Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{mw:Action ChooseParam2}"/>
+                <mw:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="7"  Content="镭痕检测" TopLeftContent="F9" Style="{StaticResource BottomButtonStyle}" Click="{mw:Action LGKerfCheckCmd}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <mw:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+
+        <!--右侧控制栏-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <mw:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{mw:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}"/>
+            <mw:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{mw:Action Exit}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+
+    </Grid>
+    
+    
+    
+    
+</UserControl>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<WaferProcessingInfoParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <ProcessingWaferCount>0</ProcessingWaferCount>
+    <RunningTime>0</RunningTime>
+    <AlarmTime>0</AlarmTime>
+    <IdleTime>0</IdleTime>
+    <ActualUPH>0</ActualUPH>
+    <SingleWaferProcessingTime>0</SingleWaferProcessingTime>
+    <SingleWaferCoatTime>0</SingleWaferCoatTime>
+    <SingleWaferCuttingTime>0</SingleWaferCuttingTime>
+    <SingleWaferWashTime>0</SingleWaferWashTime>
+  </Item>
+</WaferProcessingInfoParameter>

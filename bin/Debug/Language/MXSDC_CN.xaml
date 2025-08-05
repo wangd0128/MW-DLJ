@@ -1,0 +1,45 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--Layout Name -->
+    <sys:String x:Key="SDCPageHome">主页</sys:String>
+    <sys:String x:Key="SDCPageRecipe">程式</sys:String>
+    <sys:String x:Key="SDCPageParamSetting">参数设置</sys:String>
+    <sys:String x:Key="SDCPageMaintenance">维护</sys:String>
+    <sys:String x:Key="SDCPageMonitor">监控</sys:String>
+    <sys:String x:Key="SDCPageSystemSetting">系统设置</sys:String>
+    
+    <!-- 参数设置 -->
+    <sys:String x:Key="SDCFunctionSelectParam">功能选择</sys:String>
+    <sys:String x:Key="SDCUserDefineParam">用户参数</sys:String>
+    <sys:String x:Key="SDCPreCutParam">预切割</sys:String>
+    <sys:String x:Key="SDCSetupParam">测高设置</sys:String>
+    <sys:String x:Key="SDCCassetteParam">料盒设置</sys:String>
+    <sys:String x:Key="SDCAxisPositionParam">轴参数设置</sys:String>
+    <sys:String x:Key="SDCSenserParam">传感器设置</sys:String>
+    <sys:String x:Key="SDCSpecialParam">扩展功能</sys:String>
+
+    <!-- 维护 -->
+    <sys:String x:Key="SDCIOMaintance">IO维护</sys:String>
+    <sys:String x:Key="SDCAxisStateMonitor">轴维护</sys:String>
+    <sys:String x:Key="SDCEndFaceDressingMaintance">端面修整</sys:String>
+    <sys:String x:Key="SDCSizeChangeMaintance">尺寸更换</sys:String>
+    <sys:String x:Key="SDCProductCalib">相机标定</sys:String>
+    <sys:String x:Key="SDCCameraView">相机</sys:String>
+    <sys:String x:Key="SDCLamp">光源</sys:String>
+    <sys:String x:Key="SDCSubChange">Sub C/T更换</sys:String>
+    <sys:String x:Key="SDCCimTest">CimTest</sys:String>
+
+    <!-- 监控 -->
+    <sys:String x:Key="SDCIOMonitor">IO状态</sys:String>
+    <sys:String x:Key="SDCVisualDataMonitoring">曲线图</sys:String>
+
+    <!-- 系统设置 -->
+    <sys:String x:Key="SDCAxisParameters">轴参数设置</sys:String>
+    <sys:String x:Key="SDCLaserInterferometer">激光干涉仪</sys:String>
+    <sys:String x:Key="SDCBladeCalib">轴位置修正</sys:String>
+    <sys:String x:Key="SDCEquipmentParameters">设备参数</sys:String>
+    <sys:String x:Key="SDCManufacturerParameters">制造商参数</sys:String>
+    <sys:String x:Key="SDCRepeatLocation">维护</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,463 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.PreCutParamView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:mwControls="http://www.maxwell-gp.com/"
+             xmlns:mwControl="http://www.maxwell.com/controls"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper" 
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.Recipe.ViewModel" 
+             d:DataContext="{d:DesignInstance Type=viewmodel:PreCutParamViewModel}"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <mwControls:BoolToVisibilityConverter x:Key="BoolConverter" />
+        <mwControls:BoolToVisibilityConverter x:Key="BoolConverterBack" TrueVisibility="Collapsed" FalseVisibility="Visible" />
+        <uiHelper:EnumDescriptionConverter x:Key="EnumConverter"/>
+        <mwControl:BoolInverterConverter x:Key="boolInverterConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="预切割程式No." Style="{StaticResource TextBlockStyle}"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding PreCutParamItem.Id}" IsEnabled="False"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="ID" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Width="200" HorizontalAlignment="Right" Text="{Binding PreCutParamItem.Name}"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="新刀开始序号" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                        <mwControls:IntNumberBox Grid.Row="9" Grid.Column="3" Value="{Binding PreCutParamItem.NewNum,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="1" Maximum="30"/>
+
+                        <TextBlock Grid.Row="11" Grid.Column="1" Text="旧刀开始序号" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                        <mwControls:IntNumberBox Grid.Row="13" Grid.Column="3" Value="{Binding PreCutParamItem.UsedNum,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="1" Maximum="30"/>
+
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="2"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="2"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="序号" Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Text="进刀速度" Grid.Row="1" Grid.Column="3" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="条数" Grid.Row="1" Grid.Column="7" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}"/>
+                    <TextBlock Text="长度" Grid.Row="1" Grid.Column="7" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}"/>
+
+                    <TextBlock Text="序号" Grid.Row="1" Grid.Column="11" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Text="进刀速度" Grid.Row="1" Grid.Column="13" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="条数" Grid.Row="1" Grid.Column="17" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}"/>
+                    <TextBlock Text="长度" Grid.Row="1" Grid.Column="17" Style="{StaticResource TextBlockStyle}" HorizontalAlignment="Center" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}"/>
+
+
+                    <TextBlock Text="1" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="3" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="3" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="3" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="3" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="3" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="2" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="5" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="5" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="5" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="5" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="5" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="3" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed3,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="7" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines3,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="7" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="7" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength3,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="7" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="4" Grid.Row="9" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed4,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="9" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="9" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines4,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="9" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="9" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength4,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="9" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="5" Grid.Row="11" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed5,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="11" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="11" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines5,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="11" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="11" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength5,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="11" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="6" Grid.Row="13" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed6,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="13" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="13" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines6,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="13" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="13" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength6,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="13" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="7" Grid.Row="15" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="15" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed7,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="15" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="15" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines7,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="15" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="15" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength7,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="15" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="8" Grid.Row="17" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="17" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed8,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="17" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="17" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines8,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="17" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="17" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength8,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="17" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="9" Grid.Row="19" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="19" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed9,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="19" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="19" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines9,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="19" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="19" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength9,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="19" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="10" Grid.Row="21" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="21" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed10,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="21" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="21" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines10,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="21" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="21" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength10,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="21" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="11" Grid.Row="23" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="23" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed11,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="23" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="23" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines11,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="23" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="23" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength11,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="23" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="12" Grid.Row="25" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="25" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed12,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="25" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="25" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines12,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="25" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="25" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength12,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="25" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="13" Grid.Row="27" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="27" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed13,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="27" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="27" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines13,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="27" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="27" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength13,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="27" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="14" Grid.Row="29" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="29" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed14,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="29" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="29" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines14,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="29" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="29" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength14,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="29" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="15" Grid.Row="31" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="31" Grid.Column="3" Value="{Binding PreCutParamItem.PreCutSpeed15,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="31" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="31" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLines15,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="31" Grid.Column="9" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="31" Grid.Column="7" Value="{Binding PreCutParamItem.PreCutLength15,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="31" Grid.Column="9" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="16" Grid.Row="3" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="3" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed16,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="3" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="3" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines16,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="3" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="3" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength16,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="3" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="17" Grid.Row="5" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="5" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed17,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="5" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="5" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines17,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="5" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="5" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength17,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="5" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="18" Grid.Row="7" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="7" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed18,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="7" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="7" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines18,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="7" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="7" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength18,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="7" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="19" Grid.Row="9" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="9" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed19,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="9" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="9" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines19,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="9" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="9" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength19,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="9" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="20" Grid.Row="11" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="11" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed20,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="11" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="11" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines20,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="11" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="11" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength20,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="11" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="21" Grid.Row="13" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="13" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed21,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="13" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="13" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines21,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="13" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="13" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength21,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="13" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="22" Grid.Row="15" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="15" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed22,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="15" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="15" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines22,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="15" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="15" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength22,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="15" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="23" Grid.Row="17" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="17" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed23,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="17" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="17" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines23,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="17" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="17" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength23,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="17" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="24" Grid.Row="19" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="19" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed24,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="19" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="19" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines24,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="19" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="19" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength24,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="19" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="25" Grid.Row="21" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="21" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed25,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="21" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="21" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines25,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="21" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="21" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength25,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="21" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="26" Grid.Row="23" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="23" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed26,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="23" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="23" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines26,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="23" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="23" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength26,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="23" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="27" Grid.Row="25" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="25" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed27,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="25" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="25" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines27,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="25" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="25" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength27,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="25" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="28" Grid.Row="27" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="27" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed28,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="27" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="27" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines28,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="27" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="27" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength28,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="27" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="29" Grid.Row="29" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="29" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed29,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="29" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="29" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines29,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="29" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="29" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength29,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="29" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Text="30" Grid.Row="31" Grid.Column="11" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="31" Grid.Column="13" Value="{Binding PreCutParamItem.PreCutSpeed30,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" DecimalPlaces="3" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35"/>
+                    <TextBlock Grid.Row="31" Grid.Column="15" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:IntNumberBox Grid.Row="31" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLines30,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="31" Grid.Column="19" Text="lines" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" Style="{StaticResource TextBlockStyle}"/>
+                    <mwControls:NumberBox Grid.Row="31" Grid.Column="17" Value="{Binding PreCutParamItem.PreCutLength30,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Minimum="0" Maximum="9999" HorizontalAlignment="Left" HorizontalContentAlignment="Right" Height="35" Width="80"/>
+                    <TextBlock Grid.Row="31" Grid.Column="19" Text="m" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" Style="{StaticResource TextBlockStyle}"/>
+
+                </Grid>
+
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <mwControls:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="1" Grid.Column="5" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="3" Content="长度控制" TopLeftContent="F7" Click="{mwControls:Action UnitSwitch}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverterBack}}" IconGeometry="{StaticResource PreCutParamF7Geometry}" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="3" Content="行数控制" TopLeftContent="F7" Click="{mwControls:Action UnitSwitch}" Visibility="{Binding IsLength,Converter={StaticResource BoolConverter}}" IconGeometry="{StaticResource PreCutParamF7Geometry}" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="5" Content="清零" TopLeftContent="F8" Click="{mwControls:Action ClearData}" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource CutPause2ViewF9Geometry}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <mwControls:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <!--右侧控制栏-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <mwControls:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{mwControls:Action SaveData}" Background="#6734ff" IconGeometry="{StaticResource ENTERGeometry}" IconText="ENTER" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}"/>
+            <mwControls:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{mwControls:Action Exit}" Background="#ffad01" IconGeometry="{StaticResource EXITGeometry}" IconText="EXIT"/>
+        </Grid>
+    </Grid>
+   
+</UserControl>

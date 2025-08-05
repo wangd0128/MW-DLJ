@@ -1,0 +1,251 @@
+<message name="UI_L3_SendDataToPLC">
+ <object id="PCommonService" method="SendDataToPLC" />
+</message>
+<message name="UI_JobDataRequestReport">
+	<object id="S6FnService" method="CommandS6F141_E" />
+</message>
+<message name="UI_CommandTRANSFERCMD">
+	<object id="TRANSFERCMDService" method="CommandTRANSFERCMD" />
+</message>
+<message name="UI_JobDataCheckMode">
+	<object id="EQEventReportService" method="JobDataCheckMode" />
+</message>
+<message name="UI_RUNMODESET_O">
+  <object id="RUNMODESETService" method="CommandRUNMODESET" />
+</message>
+<message name="UI_NICEDAY">
+  <object id="NICEDAYService" method="CommandNICEDAY" />
+</message>
+
+
+
+
+<message name="UI_CommandGLSDOWNLOAD">
+	<object id="GLSDOWNLOADService" method="CommandGLSDOWNLOAD" />
+</message>
+<message name="UI_CommandBUZZERCMD">
+	<object id="BUZZERCMDService" method="CommandBUZZERCMD" />
+</message>
+<message name="UI_RemoveJobDataReport">
+	<object id="EQEventReportService" method="RemoveJobDataReport" />
+</message>
+<message name="UI_CIMMode">
+	<object id="EQEventReportService" method="CIMMode" />
+</message>
+<message name="UI_AlarmStatusChangeReport">
+	<object id="EQEventReportService" method="AlarmStatusChangeReport" />
+</message>
+<message name="UI_SamplingRuleChangeReport">
+	<object id="EQEventReportService" method="SamplingRuleChangeReport" />
+</message>
+<message name="UI_CIMMessageConfirmReport">
+	<object id="EQEventReportService" method="CIMMessageConfirmReport" />
+</message>
+<message name="UI_InspectionIdleTimeSettingReport">
+	<object id="EQEventReportService" method="InspectionIdleTimeSettingReport" />
+</message>
+<message name="UI_LocalAlarmStatus">
+	<object id="EQEventReportService" method="LocalAlarmStatus" />
+</message>
+<message name="UI_DownstreamPathEquipmentReady_Self">
+	<object id="LinkSignalService" method="DownstreamPathEquipmentReady_Self" />
+</message>
+<message name="UI_UpstreamPathEquipmentReady_Self">
+	<object id="LinkSignalService" method="UpstreamPathEquipmentReady_Self" />
+</message>
+<message name="UI_DownstreamPath01ReceiveCancel">
+	<object id="LinkSignalService" method="DownstreamPath01ReceiveCancel" />
+</message>
+<message name="UI_UpstreamPath01SendCancel">
+	<object id="LinkSignalService" method="UpstreamPath01SendCancel" />
+</message>
+<message name="UI_UpstreamPath01Initial">
+	<object id="LinkSignalService" method="UpstreamPath01Initial" />
+</message>
+
+
+<message name="UI_CommandS5F1_E">
+	<object id="S5FnService" method="CommandS5F1_E" />
+</message>
+<message name="UI_CommandS6F11_109_E">
+	<object id="S6FnService" method="CommandS6F11_109_E" />
+</message>
+<message name="UI_CommandS10F1_E">
+	<object id="S10FnService" method="CommandS10F1_E" />
+</message>
+<message name="UI_L3_ResetUpStreamLinkSignal">
+	<object id="LinkSignalService" method="ResetUpStreamLinkSignal" />
+</message>
+<message name="UI_L3_ResetDownStreamLinkSignal">
+	<object id="LinkSignalService" method="ResetDownStreamLinkSignal" />
+</message>
+<message name="UI_L3_SendLinkSignal">
+	<object id="LinkSignalService" method="SendLinkSignal" />
+</message>
+<message name="UI_CommandS1F13_E">
+	<object id="S1FnService" method="CommandS1F13_E" />
+</message>
+<message name="UI_HostModeChange">
+	<object id="S6FnService" method="HostModeChange" />
+</message>
+<message name="UI_DateTimeRequest">
+  <object id="S2FnService" method="CommandS2F17_E" />
+</message>
+<message name="UI_EQWIPCountReport">
+  <object id="EQEventReportService" method="EQWIPCountReport" />
+</message>
+<message name="UI_CommandS6F11_331_E">
+  <object id="S6FnService" method="CommandS6F11_331_E" />
+</message>
+<message name="UI_CommandS6F11_332_E">
+  <object id="S6FnService" method="CommandS6F11_332_E" />
+</message>
+<message name="UI_DownstreamPath01ResumeRequest">
+	<object id="LinkSignalService" method="DownstreamPath01ResumeRequest" />
+</message>
+<message name="UI_DownstreamPath01CancelRequest">
+	<object id="LinkSignalService" method="DownstreamPath01CancelRequest" />
+</message>
+
+<message name="UI_PortUseTypeChangeReport">
+	<object id="S6FnService" method="CommandS6F11_208_E" />
+</message>
+<message name="UI_PortDisableChangedReport">
+	<object id="S6FnService" method="CommandS6F11_205_E" />
+</message>
+<message name="UI_PortEnableChangedReport">
+	<object id="S6FnService" method="CommandS6F11_206_E" />
+</message>
+<message name="UI_PortTypeChangeReport">
+	<object id="S6FnService" method="CommandS6F11_207_E" />
+</message>
+<message name="UI_PortTransferModeChangeReport">
+	<object id="S6FnService" method="CommandS6F11_209_E" />
+</message>
+
+
+
+
+
+
+<message name="UI_L3_NICEDAY_I">
+ <object id="NICEDAYService" method="HandleNICEDAY" />
+</message>
+<message name="UI_L3_DATETIMESYNC_I">
+ <object id="DATETIMESYNCService" method="HandleDATETIMESYNC" />
+</message>
+<message name="UI_L3_RECIPEREPORT_I">
+ <object id="RECIPEREPORTService" method="HandleRECIPEREPORT" />
+</message>
+<message name="UI_L3_EQPINITIAL_I">
+ <object id="EQPINITIALService" method="HandleEQPINITIAL" />
+</message>
+<message name="UI_L3_CIMSTATUS_I">
+ <object id="CIMSTATUSService" method="HandleCIMSTATUS" />
+</message>
+<message name="UI_L3_EQPALARM_I">
+ <object id="EQPALARMService" method="HandleEQPALARM" />
+</message>
+<message name="UI_L3_EQPSENSOR_I">
+ <object id="EQPSENSORService" method="HandleEQPSENSOR" />
+</message>
+<message name="UI_L3_EQPSTATUS_I">
+ <object id="EQPSTATUSService" method="HandleEQPSTATUS" />
+</message>
+<message name="UI_L3_GLSREMOVE_I">
+ <object id="GLSREMOVEService" method="HandleGLSREMOVE" />
+</message>
+<message name="UI_L3_TRANSFERREQ_I">
+ <object id="TRANSFERREQService" method="HandleTRANSFERREQ" />
+</message>
+<message name="UI_L3_TRANSFERCMD_I">
+ <object id="TRANSFERCMDService" method="HandleTRANSFERCMD" />
+</message>
+<message name="UI_L3_EQPREADY_I">
+ <object id="EQPREADYService" method="HandleEQPREADY" />
+</message>
+<message name="UI_L3_GLSQUERY_I">
+ <object id="GLSQUERYService" method="HandleGLSQUERY" />
+</message>
+<message name="UI_L3_DAILYCHECK_I">
+ <object id="DAILYCHECKService" method="HandleDAILYCHECK" />
+</message>
+<message name="UI_L3_EDCREPORT_I">
+ <object id="EDCREPORTService" method="HandleEDCREPORT" />
+</message>
+<message name="UI_L3_PROCESSOVER_I">
+ <object id="PROCESSOVERService" method="HandlePROCESSOVER" />
+</message>
+<message name="UI_L3_EQPSETMODE_I">
+ <object id="EQPSETMODEService" method="HandleEQPSETMODE" />
+</message>
+<message name="UI_L3_RECIPEQUERY_I">
+ <object id="RECIPEQUERYService" method="HandleRECIPEQUERY" />
+</message>
+<message name="UI_L3_MATERIALSTATUS_I">
+ <object id="MATERIALSTATUSService" method="HandleMATERIALSTATUS" />
+</message>
+<message name="UI_L3_TRAYSTATUS_I">
+ <object id="TRAYSTATUSService" method="HandleTRAYSTATUS" />
+</message>
+<message name="UI_L3_VCRREPORT_I">
+ <object id="VCRREPORTService" method="HandleVCRREPORT" />
+</message>
+<message name="UI_L3_EQPPIO_I">
+ <object id="EQPPIOService" method="HandleEQPPIO" />
+</message>
+
+
+
+<message name="UI_L3_TRAYPROCESS_I">
+ <object id="TRAYPROCESSService" method="HandleTRAYPROCESS" />
+</message>
+<message name="UI_L3_CELLSTATUS_I">
+ <object id="CELLSTATUSService" method="HandleCELLSTATUS" />
+</message>
+<message name="UI_L3_PORTCOMMAND_I">
+ <object id="PORTCOMMANDService" method="HandlePORTCOMMAND" />
+</message>
+<message name="UI_L3_TRAYREQUEST_I">
+ <object id="TRAYREQUESTService" method="HandleTRAYREQUEST" />
+</message>
+<message name="UI_L3_JOBINUNIT_I">
+ <object id="JOBINUNITService" method="HandleJOBINUNIT" />
+</message>
+<message name="UI_L3_JOBOUTUNIT_I">
+ <object id="JOBOUTUNITService" method="HandleJOBOUTUNIT" />
+</message>
+<message name="UI_L3_PROCESSSTART_I">
+ <object id="PROCESSSTARTService" method="HandlePROCESSSTART" />
+</message>
+<message name="UI_L3_PROCESSEND_I">
+ <object id="PROCESSENDService" method="HandlePROCESSEND" />
+</message>
+<message name="UI_L3_GLSCUTOVER_I">
+ <object id="GLSCUTOVERService" method="HandleGLSCUTOVER" />
+</message>
+
+<message name="UI_L3_GLSSCRAP_I">
+ <object id="GLSSCRAPService" method="HandleGLSSCRAP" />
+</message>
+
+<message name="UI_L3_PANELJUDGE_I">
+ <object id="PANELJUDGEService" method="HandlePANELJUDGE" />
+</message>
+
+<message name="UI_L3_PORTUSETYPE_I">
+ <object id="PORTUSETYPEService" method="HandlePORTUSETYPE" />
+</message>
+
+<message name="UI_L3_DFSREQUEST_I">
+ <object id="DFSREQUESTService" method="HandleDFSREQUEST" />
+</message>
+
+
+
+<message name="UI_L3_test_I">
+ <object id="testService" method="start" />
+</message>
+
+
+

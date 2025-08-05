@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.BladeBreakageHandleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:helps="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             mc:Ignorable="d" Loaded="{s:Action ViewLoad}" Unloaded="{s:Action ViewUnload}" >
+    <UserControl.Resources>
+        <helps:DoubleToBoolConverter x:Key="doubleToBool"/>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}"/>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1" Content="继续" IconGeometry="{StaticResource BladeBreakageHandleF1Geometry}" Command="{s:Action BtnContinue}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="全自动操作中止" IconGeometry="{StaticResource BladeBreakageHandleF2Geometry}" Command="{s:Action BtnProcessAbort}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" Content="刀片更换" IconGeometry="{StaticResource BladeBreakageHandleF3Geometry}" Command="{s:Action BtnBladeChange}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource MainButtonStyle}" TopLeftContent="F4" Content="刀片信息" IconGeometry="{StaticResource BladeBreakageHandleF4Geometry}" Command="{s:Action BtnBladeInfo}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource MainButtonStyle}" TopLeftContent="F5" Content="使用未破损刀片切割" IconGeometry="{StaticResource BladeBreakageHandleF5Geometry}" Command="{s:Action BtnUseIntactBlade}" Visibility="{Binding BtnUseIntactBladeVisib}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource MainButtonStyle}" TopLeftContent="F6" Content="基准线校准" IconGeometry="{StaticResource BladeMaintenanceF5Geometry}" Command="{s:Action BtnBaseline}"/>
+                <Grid Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="9">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="0"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="5" Text="灵敏度" HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="Z1"/>
+                    <ProgressBar Grid.Row="3" Grid.Column="3" Style="{StaticResource ProgressBarStyle1}" Value="{Binding Z1Sensitivity,Mode=TwoWay}" Width="400"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding Z1Sensitivity,Mode=TwoWay}" IsEnabled="False"/>
+                    <TextBlock Grid.Row="3" Grid.Column="7" Text="％"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="Z2"/>
+                    <ProgressBar Grid.Row="5" Grid.Column="3" Style="{StaticResource ProgressBarStyle1}" Value="{Binding Z2Sensitivity,Mode=TwoWay}" Width="400"/>
+                    <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding Z2Sensitivity,Mode=TwoWay}" IsEnabled="False"/>
+                    <TextBlock Grid.Row="5" Grid.Column="7" Text="％"/>
+
+                </Grid>
+                
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+
+    </Grid>
+</UserControl>

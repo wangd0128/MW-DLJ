@@ -1,0 +1,82 @@
+2023-11-02 16:00:06.536 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:00:11.900 ; Trace ; Operation ; Button => 继续按钮 => Clicked！
+
+2023-11-02 16:06:29.077 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:06:33.850 ; Trace ; Operation ; Button => 继续按钮 => Clicked！
+
+2023-11-02 16:14:51.336 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:15:34.774 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:16:41.353 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:16:59.660 ; Trace ; Operation ; TabItem => 自动边缘识别界面=> Selected！
+2023-11-02 16:17:00.035 ; Trace ; Operation ; TabItem => 芯片大小示教界面=> Selected！
+2023-11-02 16:17:00.229 ; Trace ; Operation ; TabItem => 自动步进补偿界面=> Selected！
+2023-11-02 16:17:00.277 ; Trace ; Operation ; TabItem => 正常切割道标定界面=> Selected！
+2023-11-02 16:17:01.151 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-11-02 16:17:01.301 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+2023-11-02 16:17:01.325 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+
+2023-11-02 16:17:06.084 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-11-02 16:17:09.847 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:17:10.054 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-11-02 16:17:11.596 ; Trace ; Operation ; Button => 否按钮 => Clicked！
+2023-11-02 16:17:12.559 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-11-02 16:17:14.495 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:17:15.732 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:17:15.903 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-11-02 16:28:59.544 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:29:10.366 ; Trace ; Operation ; TabItem => 自动边缘识别界面=> Selected！
+2023-11-02 16:29:10.568 ; Trace ; Operation ; TabItem => 芯片大小示教界面=> Selected！
+2023-11-02 16:29:10.678 ; Trace ; Operation ; TabItem => 自动步进补偿界面=> Selected！
+2023-11-02 16:29:10.703 ; Trace ; Operation ; TabItem => 正常切割道标定界面=> Selected！
+2023-11-02 16:29:11.259 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-11-02 16:29:11.388 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+2023-11-02 16:29:11.401 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+
+2023-11-02 16:43:34.054 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:43:44.037 ; Trace ; Operation ; TabItem => 自动边缘识别界面=> Selected！
+2023-11-02 16:43:44.178 ; Trace ; Operation ; TabItem => 芯片大小示教界面=> Selected！
+2023-11-02 16:43:44.259 ; Trace ; Operation ; TabItem => 自动步进补偿界面=> Selected！
+2023-11-02 16:43:44.279 ; Trace ; Operation ; TabItem => 正常切割道标定界面=> Selected！
+2023-11-02 16:43:44.720 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-11-02 16:43:44.790 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+2023-11-02 16:43:44.796 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+
+2023-11-02 16:43:49.470 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:43:50.837 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-11-02 16:43:52.574 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-11-02 16:43:54.260 ; Trace ; Operation ; Button => 否按钮 => Clicked！
+2023-11-02 16:43:55.220 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:43:56.852 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-11-02 16:43:59.393 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-11-02 16:43:59.490 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-11-02 16:44:04.590 ; Trace ; Operation ; Button => 按钮 => Clicked！
+
+2023-11-02 16:44:10.297 ; Trace ; Operation ; Button => 按钮 => Clicked！
+
+2023-11-02 16:46:34.605 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-11-02 16:46:46.273 ; Trace ; Operation ; TabItem => 自动边缘识别界面=> Selected！
+2023-11-02 16:46:46.421 ; Trace ; Operation ; TabItem => 芯片大小示教界面=> Selected！
+2023-11-02 16:46:46.502 ; Trace ; Operation ; TabItem => 自动步进补偿界面=> Selected！
+2023-11-02 16:46:46.523 ; Trace ; Operation ; TabItem => 正常切割道标定界面=> Selected！
+
+2023-11-02 16:46:46.963 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-11-02 16:46:47.034 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+2023-11-02 16:46:47.043 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+
+2023-11-02 16:46:52.045 ; Trace ; Operation ; Button => 确定按钮 => Clicked！
+

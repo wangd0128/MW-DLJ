@@ -1,0 +1,322 @@
+﻿<UserControl
+    x:Class="MXSDC2023.UIComponent.HomePage.View.BladeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="http://www.maxwell-gp.com/"
+    xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+    xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.HomePage.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:BladeViewModel}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <uiHelper:ConnectAttributesConverter x:Key="DoubleConnectAttrConverter" StringFormat="#0.000" />
+        <uiHelper:ConnectAttributesConverter x:Key="IntConnectAttrConverter" StringFormat="#0" />
+    </UserControl.Resources>
+    <Grid>
+        <Border
+            Background="#acb3b9"
+            BorderBrush="#B6B9BD"
+            BorderThickness="2"
+            CornerRadius="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Grid Width="400">
+                    <Path
+                        Width="200"
+                        Fill="LightGray"
+                        Opacity="0.5"
+                        Stretch="Uniform">
+                        <Path.Data>
+                            M18.5,37A18.5,18.5,0,1,0,0,18.5,18.52,18.52,0,0,0,18.5,37Zm0-35.075A16.576,16.576,0,1,1,1.924,18.5,16.594,16.594,0,0,1,18.5,1.924Zm0,29.531a0.676,0.676,0,1,0,0,1.352A14.323,14.323,0,0,0,32.807,18.5a0.676,0.676,0,1,0-1.352,0A12.97,12.97,0,0,1,18.5,31.455Zm0-25.91a0.676,0.676,0,1,0,0-1.352A14.312,14.312,0,0,0,4.193,18.5a0.661,0.661,0,0,0,.676.677A0.677,0.677,0,0,0,5.545,18.5,12.947,12.947,0,0,1,18.5,5.545Zm0,22.916a0.676,0.676,0,1,0,0,1.352A11.325,11.325,0,0,0,29.813,18.5a0.676,0.676,0,1,0-1.352,0A9.972,9.972,0,0,1,18.5,28.461Zm0-19.921a0.676,0.676,0,1,0,0-1.352A11.325,11.325,0,0,0,7.187,18.5a0.676,0.676,0,1,0,1.352,0A9.972,9.972,0,0,1,18.5,8.539ZM11.436,18.5A7.064,7.064,0,1,0,18.5,11.436,7.073,7.073,0,0,0,11.436,18.5Zm12.775,0A5.712,5.712,0,1,1,18.5,12.789,5.718,5.718,0,0,1,24.211,18.5Z
+                        </Path.Data>
+                    </Path>
+
+                    <GroupBox>
+                        <GroupBox.Header>
+                            <TextBlock
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Text="Z1刀片信息" />
+                        </GroupBox.Header>
+                        <GroupBox.Style>
+                            <Style BasedOn="{StaticResource {x:Type GroupBox}}" TargetType="GroupBox">
+                                <Setter Property="Background" Value="#acb3b9" />
+                                <Setter Property="Margin" Value="10" />
+                                <Setter Property="FontSize" Value="14" />
+                            </Style>
+                        </GroupBox.Style>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0" />
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Text="刀片ID" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z1BladeInfoItem.ID}" />
+
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Text="刀片型号" />
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z1BladeInfoItem.Model}" />
+
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Text="刀片厚度" />
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z1BladeInfoItem.BladeThickness, StringFormat=F3}" />
+
+                            <TextBlock
+                                Grid.Row="7"
+                                Grid.Column="1"
+                                Text="已切割行数/总行数" />
+                            <TextBlock Grid.Row="7" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource IntConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.CumulativeCutLines" />
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.CutNum" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="9"
+                                Grid.Column="1"
+                                Text="已切割米数/总米数" />
+                            <TextBlock Grid.Row="9" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource DoubleConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.CumulativeCutLength" />
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.CutLength" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="11"
+                                Grid.Column="1"
+                                Text="当前磨耗量/总磨耗量" />
+                            <TextBlock Grid.Row="11" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource DoubleConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.WearAmountTotal" />
+                                        <Binding Path="BladeInfoParameter.Item.Z1BladeInfoItem.AmountOfWear" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="13"
+                                Grid.Column="1"
+                                Text="当前刀刃露出量" />
+                            <TextBlock
+                                Grid.Row="13"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z1BladeInfoItem.BladeOutNow, StringFormat=F3}" />
+
+                            <TextBlock
+                                Grid.Row="15"
+                                Grid.Column="1"
+                                Text="可加工片数" />
+                            <TextBlock
+                                Grid.Row="15"
+                                Grid.Column="3"
+                                Text="{Binding Z1CanProcessPieces}" />
+
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+
+                <Border
+                    Grid.Row="1"
+                    BorderBrush="#B6B9BD"
+                    BorderThickness="1" />
+                <Grid Grid.Row="2" Width="400">
+                    <Path
+                        Width="200"
+                        Fill="LightGray"
+                        Opacity="0.5"
+                        Stretch="Uniform">
+                        <Path.Data>
+                            M18.5,37A18.5,18.5,0,1,0,0,18.5,18.52,18.52,0,0,0,18.5,37Zm0-35.075A16.576,16.576,0,1,1,1.924,18.5,16.594,16.594,0,0,1,18.5,1.924Zm0,29.531a0.676,0.676,0,1,0,0,1.352A14.323,14.323,0,0,0,32.807,18.5a0.676,0.676,0,1,0-1.352,0A12.97,12.97,0,0,1,18.5,31.455Zm0-25.91a0.676,0.676,0,1,0,0-1.352A14.312,14.312,0,0,0,4.193,18.5a0.661,0.661,0,0,0,.676.677A0.677,0.677,0,0,0,5.545,18.5,12.947,12.947,0,0,1,18.5,5.545Zm0,22.916a0.676,0.676,0,1,0,0,1.352A11.325,11.325,0,0,0,29.813,18.5a0.676,0.676,0,1,0-1.352,0A9.972,9.972,0,0,1,18.5,28.461Zm0-19.921a0.676,0.676,0,1,0,0-1.352A11.325,11.325,0,0,0,7.187,18.5a0.676,0.676,0,1,0,1.352,0A9.972,9.972,0,0,1,18.5,8.539ZM11.436,18.5A7.064,7.064,0,1,0,18.5,11.436,7.073,7.073,0,0,0,11.436,18.5Zm12.775,0A5.712,5.712,0,1,1,18.5,12.789,5.718,5.718,0,0,1,24.211,18.5Z
+                        </Path.Data>
+                    </Path>
+
+                    <GroupBox>
+                        <GroupBox.Header>
+                            <TextBlock
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Text="Z2刀片信息" />
+                        </GroupBox.Header>
+                        <GroupBox.Style>
+                            <Style BasedOn="{StaticResource {x:Type GroupBox}}" TargetType="GroupBox">
+                                <Setter Property="Background" Value="#acb3b9" />
+                                <Setter Property="Margin" Value="10" />
+                                <Setter Property="FontSize" Value="14" />
+                            </Style>
+                        </GroupBox.Style>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0" />
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Text="刀片ID" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z2BladeInfoItem.ID}" />
+
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Text="刀片型号" />
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z2BladeInfoItem.Model}" />
+
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Text="刀片厚度" />
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z2BladeInfoItem.BladeThickness, StringFormat=F3}" />
+
+                            <TextBlock
+                                Grid.Row="7"
+                                Grid.Column="1"
+                                Text="已切割行数/总行数" />
+                            <TextBlock Grid.Row="7" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource IntConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.CumulativeCutLines" />
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.CutNum" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="9"
+                                Grid.Column="1"
+                                Text="已切割米数/总米数" />
+                            <TextBlock Grid.Row="9" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource DoubleConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.CumulativeCutLength" />
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.CutLength" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="11"
+                                Grid.Column="1"
+                                Text="当前磨耗量/总磨耗量" />
+                            <TextBlock Grid.Row="11" Grid.Column="3">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource DoubleConnectAttrConverter}">
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.WearAmountTotal" />
+                                        <Binding Path="BladeInfoParameter.Item.Z2BladeInfoItem.AmountOfWear" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Row="13"
+                                Grid.Column="1"
+                                Text="当前刀刃露出量" />
+                            <TextBlock
+                                Grid.Row="13"
+                                Grid.Column="3"
+                                Text="{Binding BladeInfoParameter.Item.Z2BladeInfoItem.BladeOutNow, StringFormat=F3}" />
+
+                            <TextBlock
+                                Grid.Row="15"
+                                Grid.Column="1"
+                                Text="可加工片数" />
+                            <TextBlock
+                                Grid.Row="15"
+                                Grid.Column="3"
+                                Text="{Binding Z2CanProcessPieces}" />
+
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+            </Grid>
+
+        </Border>
+
+    </Grid>
+</UserControl>

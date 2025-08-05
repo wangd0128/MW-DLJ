@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PowerAdjustParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AdjustPosition>
+    <AxisXPos>0</AxisXPos>
+    <AxisYPos>0</AxisYPos>
+    <AxisZPos>0</AxisZPos>
+  </AdjustPosition>
+  <AdjustParamSet>
+    <RangeSta>0</RangeSta>
+    <RangeEnd>0</RangeEnd>
+    <TestInterval>0</TestInterval>
+    <Frequency>0</Frequency>
+    <Channel>A</Channel>
+    <TimeDelay>0</TimeDelay>
+    <TimeAcq>0</TimeAcq>
+    <TimeCalc>0</TimeCalc>
+  </AdjustParamSet>
+  <Item>
+    <PowerCalibList />
+  </Item>
+  <AdjustDatas>
+    <LineDatas />
+  </AdjustDatas>
+  <FittingType />
+</PowerAdjustParameter>

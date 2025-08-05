@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.KerfCheckAlarmHandlerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             xmlns:attach ="clr-namespace:MaxwellFramework.Core.Attach;assembly=MaxwellFramework.Core"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" 
+             d:DesignHeight="830" d:DesignWidth="1200">
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Command="{s:Action RetryAction}" Grid.Row="1" Grid.Column="1" IconGeometry="{StaticResource KerfCheckAlarmHandlerF1Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1" Content="重试刀痕检测"/>
+                <!--<s:IconButton Command="{s:Action EditKerfCheckDataAction}" Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource KerfCheckAlarmHandlerF2Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="刀痕检测参数"/>-->
+                <s:IconButton Command="{s:Action PauseAdjustAction}" Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource KerfCheckAlarmHandlerF3Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="暂停校正"/>
+                <s:IconButton Command="{s:Action ContinueAction}" Grid.Row="1" Grid.Column="5" IconGeometry="{StaticResource KerfCheckAlarmHandlerF4Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" Content="切割继续实行"
+                              attach:UserRightAttach.FullId ="KerfAndTargetAlarmSkipId" attach:UserRightAttach.Id ="KerfAndTargetAlarmSkipId"/>
+            </Grid>
+
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+    </Grid>
+
+</UserControl>

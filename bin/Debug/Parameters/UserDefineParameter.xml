@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserDefineParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <MachineID>1111</MachineID>
+    <CutSpeedChange>true</CutSpeedChange>
+    <CutHighChange>true</CutHighChange>
+    <FirstThreeCheck>false</FirstThreeCheck>
+    <AdjustAfterKerf>true</AdjustAfterKerf>
+    <CutStageReleaseTime>2</CutStageReleaseTime>
+    <CleanStageReleaseTime>2</CleanStageReleaseTime>
+    <HairLineAdjustWarning>0.004</HairLineAdjustWarning>
+    <HairLineAdjustLimit>0.05</HairLineAdjustLimit>
+    <CutPosAdjustWarning>0.004</CutPosAdjustWarning>
+    <CutPosAdjustLimit>1</CutPosAdjustLimit>
+    <AngleLimitate>0.005</AngleLimitate>
+    <DelayTime>0</DelayTime>
+    <RetryCount>2</RetryCount>
+    <CameraScanSpeedX>30</CameraScanSpeedX>
+    <CameraScanSpeedY>10</CameraScanSpeedY>
+    <CameraScanSpeedTheta>60</CameraScanSpeedTheta>
+    <CameraMoveTimeLow>5</CameraMoveTimeLow>
+    <CameraMoveTimeHigh>2</CameraMoveTimeHigh>
+    <AbsolutelyEscapeRateZ1>-2.01</AbsolutelyEscapeRateZ1>
+    <AbsolutelyEscapeRateZ2>20.698266749064128</AbsolutelyEscapeRateZ2>
+    <EscapeRateZ1>2</EscapeRateZ1>
+    <EscapeRateZ2>2</EscapeRateZ2>
+    <ExternalEscapeRateZ1>6</ExternalEscapeRateZ1>
+    <ExternalEscapeRateZ2>6</ExternalEscapeRateZ2>
+    <ClearanceStartX>5</ClearanceStartX>
+    <ClearanceEndX>3</ClearanceEndX>
+    <ClearanceStartY>5</ClearanceStartY>
+    <NozzleSpeed>20</NozzleSpeed>
+    <BBDCheckTime>ReCheck</BBDCheckTime>
+    <BBDErrorAction>NextCutLine</BBDErrorAction>
+    <BBDRecheckTime>0</BBDRecheckTime>
+    <FrameCheckPos>CLAMP</FrameCheckPos>
+    <FrameLoadPos>Top</FrameLoadPos>
+    <BladeFinishAlarm>Continue</BladeFinishAlarm>
+    <CutAfterEmo>Next</CutAfterEmo>
+    <CleanMoveDry>Once</CleanMoveDry>
+    <CleanCloseDoor>false</CleanCloseDoor>
+    <SemiVersion>Semi300</SemiVersion>
+    <ItemCheckModule>Continue</ItemCheckModule>
+    <FrameCheckStyle>Sensor</FrameCheckStyle>
+  </Item>
+</UserDefineParameter>

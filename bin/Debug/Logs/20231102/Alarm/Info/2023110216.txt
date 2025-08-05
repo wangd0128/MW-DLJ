@@ -1,0 +1,14 @@
+2023-11-02 16:17:13.029 ; Info ; Alarm ; [MaxWellOrmonPlcData]-[   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 842
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 164]-[未将对象引用设置到对象的实例。System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 842
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 164]
+
+2023-11-02 16:43:49.662 ; Info ; Alarm ; [MaxWellOrmonPlcData]-[   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 842
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 164]-[未将对象引用设置到对象的实例。System.NullReferenceException: 未将对象引用设置到对象的实例。
+   在 MaxWellData.BaseOrmonData.ReadPropertyByName(String PropertyName)
+   在 MXSDC2021.Logic.Operation.PLCControlOperation.ReadFunctionFromPLC() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Logic\Operation\PLCControlOperation.cs:行号 842
+   在 MXSDC2021.Component._3ParamSetting.ViewModel.FunctionSelectParamViewModel.viewLoad() 位置 D:\部门\Source\git\sdc1\MXSDC2021\Component\3ParamSetting\ViewModel\FunctionSelectParamViewModel.cs:行号 164]
+

@@ -1,0 +1,12 @@
+2023-11-02 16:16:59.311 ; Info ; Debug ; 设置CH1角度为:0.00000,调用方:RecipeCommand_ApplyEvent
+2023-11-02 16:16:59.314 ; Info ; Debug ; 设置CH2角度为:90.00000,调用方:RecipeCommand_ApplyEvent
+
+2023-11-02 16:29:10.053 ; Info ; Debug ; 设置CH1角度为:0.00000,调用方:RecipeCommand_ApplyEvent
+2023-11-02 16:29:10.058 ; Info ; Debug ; 设置CH2角度为:90.00000,调用方:RecipeCommand_ApplyEvent
+
+2023-11-02 16:43:43.773 ; Info ; Debug ; 设置CH1角度为:0.00000,调用方:RecipeCommand_ApplyEvent
+2023-11-02 16:43:43.776 ; Info ; Debug ; 设置CH2角度为:90.00000,调用方:RecipeCommand_ApplyEvent
+
+2023-11-02 16:46:45.992 ; Info ; Debug ; 设置CH1角度为:0.00000,调用方:RecipeCommand_ApplyEvent
+2023-11-02 16:46:45.995 ; Info ; Debug ; 设置CH2角度为:90.00000,调用方:RecipeCommand_ApplyEvent
+

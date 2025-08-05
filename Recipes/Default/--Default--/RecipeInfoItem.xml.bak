@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<RecipeInfoItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <RecipePath>Default</RecipePath>
+  <RecipePPID>--Default--</RecipePPID>
+  <RecipeName>背切-开发自测</RecipeName>
+  <SpindleRevZ1>30000</SpindleRevZ1>
+  <SpindleRevZ2>30000</SpindleRevZ2>
+  <IsSubIndexAndNormalDisEnable>true</IsSubIndexAndNormalDisEnable>
+  <CutMode>A</CutMode>
+  <CutMethod>Dual</CutMethod>
+  <WaferShape>Round</WaferShape>
+  <ODiameter>300</ODiameter>
+  <SquareCH1>200</SquareCH1>
+  <SquareCH2>300</SquareCH2>
+  <WorkThickness>0.78</WorkThickness>
+  <TapeThickness>0075</TapeThickness>
+  <IsGeneralCutWash>false</IsGeneralCutWash>
+  <IsGeneralCutWater>false</IsGeneralCutWater>
+  <CHOrder>CH1isFirst</CHOrder>
+  <DownLengthZ1>5</DownLengthZ1>
+  <DownLengthZ2>5</DownLengthZ2>
+  <CutSpeed>60</CutSpeed>
+  <Ch1Index>5</Ch1Index>
+  <Ch2Index>5</Ch2Index>
+  <PreCutParam />
+  <AutoSetupTiming>Cutting</AutoSetupTiming>
+  <AutoSetupInterval_LengthZ1>0</AutoSetupInterval_LengthZ1>
+  <AutoSetupInterval_LengthZ2>0</AutoSetupInterval_LengthZ2>
+  <AutoSetupInterval_LinesZ1>0</AutoSetupInterval_LinesZ1>
+  <AutoSetupInterval_LinesZ2>0</AutoSetupInterval_LinesZ2>
+  <AutoSetupSimultaneously>SimultaneouslyWithZ2</AutoSetupSimultaneously>
+  <BladeConditioning>true</BladeConditioning>
+  <AutoSetupBefore>true</AutoSetupBefore>
+  <AutoSetupAfter>true</AutoSetupAfter>
+  <SetModel>FollowZ1</SetModel>
+  <Sub_CTLength_Z1>0</Sub_CTLength_Z1>
+  <Sub_CTLength_Z2>0</Sub_CTLength_Z2>
+  <Sub_CTLines_Z1>0</Sub_CTLines_Z1>
+  <Sub_CTLines_Z2>0</Sub_CTLines_Z2>
+  <Sub_CTPitch_Z1>0.5</Sub_CTPitch_Z1>
+  <Sub_CTPitch_Z2>0.5</Sub_CTPitch_Z2>
+  <Sub_CTBladeHigh_Z1>0.7</Sub_CTBladeHigh_Z1>
+  <Sub_CTBladeHigh_Z2>0.7</Sub_CTBladeHigh_Z2>
+  <Sub_CTLinesBladeChange_Z1>5</Sub_CTLinesBladeChange_Z1>
+  <Sub_CTLinesBladeChange_Z2>5</Sub_CTLinesBladeChange_Z2>
+  <Sub_CTLinesCutting_Z1>2</Sub_CTLinesCutting_Z1>
+  <Sub_CTLinesCutting_Z2>2</Sub_CTLinesCutting_Z2>
+  <Z1SubTCSharpenSpeed>5</Z1SubTCSharpenSpeed>
+  <Z2SubTCSharpenSpeed>5</Z2SubTCSharpenSpeed>
+  <BladeMatchingEnabled>false</BladeMatchingEnabled>
+  <BladeSelectedNameZ1 />
+  <BladeSelectedNameZ2 />
+</RecipeInfoItem>

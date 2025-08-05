@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.CleanAlarmHandlerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             mc:Ignorable="d" 
+             d:DesignHeight="830" d:DesignWidth="1200">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Command="{s:Action RetryAction}" Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource CleanAlarmHandlerF1Geometry}" TopLeftContent="F1">
+                    <TextBlock TextAlignment="Center">重试<LineBreak/>-洗净-</TextBlock>
+                </s:IconButton>
+                <s:IconButton Command="{s:Action RemoveWaferAction}" Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource CleanAlarmHandlerF2Geometry}" TopLeftContent="F2">
+                    <TextBlock TextAlignment="Center">取出加工物后<LineBreak/>继续实施</TextBlock>
+                </s:IconButton>
+                <!--<s:IconButton Command="{s:Action UnloadWaferAction}" Grid.Row="1" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource CleanAlarmHandlerF3Geometry}" TopLeftContent="F3" Content="卸片"/>
+                    <s:IconButton Command="{s:Action AbortFullAutoAction}" Grid.Row="1" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource CleanAlarmHandlerF4Geometry}" TopLeftContent="F4">
+                        <TextBlock TextAlignment="Center">卸片后<LineBreak/>全自动停止</TextBlock>
+                    </s:IconButton>-->
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LaserInterferometerSetting xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AxisTestItemCollectionItem>
+    <AxisTestItemList>
+      <AxisTestItem>
+        <EAxisNames>Axis_Y_1</EAxisNames>
+        <StartPosition>0</StartPosition>
+        <EndPosition>150</EndPosition>
+        <StartOffset>-5</StartOffset>
+        <EndOffset>5</EndOffset>
+        <Interval>5</Interval>
+        <Delay>3000</Delay>
+        <Times>1</Times>
+      </AxisTestItem>
+      <AxisTestItem>
+        <EAxisNames>Axis_Y_2</EAxisNames>
+        <StartPosition>0</StartPosition>
+        <EndPosition>150</EndPosition>
+        <StartOffset>-5</StartOffset>
+        <EndOffset>5</EndOffset>
+        <Interval>5</Interval>
+        <Delay>3000</Delay>
+        <Times>1</Times>
+      </AxisTestItem>
+    </AxisTestItemList>
+    <SelectedAxisTestItem>
+      <EAxisNames>Axis_Y_2</EAxisNames>
+      <StartPosition>0</StartPosition>
+      <EndPosition>150</EndPosition>
+      <StartOffset>-5</StartOffset>
+      <EndOffset>5</EndOffset>
+      <Interval>5</Interval>
+      <Delay>3000</Delay>
+      <Times>1</Times>
+    </SelectedAxisTestItem>
+  </AxisTestItemCollectionItem>
+</LaserInterferometerSetting>

@@ -1,0 +1,67 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.View.AlarmAnalysisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="clr-namespace:MXSDC2023.UIComponent.HomePage.ViewModel"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance vm:AlarmAnalysisViewModel}"
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource PageButtonStyle}">
+            <Setter Property="Width" Value="120"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="140"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderThickness="0 0 2 0" Margin="0 0 5 0" Grid.Row="0" Grid.Column="0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <ContentControl Margin="5" s:View.Model="{Binding AlarmStatistics}" />
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource NormalRightButtonStyle}" Command="{s:Action ExportCurrentPageToExcel}">
+                <s:IconButton.Content>
+                    <Grid Width="140">
+                        <TextBlock  Text="导出当前页" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    </Grid>
+                </s:IconButton.Content>
+            </s:IconButton>
+
+            <s:IconButton Grid.Row="3" Style="{StaticResource NormalRightButtonStyle}" Command="{s:Action ExportAllPageToExcel}">
+                <s:IconButton.Content>
+                    <Grid Width="140">
+                        <TextBlock  Text="导出全部" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    </Grid>
+                </s:IconButton.Content>
+            </s:IconButton>
+           
+            <s:IconButton Grid.Row="5" VerticalAlignment="Bottom" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+        <Border BorderThickness="0 0 2 0" Margin="0 0 5 0" Grid.Row="1" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+        </Border>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RotateCenterCalibParam xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Datas>
+    <RotateCenterCalibItem>
+      <Id>Low_CCD</Id>
+      <FirstPointDeg>-0.6492999792098999</FirstPointDeg>
+      <AxisPoint1X>238.11869812011719</AxisPoint1X>
+      <AxisPoint1Y>287.14225475915765</AxisPoint1Y>
+      <AxisPoint2X>134.03129577636719</AxisPoint2X>
+      <AxisPoint2Y>190.99738742529837</AxisPoint2Y>
+      <TestAxisPoint1X xsi:nil="true" />
+      <TestAxisPoint1Y xsi:nil="true" />
+      <TestAxisPoint2X xsi:nil="true" />
+      <TestAxisPoint2Y xsi:nil="true" />
+      <Threshold>0.01</Threshold>
+      <ChoosePointNum>1</ChoosePointNum>
+      <ChooseRotatingNum>1</ChooseRotatingNum>
+      <RotateCenterX>286.50334870576148</RotateCenterX>
+      <RotateCenterY>192.78417532693928</RotateCenterY>
+      <CurrentRealX>188.57420349121091</CurrentRealX>
+      <CurrentRealY>195.0138283301622</CurrentRealY>
+      <VerifyRotateDeg>90</VerifyRotateDeg>
+    </RotateCenterCalibItem>
+    <RotateCenterCalibItem>
+      <Id>High_CCD1</Id>
+      <FirstPointDeg>-1.0119999647140503</FirstPointDeg>
+      <AxisPoint1X>257.97329711914063</AxisPoint1X>
+      <AxisPoint1Y>302.61853947491363</AxisPoint1Y>
+      <AxisPoint2X>177.25630187988281</AxisPoint2X>
+      <AxisPoint2Y>192.58039207240304</AxisPoint2Y>
+      <TestAxisPoint1X xsi:nil="true" />
+      <TestAxisPoint1Y xsi:nil="true" />
+      <TestAxisPoint2X xsi:nil="true" />
+      <TestAxisPoint2Y xsi:nil="true" />
+      <Threshold>0.1</Threshold>
+      <ChoosePointNum>2</ChoosePointNum>
+      <ChooseRotatingNum>1</ChooseRotatingNum>
+      <RotateCenterX>272.63387320076697</RotateCenterX>
+      <RotateCenterY>207.24096815402945</RotateCenterY>
+      <CurrentRealX>177.25619506835935</CurrentRealX>
+      <CurrentRealY>192.58039207240304</CurrentRealY>
+      <VerifyRotateDeg>-90</VerifyRotateDeg>
+    </RotateCenterCalibItem>
+  </Datas>
+</RotateCenterCalibParam>

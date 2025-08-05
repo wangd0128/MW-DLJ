@@ -1,0 +1,2037 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CF5EB704-67DE-4FDB-B7D4-2C87D2679718}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MXSDC2023</RootNamespace>
+    <AssemblyName>MXSDC2023</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\SDCBin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;Inch_8;SDC_1B;EIP;</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\SDCBin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;SDC_1B;Inch_8;EIP;</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Deploy\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;Inch_8</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Deploy\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;SDC_1B;Inch_12;Debug;Deploy</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Inch_12|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Inch_12\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;Inch_12;Debug</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Inch_12|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Inch_12\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;SDC_1B;Inch_12;EIP</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SDC_1D|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SDC_1D\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;Inch_12;Debug</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SDC_1D|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\SDC_1D\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;SDC_1D;Inch_8;EIP</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\Ref\MXCodeRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LiveCharts, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.0.9.7\lib\net45\LiveCharts.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="LiveCharts.Wpf, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.Wpf.0.9.7\lib\net45\LiveCharts.Wpf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Maxwell.CIM.JsonSocketData">
+      <HintPath>..\Ref\Cim\Maxwell.CIM.JsonSocketData.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.CIM.SocketDriver">
+      <HintPath>..\Ref\Cim\Maxwell.CIM.SocketDriver.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxWell.LogView">
+      <HintPath>..\Ref\Logger\MaxWell.LogView.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.SemiFramework.Controls">
+      <HintPath>..\Ref\SemiFramework\Maxwell.SemiFramework.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.SemiFramework.Data">
+      <HintPath>..\Ref\SemiFramework\Maxwell.SemiFramework.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.SemiFramework.Models">
+      <HintPath>..\Ref\SemiFramework\Maxwell.SemiFramework.Models.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.SemiFramework.SecsGem">
+      <HintPath>..\Ref\SemiFramework\Maxwell.SemiFramework.SecsGem.dll</HintPath>
+    </Reference>
+    <Reference Include="Maxwell.SemiFramework.UIComponent">
+      <HintPath>..\Ref\SemiFramework\Maxwell.SemiFramework.UIComponent.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxwellControl, Version=1.1.24.822, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaxwellControl.1.1.240822\lib\net461\MaxwellControl.dll</HintPath>
+    </Reference>
+    <Reference Include="MwAlgorithmParam">
+      <HintPath>..\Ref\Algorithm\MwAlgorithmParam.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxwellFramework">
+      <HintPath>..\packages\MaxwellFramework.Touchable.1.1.240822\lib\net461\MaxwellFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxwellFramework.Core">
+      <HintPath>..\packages\MaxwellFramework.Core.1.1.240822\lib\net461\MaxwellFramework.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxWellGeneralLog, Version=3.1.24.806, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\MwFramework.OmronPLCDriver.1.0.2.1110\build\MaxWellGeneralLog.dll</HintPath>
+    </Reference>
+    <Reference Include="MaxWellOrmonPlcData">
+      <HintPath>..\Ref\Cim\MaxWellOrmonPlcData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Controls, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unnoficial.Microsoft.Expression.Controls.1.0.0\lib\Microsoft.Expression.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unnoficial.Microsoft.Expression.Drawing.1.0.0\lib\Microsoft.Expression.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.AlarmManager, Version=1.1.24.822, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaxwellFramework.AlarmManager.1.1.240822\lib\net461\MwFramework.AlarmManager.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.ATFComponent, Version=1.1.23.817, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\MwFramework.ATF.1.1.230817\lib\net461\MwFramework.ATFComponent.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MwFramework.BoxCalibrate, Version=1.1.23.1101, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.BoxCalibrate.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Controls.Components, Version=1.1.23.1201, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MwFramework.Controls.UIControl.1.1.231101\lib\net461\MwFramework.Controls.Components.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MwFramework.Controls.ControlCanvas, Version=1.1.23.1201, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MwFramework.ImageViewer.1.1.231101\lib\net461\MwFramework.Controls.ControlCanvas.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MwFramework.Controls.ImageViewer, Version=1.1.23.1201, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MwFramework.ImageViewer.1.1.231101\lib\net461\MwFramework.Controls.ImageViewer.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MwFramework.Controls.PatternTemplate">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.Controls.PatternTemplate.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Controls.PowerCalibComponent, Version=1.1.23.1101, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.Controls.PowerCalibComponent.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Controls.ProductCalib">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.Controls.ProductCalib.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Controls.SystemCalib">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.Controls.SystemCalib.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Controls.UIControl, Version=1.1.23.1201, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Ref\MwFramework\MwFramework.Controls.UIControl.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Device, Version=1.1.23.1201, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\SDCBin\MwFramework.Device.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.DFTComponent, Version=1.1.23.817, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\MwFramework.ATF.1.1.230817\lib\net461\MwFramework.DFTComponent.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MwFramework.HalconMatch, Version=1.1.23.1101, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\MwFramework.Calib.1.1.231101\lib\net461\MwFramework.HalconMatch.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.ManagerService, Version=1.1.23.1221, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Ref\MwFramework\MwFramework.ManagerService.dll</HintPath>
+    </Reference>
+    <Reference Include="MwFramework.Procedure">
+      <HintPath>..\Ref\MwFramework.Procedure.dll</HintPath>
+    </Reference>
+    <Reference Include="MwHalconAlgorithm">
+      <HintPath>..\Ref\Algorithm\MwHalconAlgorithm.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\MwFramework.Base.1.0.231228\build\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SDCAccuracyVerification">
+      <HintPath>..\Ref\Algorithm\SDCAccuracyVerification.dll</HintPath>
+    </Reference>
+    <Reference Include="ScottPlot, Version=4.1.73.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
+      <HintPath>..\packages\ScottPlot.4.1.73\lib\netstandard2.0\ScottPlot.dll</HintPath>
+    </Reference>
+    <Reference Include="ScottPlot.WPF, Version=4.1.73.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
+      <HintPath>..\packages\ScottPlot.WPF.4.1.73\lib\net461\ScottPlot.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="SemiconductorVisionAlgorithm">
+      <HintPath>..\Ref\Algorithm\SemiconductorVisionAlgorithm.dll</HintPath>
+    </Reference>
+    <Reference Include="Sodron_BBD">
+      <HintPath>..\Ref\Sodron_BBD.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.113.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Ref\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Common, Version=4.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Drawing.Common.4.7.2\lib\net461\System.Drawing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Ref\SemiFramework\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="AttributeCenter\NeedCheckAttribute.cs" />
+    <Compile Include="BLL\Alarm\AlarmAsyncProcedure.cs" />
+    <Compile Include="BLL\Alarm\AlarmManager.cs" />
+    <Compile Include="BLL\Alarm\CustomizeAlarm.cs" />
+    <Compile Include="BLL\Alarm\ErrorRecoveryMonitor.cs" />
+    <Compile Include="BLL\CimService.cs" />
+    <Compile Include="BLL\Cim\CimSVIDReportCollection.cs" />
+    <Compile Include="BLL\Cim\CimReport.cs" />
+    <Compile Include="BLL\DataMonitor\MachineStatusMonitor.cs" />
+    <Compile Include="BLL\DeviceOperator\AxisCalibMotion.cs" />
+    <Compile Include="BLL\ManualOperation\InspectOperationManager.cs" />
+    <Compile Include="BLL\ManualOperation\ManualOperationManager.cs" />
+    <Compile Include="BLL\MotionHelper\LaserInterfermeterMeasureMotion.cs" />
+    <Compile Include="BLL\MotionHelper\MotionBaseCheck.cs" />
+    <Compile Include="BLL\MwFrameworkExtension\MwSafeMotorMotion.cs" />
+    <Compile Include="BLL\ParameterOperator\RecipeComponent.cs" />
+    <Compile Include="BLL\ParameterOperator\RecipeParameterExtension.cs" />
+    <Compile Include="BLL\ParameterOperator\SystemParameterExtension.cs" />
+    <Compile Include="BLL\Permission\KerfAndTargetPermissionChecker.cs" />
+    <Compile Include="BLL\Process\Align\AutoFocusAction.cs" />
+    <Compile Include="BLL\BladeOperator\BladeCalibMotion.cs" />
+    <Compile Include="BLL\BladeOperator\BladeManager.cs" />
+    <Compile Include="BLL\BladeOperator\PreCutManager.cs" />
+    <Compile Include="BLL\BladeOperator\SetupMotion.cs" />
+    <Compile Include="BLL\BladeOperator\SetupSafeCheckHelper.cs" />
+    <Compile Include="BLL\DeviceOperator\DeviceManager.cs" />
+    <Compile Include="BLL\DeviceOperator\SafeAxisMotion.cs" />
+    <Compile Include="BLL\ParameterOperator\ParameterManager.cs" />
+    <Compile Include="BLL\Process\ActionBase.cs" />
+    <Compile Include="BLL\Process\Align\AutoFocusProcedure.cs" />
+    <Compile Include="BLL\Process\Align\EdgePatternInitialAction.cs" />
+    <Compile Include="BLL\Process\Align\HighAngleAdjustEndAction.cs" />
+    <Compile Include="BLL\Process\Align\HighAngleAdjustInitialAction.cs" />
+    <Compile Include="BLL\Process\Align\LowAngleAdjustInitialAction.cs" />
+    <Compile Include="BLL\Process\Align\VisionSetAction.cs" />
+    <Compile Include="BLL\Process\Cutting\CutHelper.cs" />
+    <Compile Include="BLL\Process\Cutting\CutDataConverterHelper.cs" />
+    <Compile Include="BLL\Process\Cutting\CuttingMotion.cs" />
+    <Compile Include="BLL\Process\Cutting\CuttingProcedure.cs" />
+    <Compile Include="BLL\Process\Cutting\GenerateCutLine.cs" />
+    <Compile Include="BLL\Process\Cutting\GenerateSharpenDataAction.cs" />
+    <Compile Include="BLL\Process\Cutting\ManualSharpenDataHelper.cs" />
+    <Compile Include="BLL\Process\Cutting\SetUpAction.cs" />
+    <Compile Include="BLL\Process\Cutting\SubCTSharpenAction.cs" />
+    <Compile Include="BLL\Process\Events\InitCuttingLineCartoonEvent.cs" />
+    <Compile Include="BLL\Process\Events\ManualOperateEvent.cs" />
+    <Compile Include="BLL\Process\Events\MotionStatusEvent.cs" />
+    <Compile Include="BLL\Process\Events\RefreshContinousImageEventArgs.cs" />
+    <Compile Include="BLL\Process\Events\ToolBoxTypeEvent.cs" />
+    <Compile Include="BLL\Process\Hydrating\HydratingController.cs" />
+    <Compile Include="BLL\Process\InputType\CuttingInput.cs" />
+    <Compile Include="BLL\Process\Load\BarcodeScanAction.cs" />
+    <Compile Include="BLL\Process\Load\LoadAskForWaferAction.cs" />
+    <Compile Include="BLL\Process\Load\LoadDoneResetSignalAction.cs" />
+    <Compile Include="BLL\Process\Load\LoadResetSignalAction.cs" />
+    <Compile Include="BLL\Process\Load\WaitForLoadDoneAction.cs" />
+    <Compile Include="BLL\Process\ProcedureExit.cs" />
+    <Compile Include="BLL\Process\ProcedureStart.cs" />
+    <Compile Include="BLL\Process\ProcedureBase.cs" />
+    <Compile Include="BLL\Process\ProcessAlignMotion.cs" />
+    <Compile Include="BLL\Process\ProcessCheckHelper.cs" />
+    <Compile Include="BLL\Process\ProcessMotion.cs" />
+    <Compile Include="BLL\Process\ShowViewHelper.cs" />
+    <Compile Include="BLL\Process\TargetKerf\KerfCheckAction.cs" />
+    <Compile Include="BLL\Process\TargetKerf\LgKerfAction.cs" />
+    <Compile Include="BLL\Process\TargetKerf\MoveToTargetPointAction.cs" />
+    <Compile Include="BLL\Process\TargetKerf\TargetAction.cs" />
+    <Compile Include="BLL\Process\TargetKerf\TargetKerfHelper.cs" />
+    <Compile Include="BLL\Process\TargetKerf\TurnToChannelAction.cs" />
+    <Compile Include="BLL\Process\Unload\AskForUnloadWaferAction.cs" />
+    <Compile Include="BLL\Process\Unload\UnloadDoneResetSignalAction.cs" />
+    <Compile Include="BLL\Process\Unload\UnloadResetSignalAction.cs" />
+    <Compile Include="BLL\Process\Unload\WaitUnloadFinishedAction.cs" />
+    <Compile Include="BLL\Process\UPHStatisticHelper.cs" />
+    <Compile Include="BLL\Process\WarmUp\WarmUpAction.cs" />
+    <Compile Include="BLL\SemiFramework\AutoFocusTagDada.cs" />
+    <Compile Include="BLL\SemiFramework\CycleDeleteVisionLog.cs" />
+    <Compile Include="BLL\SemiFramework\DeviceConfig.cs" />
+    <Compile Include="BLL\SemiFramework\LogicalOperation.cs" />
+    <Compile Include="BLL\SemiFramework\ParamConfig.cs" />
+    <Compile Include="BLL\SemiFramework\ProcedureAlarmHandle.cs" />
+    <Compile Include="BLL\SemiFramework\SafeAxisMotion.cs" />
+    <Compile Include="BLL\SemiFramework\SemiGetProcessPara.cs" />
+    <Compile Include="BLL\SemiFramework\SemiMotion.cs" />
+    <Compile Include="BLL\SystemIniti\SystemInitialAction.cs" />
+    <Compile Include="BLL\Vision\AutoThetaAdjustAction.cs" />
+    <Compile Include="BLL\Vision\CutAccuracyMeasurementTaskAction.cs" />
+    <Compile Include="BLL\Vision\CutYCameraYRelationshipCalibAction.cs" />
+    <Compile Include="BLL\Vision\VisionManager.cs" />
+    <Compile Include="BLL\Vision\XStraightnessVerifyAction.cs" />
+    <Compile Include="BLL\Vision\YPosAccuracyCompensateCalibAction.cs" />
+    <Compile Include="BLL\Vision\YPosAccuracyVerifyAction.cs" />
+    <Compile Include="BLL\Vision\YRepeatabilityAccuracyVerifyAction.cs" />
+    <Compile Include="Common\AttributeHelper.cs" />
+    <Compile Include="Common\AutoResetEventEx.cs" />
+    <Compile Include="Common\EnumHelper.cs" />
+    <Compile Include="Common\ExtensionHelper.cs" />
+    <Compile Include="Common\FileHelper.cs" />
+    <Compile Include="Common\HandleEventArgs.cs" />
+    <Compile Include="Common\ImageHelper.cs" />
+    <Compile Include="Common\ManualResetEventEx.cs" />
+    <Compile Include="Common\PropertyHelper.cs" />
+    <Compile Include="Common\ReflectionExtension.cs" />
+    <Compile Include="Common\RefreshAlarmInfoHelper.cs" />
+    <Compile Include="Common\RouterHelper.cs" />
+    <Compile Include="Common\SqlLiteHelper.cs" />
+    <Compile Include="Common\StringHelper.cs" />
+    <Compile Include="Common\TaskHelper.cs" />
+    <Compile Include="Common\ValueCompareHelper.cs" />
+    <Compile Include="Device\BBD\BBDConfigWatcher.cs" />
+    <Compile Include="Configuration\CustomConfig.cs" />
+    <Compile Include="Device\GroupService.cs" />
+    <Compile Include="BLL\Process\Events\RefreshBladeHeightEventArgs.cs" />
+    <Compile Include="BLL\Process\Events\RefreshBladeInfoEventArgs.cs" />
+    <Compile Include="BLL\Process\Events\WaferAlignImageEventArgs.cs" />
+    <Compile Include="BLL\Process\Events\WaferFineAdjustResultEventArgs.cs" />
+    <Compile Include="BLL\Process\Events\WaferLineInfoUpdateEventArgs.cs" />
+    <Compile Include="Device\PLC\CassetteControl.cs" />
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="LongRunningTask\LongRunningTaskCollection.cs" />
+    <Compile Include="Models\Alarm\AlarmDataItem.cs" />
+    <Compile Include="Models\Alarm\AlarmType.cs" />
+    <Compile Include="Models\Alarm\AlarmVMContent.cs" />
+    <Compile Include="Device\PLC\SpindleControler.cs" />
+    <Compile Include="Models\EnumType\AutoSetupTiming.cs" />
+    <Compile Include="Models\EnumType\BladeInfo.cs" />
+    <Compile Include="Models\EnumType\BladeType.cs" />
+    <Compile Include="Models\EnumType\CutMode.cs" />
+    <Compile Include="Models\EnumType\CutType.cs" />
+    <Compile Include="Models\EnumType\ESemiType.cs" />
+    <Compile Include="Models\EnumType\KerfCheckMode.cs" />
+    <Compile Include="Models\EnumType\NCSErrorType.cs" />
+    <Compile Include="Models\EnumType\ProcessTypes.cs" />
+    <Compile Include="Models\EnumType\ProcessPartStatus.cs" />
+    <Compile Include="Models\EnumType\SubIndexAlignType.cs" />
+    <Compile Include="Models\EnumType\ToolBoxTypeEnum.cs" />
+    <Compile Include="Models\EnumType\UserRightType.cs" />
+    <Compile Include="Models\EnumType\WaferShape.cs" />
+    <Compile Include="Models\LoggerData\LoggerInfoAttribute.cs" />
+    <Compile Include="Models\LoggerData\LoggerMsgTemplate2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoggerMsgTemplate.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Parameter\Extension\SubCTSharpenRecipeExtension.cs" />
+    <Compile Include="Models\Parameter\ManufacturerMaintenance\LaserInterferometerSetting.cs" />
+    <Compile Include="Models\Parameter\System\BarometerMonitorParameter.cs" />
+    <Compile Include="Models\Parameter\System\BBDManualTestParameter.cs" />
+    <Compile Include="Models\Parameter\System\BladeAbout\ParallelLineInfoParameter.cs" />
+    <Compile Include="Models\Parameter\System\BladeCalibParameter.cs" />
+    <Compile Include="Models\Parameter\System\HydratingParameter.cs" />
+    <Compile Include="Models\Parameter\System\ParamThresholdSettingParameter.cs" />
+    <Compile Include="Models\Parameter\System\PermissionsParameter.cs" />
+    <Compile Include="Models\Parameter\ParameterObservable.cs" />
+    <Compile Include="Models\Parameter\Recipe\CleaningParamItem.cs" />
+    <Compile Include="Models\Parameter\Recipe\ICimRecipeItem.cs" />
+    <Compile Include="Models\Parameter\Recipe\KerfCheckDataItem.cs" />
+    <Compile Include="Models\Parameter\Recipe\LGKerfCheckItem.cs" />
+    <Compile Include="Models\Parameter\System\AxisPositionParameter.cs" />
+    <Compile Include="Models\Parameter\System\BaselineCalibrationParameter.cs" />
+    <Compile Include="Models\Parameter\System\CylinderParameter.cs" />
+    <Compile Include="Models\Parameter\System\EndFaceDressingParameter.cs" />
+    <Compile Include="Models\Parameter\System\Equipment\SetupPositionParameter.cs" />
+    <Compile Include="Models\Parameter\System\ExtendFunction\CleaningParameter.cs" />
+    <Compile Include="Models\Parameter\System\ManufacturerParameter.cs" />
+    <Compile Include="Models\Parameter\System\PreCutParamItem.cs" />
+    <Compile Include="Models\Parameter\Recipe\RecipeInfoItem.cs" />
+    <Compile Include="Models\Parameter\Recipe\SubIndexItem.cs" />
+    <Compile Include="Models\Parameter\SDCParameter.cs" />
+    <Compile Include="Models\Parameter\System\BBDSettingParamter.cs" />
+    <Compile Include="Models\Parameter\System\BladeAbout\BladeDataBaseParameter.cs" />
+    <Compile Include="Models\Parameter\System\BladeAbout\BladeInfoParameter.cs" />
+    <Compile Include="Models\Parameter\System\BladeAbout\CutAxisSetupInfomation.cs" />
+    <Compile Include="Models\Parameter\System\BladeSharpenParameter.cs" />
+    <Compile Include="Models\Parameter\System\Equipment\EquipmentParameter.cs" />
+    <Compile Include="Models\Parameter\System\Equipment\SubCTEQParameter.cs" />
+    <Compile Include="Models\Parameter\System\ExtendFunction\AdhesiveFilmParameter.cs" />
+    <Compile Include="Models\Parameter\System\ExtendFunction\ExtendFunctionParameter.cs" />
+    <Compile Include="Models\Parameter\System\ExtendFunction\SubCTSetupParameterItem.cs" />
+    <Compile Include="Models\Parameter\System\FunctionSelectParameter.cs" />
+    <Compile Include="Models\Parameter\System\OffsetParameter.cs" />
+    <Compile Include="Models\Parameter\System\PressureThresholdParameter.cs" />
+    <Compile Include="Models\Parameter\System\ProcessSettingParameter.cs" />
+    <Compile Include="Models\Parameter\System\RepeatLocationParameter.cs" />
+    <Compile Include="Models\Parameter\System\SDCSizeChangeParameter.cs" />
+    <Compile Include="Models\Parameter\System\SensorRealTimeMonitorDataParameter.cs" />
+    <Compile Include="Models\Parameter\System\StatusIndicatorParameter.cs" />
+    <Compile Include="Models\Parameter\System\UPHStatisticsParameter.cs" />
+    <Compile Include="Models\Parameter\System\UserDefineParameter.cs" />
+    <Compile Include="Models\Parameter\System\VisionSetting.cs" />
+    <Compile Include="Models\Parameter\System\WashParameter.cs" />
+    <Compile Include="Models\Parameter\System\WarmParameter.cs" />
+    <Compile Include="Models\ProcessData\AutoHeightDrop.cs" />
+    <Compile Include="Models\ProcessData\CutLineCmdItem.cs" />
+    <Compile Include="Models\ProcessData\CutLineMarkPoint.cs" />
+    <Compile Include="Models\ProcessData\CutProcessData.cs" />
+    <Compile Include="Models\ProcessData\NCSException.cs" />
+    <Compile Include="Models\ProcessData\ProcessCanceledException.cs" />
+    <Compile Include="Models\ProcessData\ProcessOperationStatus.cs" />
+    <Compile Include="Models\ProcessData\ReStartException.cs" />
+    <Compile Include="Models\ProcessData\SubCTException.cs" />
+    <Compile Include="Models\ProcessData\TemporaryValidData.cs" />
+    <Compile Include="Models\PublishEvent\UIEChannelTypeChange.cs" />
+    <Compile Include="Models\PublishEvent\WaferCutStateEventArgs.cs" />
+    <Compile Include="Models\PublishEvent\WaferCutTimeEventArgs.cs" />
+    <Compile Include="Models\Vision\AlignResultModel.cs" />
+    <Compile Include="Models\Vision\InspectResultItem.cs" />
+    <Compile Include="ProgramEntry\SoftwareVersionCheck.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\AbortFullAutoProcessViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\AutoCutStandByViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\AutoCutStartUpViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\CassetteStatusRefreshHelper.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\FullAutoStatusViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\InspectWaferViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\VisionPanelViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\ViewModel\WaferBoxConditionViewModel.cs" />
+    <Compile Include="UIComponent\AutoOperation\View\AbortFullAutoProcessView.xaml.cs">
+      <DependentUpon>AbortFullAutoProcessView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\AutoCutStandByView.xaml.cs">
+      <DependentUpon>AutoCutStandByView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\AutoCutStartUpView.xaml.cs">
+      <DependentUpon>AutoCutStartUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\FullAutoStatusView.xaml.cs">
+      <DependentUpon>FullAutoStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\InspectWaferView.xaml.cs">
+      <DependentUpon>InspectWaferView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\VisionPanelView.xaml.cs">
+      <DependentUpon>VisionPanelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\AutoOperation\View\WaferBoxConditionView.xaml.cs">
+      <DependentUpon>WaferBoxConditionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\UIControls\BladeInfoUCBaseViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\UIControls\BladeInfoUC.xaml.cs">
+      <DependentUpon>BladeInfoUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramCopyUCViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramDeleteUCViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramListUCViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramPauseAlignViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramCopyUCView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramCopyUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramDeleteUCView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramDeleteUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramListUCView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramListUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramPauseAlignView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramPauseAlignView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Components\CustomMessageBox.xaml.cs">
+      <DependentUpon>CustomMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\CameraCalibPartViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\CassetteParamCopyUCViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\CassetteParamUCViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\FocusMaintenanceViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\View\AxisPositionViewPanel.xaml.cs">
+      <DependentUpon>AxisPositionViewPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\CameraCalibPartView.xaml.cs">
+      <DependentUpon>CameraCalibPartView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\CassetteParamCopyUCView.xaml.cs">
+      <DependentUpon>CassetteParamCopyUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\CassetteParamUCView.xaml.cs">
+      <DependentUpon>CassetteParamUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\FocusMaintenanceView.xaml.cs">
+      <DependentUpon>FocusMaintenanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\Events\LockViewEventArgs.cs" />
+    <Compile Include="UIComponent\HomePage\Events\RefreshGraphDataEventArgs.cs" />
+    <Compile Include="UIComponent\HomePage\Graph\ExportToUSBView.xaml.cs">
+      <DependentUpon>ExportToUSBView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\Graph\JumpToDateView.xaml.cs">
+      <DependentUpon>JumpToDateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\Graph\SettingView.xaml.cs">
+      <DependentUpon>SettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\Graph\VisualDataServicer.cs" />
+    <Compile Include="UIComponent\HomePage\UC\Dashboard.cs" />
+    <Compile Include="UIComponent\HomePage\UC\LineVariationChart.xaml.cs">
+      <DependentUpon>LineVariationChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\UC\Sensor.xaml.cs">
+      <DependentUpon>Sensor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\UC\Thermometer.xaml.cs">
+      <DependentUpon>Thermometer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\UC\Voltage.xaml.cs">
+      <DependentUpon>Voltage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\UC\WordAngleConverter.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\AlarmAnalysisViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\BladeViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\GraphViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\View\AlarmAnalysisView.xaml.cs">
+      <DependentUpon>AlarmAnalysisView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\BladeView.xaml.cs">
+      <DependentUpon>BladeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\GraphView.xaml.cs">
+      <DependentUpon>GraphView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\Controls\CuttingLineOpenButtonView.xaml.cs">
+      <DependentUpon>CuttingLineOpenButtonView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\Controls\CuttingLineOpenButtonViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\Controls\CuttingLineView.xaml.cs">
+      <DependentUpon>CuttingLineView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\Controls\CuttingLineViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\AlignVertifyVisionViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\AutoAlignVisionViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\UnidirectionalAlignmentViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\WarmUpViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\View\AlignVertifyVisionView.xaml.cs">
+      <DependentUpon>AlignVertifyVisionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\AutoAlignVisionView.xaml.cs">
+      <DependentUpon>AutoAlignVisionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\UnidirectionalAlignmentView.xaml.cs">
+      <DependentUpon>UnidirectionalAlignmentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BaselineCalibrationStartViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BaselineCalibrationViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeAltimetryMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeBBDMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeContactAltimetryMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeInfoViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramStartViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeNonContactAltimetryMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeReplacementMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSelectionMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSensorAltimetryMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningAltimetryMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramListMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\BladeSharpeningProgramMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\NCSCleaningViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\SheetBaselineCalibrationStartViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\SheetBaselineCalibrationViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\View\BaselineCalibrationStartView.xaml.cs">
+      <DependentUpon>BaselineCalibrationStartView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BaselineCalibrationView.xaml.cs">
+      <DependentUpon>BaselineCalibrationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeAltimetryMaintanceView.xaml.cs">
+      <DependentUpon>BladeAltimetryMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeBBDMaintanceView.xaml.cs">
+      <DependentUpon>BladeBBDMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeContactAltimetryMaintanceView.xaml.cs">
+      <DependentUpon>BladeContactAltimetryMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeInfoView.xaml.cs">
+      <DependentUpon>BladeInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramStartView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramStartView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeNonContactAltimetryMaintanceView.xaml.cs">
+      <DependentUpon>BladeNonContactAltimetryMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeReplacementMaintanceView.xaml.cs">
+      <DependentUpon>BladeReplacementMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSelectionMaintanceView.xaml.cs">
+      <DependentUpon>BladeSelectionMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSensorAltimetryMaintanceView.xaml.cs">
+      <DependentUpon>BladeSensorAltimetryMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningAltimetryMaintanceView.xaml.cs">
+      <DependentUpon>BladeSharpeningAltimetryMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramListMaintanceView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramListMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramMaintanceView.xaml.cs">
+      <DependentUpon>BladeSharpeningProgramMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\NCSCleaningView.xaml.cs">
+      <DependentUpon>NCSCleaningView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\SheetBaselineCalibrationStartView.xaml.cs">
+      <DependentUpon>SheetBaselineCalibrationStartView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\SheetBaselineCalibrationView.xaml.cs">
+      <DependentUpon>SheetBaselineCalibrationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\AxisPositionViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\AxisVelocityViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\CameraCalibViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\LightControllerViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\PressureThresholdViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\SharpeningTableReplaceViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\SizeSwitchViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\TemperatureThresholdViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\WaterDischargeViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\View\AxisPositionView.xaml.cs">
+      <DependentUpon>AxisPositionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\AxisVelocityView.xaml.cs">
+      <DependentUpon>AxisVelocityView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\CameraCalibView.xaml.cs">
+      <DependentUpon>CameraCalibView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\LightControllerView.xaml.cs">
+      <DependentUpon>LightControllerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\PressureThresholdView.xaml.cs">
+      <DependentUpon>PressureThresholdView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\SharpeningTableReplaceView.xaml.cs">
+      <DependentUpon>SharpeningTableReplaceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\CassetteParamViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\EquipmentMaintenance\View\CassetteParamView.xaml.cs">
+      <DependentUpon>CassetteParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\SizeSwitchView.xaml.cs">
+      <DependentUpon>SizeSwitchView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\TemperatureThresholdView.xaml.cs">
+      <DependentUpon>TemperatureThresholdView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\EquipmentMaintenance\View\WaterDischargeView.xaml.cs">
+      <DependentUpon>WaterDischargeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\ViewModel\AxisControlViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\DirectViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\FootViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\LeftToolBoxViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\NumberKeyPadViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\SensorViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\ShowAlarmsViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\StatisticsViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\StringKeyPadViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\ViewModel\ToolBoxViewModel.cs" />
+    <Compile Include="UIComponent\HomePage\View\AxisControlView.xaml.cs">
+      <DependentUpon>AxisControlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\DirectView.xaml.cs">
+      <DependentUpon>DirectView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\FootView.xaml.cs">
+      <DependentUpon>FootView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\LeftToolBoxView.xaml.cs">
+      <DependentUpon>LeftToolBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\NumberKeyPadView.xaml.cs">
+      <DependentUpon>NumberKeyPadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\SensorView.xaml.cs">
+      <DependentUpon>SensorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\ShowAlarmsView.xaml.cs">
+      <DependentUpon>ShowAlarmsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\StatisticsView.xaml.cs">
+      <DependentUpon>StatisticsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\StringKeyPadView.xaml.cs">
+      <DependentUpon>StringKeyPadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\HomePage\View\ToolBoxView.xaml.cs">
+      <DependentUpon>ToolBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\ViewModel\AutoCuttingViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\CuttingStatus2ViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\CuttingStatusViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\ManualAlignmentViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\PauseCalibration2ViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\PauseCalibrationViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\SemiAutoCuttingViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\View\AutoCuttingView.xaml.cs">
+      <DependentUpon>AutoCuttingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\CuttingStatus2View.xaml.cs">
+      <DependentUpon>CuttingStatus2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\CuttingStatusView.xaml.cs">
+      <DependentUpon>CuttingStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\ManualAlignmentView.xaml.cs">
+      <DependentUpon>ManualAlignmentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\PauseCalibration2View.xaml.cs">
+      <DependentUpon>PauseCalibration2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\PauseCalibrationView.xaml.cs">
+      <DependentUpon>PauseCalibrationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\SemiAutoCuttingView.xaml.cs">
+      <DependentUpon>SemiAutoCuttingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\WarmUpView.xaml.cs">
+      <DependentUpon>WarmUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\AccuracyVerifyViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\AxisParamSettingViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\AxisPositionCorrectionViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\BBDTestViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\CylinderTeachingViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\LaserInterferometerViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\OptionalFunctionViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\TorqueSettingViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\ViewModel\ZAxisRepeatedPositionViewModel.cs" />
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\AccuracyVerifyView.xaml.cs">
+      <DependentUpon>AccuracyVerifyView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\AxisParamSettingView.xaml.cs">
+      <DependentUpon>AxisParamSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\AxisPositionCorrectionView.xaml.cs">
+      <DependentUpon>AxisPositionCorrectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\BBDTestView.xaml.cs">
+      <DependentUpon>BBDTestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\CylinderTeachingView.xaml.cs">
+      <DependentUpon>CylinderTeachingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\LaserInterferometerView.xaml.cs">
+      <DependentUpon>LaserInterferometerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\OptionalFunctionView.xaml.cs">
+      <DependentUpon>OptionalFunctionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\TorqueSettingView.xaml.cs">
+      <DependentUpon>TorqueSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManufacturerMaintenance\View\ZAxisRepeatedPositionView.xaml.cs">
+      <DependentUpon>ZAxisRepeatedPositionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\ActionAngleParamViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\FunctionSelectionViewModel.cs" />
+    <Compile Include="UIComponent\ManualOperation\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\GeneralCleaningParamViewModel.cs" />
+    <Compile Include="UIComponent\BladeMaintenance\ViewModel\HeightMeasureParamViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\ManualMeasurementViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\OptionalFunctionViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\PreCutCopyUCViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\PreCutDeleteUCViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\PreCutListUCViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\PreCutListViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\SignalLampParamViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserRightDirectoryViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserRightFunctionViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserRightViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserSetting2ViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserSetting3ViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\UserSettingViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\WaterTechniqueParamViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\View\ActionAngleParamView.xaml.cs">
+      <DependentUpon>ActionAngleParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\FunctionSelectionView.xaml.cs">
+      <DependentUpon>FunctionSelectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ManualOperation\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\ParameterSetting\View\GeneralCleaningParamView.xaml.cs">
+      <DependentUpon>GeneralCleaningParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\BladeMaintenance\View\HeightMeasureParamView.xaml.cs">
+      <DependentUpon>HeightMeasureParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\ManualMeasurementView.xaml.cs">
+      <DependentUpon>ManualMeasurementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\OptionalFunctionView.xaml.cs">
+      <DependentUpon>OptionalFunctionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\PreCutCopyUCView.xaml.cs">
+      <DependentUpon>PreCutCopyUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\PreCutDeleteUCView.xaml.cs">
+      <DependentUpon>PreCutDeleteUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\PreCutListUCView.xaml.cs">
+      <DependentUpon>PreCutListUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\PreCutListView.xaml.cs">
+      <DependentUpon>PreCutListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\SignalLampParamView.xaml.cs">
+      <DependentUpon>SignalLampParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserRightDirectoryView.xaml.cs">
+      <DependentUpon>UserRightDirectoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserRightFunctionView.xaml.cs">
+      <DependentUpon>UserRightFunctionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserRightView.xaml.cs">
+      <DependentUpon>UserRightView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserSetting2View.xaml.cs">
+      <DependentUpon>UserSetting2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserSetting3View.xaml.cs">
+      <DependentUpon>UserSetting3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\UserSettingView.xaml.cs">
+      <DependentUpon>UserSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ParameterSetting\View\WaterTechniqueParamView.xaml.cs">
+      <DependentUpon>WaterTechniqueParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\BarcodeScanAlarmHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\BBDOfflineHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\BladeBreakageHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\BladeExpiredAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\CameraErrorHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\CassetteAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\CleanAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\HeightGaugeAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\KerfCheckAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\LoadBeforeAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\NormalAlarmHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\PushAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\SamplingCardOfflineHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\SharpenAlarmHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\TransportAlarmHanderViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\UVAlarmHandlerViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\WaferInspectionAlarmHandleViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\BarcodeScanAlarmHandleView.xaml.cs">
+      <DependentUpon>BarcodeScanAlarmHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\BBDOfflineHandlerView.xaml.cs">
+      <DependentUpon>BBDOfflineHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\BladeBreakageHandleView.xaml.cs">
+      <DependentUpon>BladeBreakageHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\BladeExpiredAlarmHandlerView.xaml.cs">
+      <DependentUpon>BladeExpiredAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\CameraErrorHandleView.xaml.cs">
+      <DependentUpon>CameraErrorHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\CassetteAlarmHandlerView.xaml.cs">
+      <DependentUpon>CassetteAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\CleanAlarmHandlerView.xaml.cs">
+      <DependentUpon>CleanAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\HeightGaugeAlarmHandlerView.xaml.cs">
+      <DependentUpon>HeightGaugeAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\KerfCheckAlarmHandlerView.xaml.cs">
+      <DependentUpon>KerfCheckAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\LoadBeforeAlarmHandlerView.xaml.cs">
+      <DependentUpon>LoadBeforeAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\NormalAlarmHandleView.xaml.cs">
+      <DependentUpon>NormalAlarmHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\PushAlarmHandlerView.xaml.cs">
+      <DependentUpon>PushAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\SamplingCardOfflineHandlerView.xaml.cs">
+      <DependentUpon>SamplingCardOfflineHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\SharpenAlarmHandleView.xaml.cs">
+      <DependentUpon>SharpenAlarmHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\TransportAlarmHanderView.xaml.cs">
+      <DependentUpon>TransportAlarmHanderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\UVAlarmHandlerView.xaml.cs">
+      <DependentUpon>UVAlarmHandlerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\WaferInspectionAlarmHandleView.xaml.cs">
+      <DependentUpon>WaferInspectionAlarmHandleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\AutoSharpenPauseViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\CutPause2ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\CutPauseViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\LaserGrovingParam1ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\LaserGrovingParam2ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseKerfParameter1ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseKerfParameter2ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseKerfParameter3ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseKerfParameter4ViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseKerfParameterViewModelBase.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\ViewModel\PauseModifyViewModelBase.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\AutoSharpenPauseView.xaml.cs">
+      <DependentUpon>AutoSharpenPauseView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\CutPause2View.xaml.cs">
+      <DependentUpon>CutPause2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\CutPauseView.xaml.cs">
+      <DependentUpon>CutPauseView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\LaserGrovingParam1View.xaml.cs">
+      <DependentUpon>LaserGrovingParam1View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\LaserGrovingParam2View.xaml.cs">
+      <DependentUpon>LaserGrovingParam2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter1View.xaml.cs">
+      <DependentUpon>PauseKerfParameter1View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter2View.xaml.cs">
+      <DependentUpon>PauseKerfParameter2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter3View.xaml.cs">
+      <DependentUpon>PauseKerfParameter3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter4View.xaml.cs">
+      <DependentUpon>PauseKerfParameter4View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\AxisOperationViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\CimTestViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EndFaceRepairCopyUCViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EndFaceRepairDeleteUCViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EndFaceRepairListUCViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EndFaceRepairListViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EndFaceRepairViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EquipmentParam2ViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EquipmentParam3ViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\EquipmentParamViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\HomeViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\IOMaintanceViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\IOStatusViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\ParamThresholdSettingViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\ViewModel\RepairStatusViewModel.cs" />
+    <Compile Include="UIComponent\ProjectMaintenance\View\AxisOperationView.xaml.cs">
+      <DependentUpon>AxisOperationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\CimTestView.xaml.cs">
+      <DependentUpon>CimTestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EndFaceRepairCopyUCView.xaml.cs">
+      <DependentUpon>EndFaceRepairCopyUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EndFaceRepairDeleteUCView.xaml.cs">
+      <DependentUpon>EndFaceRepairDeleteUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EndFaceRepairListUCView.xaml.cs">
+      <DependentUpon>EndFaceRepairListUCView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EndFaceRepairListView.xaml.cs">
+      <DependentUpon>EndFaceRepairListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EndFaceRepairView.xaml.cs">
+      <DependentUpon>EndFaceRepairView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EquipmentParam2View.xaml.cs">
+      <DependentUpon>EquipmentParam2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EquipmentParam3View.xaml.cs">
+      <DependentUpon>EquipmentParam3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\EquipmentParamView.xaml.cs">
+      <DependentUpon>EquipmentParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\HomeView.xaml.cs">
+      <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\IOMaintanceView.xaml.cs">
+      <DependentUpon>IOMaintanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\IOStatusView.xaml.cs">
+      <DependentUpon>IOStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\ParamThresholdSettingView.xaml.cs">
+      <DependentUpon>ParamThresholdSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProjectMaintenance\View\RepairStatusView.xaml.cs">
+      <DependentUpon>RepairStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\ViewModel\KerfCheck2ViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\KerfCheckViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\LGKerfCheckViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\MultiAutoDressViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\PreCutParamViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\RecipeDeleteViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\RecipeInfo2ViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\RecipeInfoViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\RecipeViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\CleaningParameterViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\ViewModel\Sub_IndexViewModel.cs" />
+    <Compile Include="UIComponent\Recipe\View\KerfCheck2View.xaml.cs">
+      <DependentUpon>KerfCheck2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\KerfCheckView.xaml.cs">
+      <DependentUpon>KerfCheckView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\LGKerfCheckView.xaml.cs">
+      <DependentUpon>LGKerfCheckView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\MultiAutoDressView.xaml.cs">
+      <DependentUpon>MultiAutoDressView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\PreCutParamView.xaml.cs">
+      <DependentUpon>PreCutParamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\RecipeDeleteView.xaml.cs">
+      <DependentUpon>RecipeDeleteView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\RecipeInfo2View.xaml.cs">
+      <DependentUpon>RecipeInfo2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\RecipeInfoUC.xaml.cs">
+      <DependentUpon>RecipeInfoUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\RecipeInfoView.xaml.cs">
+      <DependentUpon>RecipeInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\RecipeView.xaml.cs">
+      <DependentUpon>RecipeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\CleaningParameterView.xaml.cs">
+      <DependentUpon>CleaningParameterView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\Recipe\View\Sub_IndexView.xaml.cs">
+      <DependentUpon>Sub_IndexView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\ProcessOperation\Alarm\ViewModel\AlignTroubleShootingViewModel.cs" />
+    <Compile Include="UIComponent\ProcessOperation\Alarm\View\AlignTroubleShootingView.xaml.cs">
+      <DependentUpon>AlignTroubleShootingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UIComponent\UIHelper\BaseLineUIHelper.cs" />
+    <Compile Include="UIComponent\UIHelper\BoolReverseConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\ConnectAttributesConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\CutDirectionToStringConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\DecimalFormatConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\DirectViewUIHelper.cs" />
+    <Compile Include="UIComponent\UIHelper\DoubleToBoolConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\BoolToBrushConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\EnumDescriptionConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\LayerNubToIndexConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\MultiBoolIsFalseConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\PreCutStateConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\RangeCheckMultiConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\DateTimeToStringConverter.cs" />
+    <Compile Include="UIComponent\UIHelper\UIManagerHelper.cs" />
+    <Compile Include="UIComponent\UIHelper\ViewStateTransferHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\SDCManager.cs" />
+    <Compile Include="Common\LogService.cs" />
+    <Compile Include="Common\ProjectStaticResources.cs" />
+    <Compile Include="Device\BBD\Sodron_BBDDevice.cs" />
+    <Compile Include="Device\PLC\PLCControler.cs" />
+    <Compile Include="Device\PLC\SignalLampControler.cs" />
+    <Compile Include="ProgramEntry\StartBootstrapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="AlignVertify.mwstate">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="DefaultConfig">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="CopyBuildFile.bat" />
+    <None Include="packages.config" />
+    <None Include="Procedure.mwstate">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DAL\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\0-总图.png" />
+    <Resource Include="Resources\1-底图-2.png" />
+    <Resource Include="Resources\1-底图.png" />
+    <Resource Include="Resources\10-移动轴-1.png" />
+    <Resource Include="Resources\10-移动轴-2.png" />
+    <Resource Include="Resources\2-uv料盒.png" />
+    <Resource Include="Resources\2-料盒.png" />
+    <Resource Include="Resources\2-无料状态.png" />
+    <Resource Include="Resources\2-有料状态.png" />
+    <Resource Include="Resources\2-检料.png" />
+    <Resource Include="Resources\3-底层流程-2.png" />
+    <Resource Include="Resources\3-底层流程.png" />
+    <Resource Include="Resources\4-移动平台流程.png" />
+    <Resource Include="Resources\5-预校平台.png" />
+    <Resource Include="Resources\6-工作平台.png" />
+    <Resource Include="Resources\7-片子.png" />
+    <Resource Include="Resources\8-料盒上.png" />
+    <Resource Include="Resources\9-导轨.png" />
+    <Resource Include="Resources\CenterLine.png" />
+    <Resource Include="Resources\CenterOffset.png" />
+    <Resource Include="Resources\ChippingArea.png" />
+    <Resource Include="Resources\ChippingSize.png" />
+    <Resource Include="Resources\KerfWidth.png" />
+    <Resource Include="Resources\MaxWidthWithoutChipping.png" />
+    <Resource Include="Resources\厚度1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Language\MaxwellFramework_CN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Language\MaxwellFramework_EN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Language\MXSDC2023_CN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Language\MXSDC2023_EN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Page Include="Resources\Themes\GlobalStyle.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\Themes\IconGeometry.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <None Include="Language\SemiFramework_CN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Language\SemiFramework_EN.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Page Include="Resources\Themes\ProcessBarStyle.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\AbortFullAutoProcessView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\AutoCutStandByView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\AutoCutStartUpView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\FullAutoStatusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\InspectWaferView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\VisionPanelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\AutoOperation\View\WaferBoxConditionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\UIControls\BladeInfoUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramCopyUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramDeleteUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramListUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramPauseAlignView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Components\CustomMessageBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\AxisPositionViewPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\CameraCalibPartView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\CassetteParamCopyUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\CassetteParamUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\FocusMaintenanceView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\Graph\ExportToUSBView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\Graph\JumpToDateView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\Graph\SettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\UC\LineVariationChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\UC\Sensor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\UC\Thermometer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\UC\Voltage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\AlarmAnalysisView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\BladeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\GraphView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\Controls\CuttingLineOpenButtonView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\Controls\CuttingLineView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\AlignVertifyVisionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\AutoAlignVisionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\UnidirectionalAlignmentView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BaselineCalibrationStartView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BaselineCalibrationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeAltimetryMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeBBDMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeContactAltimetryMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramStartView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\HomeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeNonContactAltimetryMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeReplacementMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSelectionMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSensorAltimetryMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningAltimetryMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramListMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\BladeSharpeningProgramMaintanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\Themes\SelfGeometry.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\NCSCleaningView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\SheetBaselineCalibrationStartView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\SheetBaselineCalibrationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\AxisPositionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\AxisVelocityView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\CameraCalibView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\LightControllerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\PressureThresholdView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\SharpeningTableReplaceView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\CassetteParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\SizeSwitchView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\TemperatureThresholdView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\EquipmentMaintenance\View\WaterDischargeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\AxisControlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\DirectView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\FootView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\LeftToolBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\NumberKeyPadView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\SensorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\ShowAlarmsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\StatisticsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\StringKeyPadView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\HomePage\View\ToolBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\AutoCuttingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\CuttingStatus2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\CuttingStatusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\ManualAlignmentView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\PauseCalibration2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\PauseCalibrationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\SemiAutoCuttingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\WarmUpView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\AccuracyVerifyView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\AxisParamSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\AxisPositionCorrectionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\BBDTestView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\CylinderTeachingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\LaserInterferometerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\OptionalFunctionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\TorqueSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManufacturerMaintenance\View\ZAxisRepeatedPositionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\ActionAngleParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\FunctionSelectionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ManualOperation\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\GeneralCleaningParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\BladeMaintenance\View\HeightMeasureParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\ManualMeasurementView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\OptionalFunctionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\PreCutCopyUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\PreCutDeleteUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\PreCutListUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\PreCutListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\SignalLampParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserRightDirectoryView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserRightFunctionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserRightView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserSetting2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserSetting3View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\UserSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ParameterSetting\View\WaterTechniqueParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\BarcodeScanAlarmHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\BBDOfflineHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\BladeBreakageHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\BladeExpiredAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\CameraErrorHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\CassetteAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\CleanAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\HeightGaugeAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\KerfCheckAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\LoadBeforeAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\NormalAlarmHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\PushAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\SamplingCardOfflineHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\SharpenAlarmHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\TransportAlarmHanderView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\UVAlarmHandlerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\WaferInspectionAlarmHandleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\AutoSharpenPauseView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\CutPause2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\CutPauseView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\LaserGrovingParam1View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\LaserGrovingParam2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter1View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter3View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Pause\View\PauseKerfParameter4View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\AxisOperationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\CimTestView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EndFaceRepairCopyUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EndFaceRepairDeleteUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EndFaceRepairListUCView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EndFaceRepairListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EndFaceRepairView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EquipmentParam2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EquipmentParam3View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\EquipmentParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\HomeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\IOMaintanceView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\IOStatusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\ParamThresholdSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProjectMaintenance\View\RepairStatusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\KerfCheck2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\KerfCheckView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\LGKerfCheckView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\MultiAutoDressView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\PreCutParamView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\RecipeDeleteView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\RecipeInfo2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\RecipeInfoUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\RecipeInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\RecipeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\CleaningParameterView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\Recipe\View\Sub_IndexView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UIComponent\ProcessOperation\Alarm\View\AlignTroubleShootingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Configuration\layout.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\开始.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\撤销.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6.1">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6.1 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\Ref\StyleCop.Analyzers.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Models\LoggerData\LoggerMsgTemplate.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>LoggerMsgTemplate2.cs</LastGenOutput>
+    </Content>
+    <None Include="AlarmData.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\MwFramework.OmronPLCDriver.1.0.2.1110\build\MwFramework.OmronPLCDriver.targets" Condition="Exists('..\packages\MwFramework.OmronPLCDriver.1.0.2.1110\build\MwFramework.OmronPLCDriver.targets')" />
+  <Import Project="..\packages\MwFramework.Base.1.0.231228\build\MwFramework.Base.targets" Condition="Exists('..\packages\MwFramework.Base.1.0.231228\build\MwFramework.Base.targets')" />
+  <Import Project="..\packages\MwFramework.DeviceModule.1.0.24.826\build\MwFramework.DeviceModule.targets" Condition="Exists('..\packages\MwFramework.DeviceModule.1.0.24.826\build\MwFramework.DeviceModule.targets')" />
+  <PropertyGroup>
+    <PreBuildEvent>call "$(ProjectDir)CopyBuildFile.bat"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

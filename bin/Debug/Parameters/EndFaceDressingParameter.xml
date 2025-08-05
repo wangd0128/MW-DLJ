@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EndFaceDressingParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Items>
+      <EndFaceDressingParameterItem>
+        <BladeMode>Mount</BladeMode>
+        <MainAxis>Z2</MainAxis>
+        <SpindleRev>13000</SpindleRev>
+        <Xstroke>15</Xstroke>
+        <Index_Y1Y2>0.0010000000474974513</Index_Y1Y2>
+        <FeedSpeed>5</FeedSpeed>
+        <Dwell>50</Dwell>
+        <DressingType>Single</DressingType>
+        <XAxisSlowSpeed>10</XAxisSlowSpeed>
+        <Y1Y2SlowSpeed>0</Y1Y2SlowSpeed>
+        <Z1CurrentPos>0</Z1CurrentPos>
+        <Z2CurrentPos>0</Z2CurrentPos>
+      </EndFaceDressingParameterItem>
+      <EndFaceDressingParameterItem>
+        <BladeMode>Flange</BladeMode>
+        <MainAxis>Z1</MainAxis>
+        <SpindleRev>13000</SpindleRev>
+        <Xstroke>15</Xstroke>
+        <Index_Y1Y2>0.001</Index_Y1Y2>
+        <FeedSpeed>5</FeedSpeed>
+        <Dwell>150</Dwell>
+        <DressingType>Single</DressingType>
+        <XAxisSlowSpeed>10</XAxisSlowSpeed>
+        <Y1Y2SlowSpeed>5</Y1Y2SlowSpeed>
+        <Z1CurrentPos>0</Z1CurrentPos>
+        <Z2CurrentPos>0</Z2CurrentPos>
+      </EndFaceDressingParameterItem>
+    </Items>
+    <BladeModeSelectedIndex>0</BladeModeSelectedIndex>
+    <EndFaceIsRuning>false</EndFaceIsRuning>
+  </Item>
+</EndFaceDressingParameter>

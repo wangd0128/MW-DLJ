@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BBDManualTestParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Z1Offset>0</Z1Offset>
+  <Z2Offset>0</Z2Offset>
+</BBDManualTestParameter>

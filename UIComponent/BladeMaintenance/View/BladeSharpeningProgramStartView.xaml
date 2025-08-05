@@ -1,0 +1,172 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.BladeSharpeningProgramStartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:controls="http://www.maxwell.com/controls"
+             mc:Ignorable="d" Unloaded="{s:Action ViewUnload}">
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <!--顶部控制-->
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0">
+
+                <ContentControl s:View.Model="{Binding CameraVision}" VerticalAlignment="Top" Margin="0 55 0 0"/>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="0"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="0"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="0"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="5"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片高度" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Z1" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="5" Value="{Binding Parameter.Z1Height}" IsEnabled="False" Width="120"/>
+                        <TextBlock Grid.Row="3" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Z2" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="5" Value="{Binding Parameter.Z2Height}" IsEnabled="False" Width="120"/>
+                        <TextBlock Grid.Row="5" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="进刀速度" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="5" Value="{Binding Parameter.CutSpeed}" IsEnabled="False" Width="120"/>
+                        <TextBlock Grid.Row="9" Grid.Column="9" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="11" Grid.Column="1" Text="切割位置" Style="{StaticResource TextBlockStyle}"/>
+                        <s:IntNumberBox Grid.Row="13" Grid.Column="3" Width="50" Value="{Binding Parameter.CutIndex}" IsEnabled="False"/>
+                        <TextBlock Grid.Row="13" Grid.Column="5" Text="/" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                        <s:IntNumberBox Grid.Row="13" Grid.Column="7" Width="50" Value="{Binding Parameter.CutCount}" IsEnabled="False"/>
+
+                        <TextBlock Grid.Row="15" Grid.Column="1" Text="刀片磨损状态" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Grid.Row="17" Grid.Column="1" Text="Z1" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                        <ProgressBar Grid.Row="17" Grid.Column="3" Grid.ColumnSpan="5" Style="{StaticResource ProgressBarStyle2}" Value="{Binding Parameter.Z1BrokeRate,Mode=TwoWay}"/>
+                        <TextBlock Grid.Row="19" Grid.Column="1" Text="Z2" HorizontalAlignment="Right" Style="{StaticResource TextBlockStyle}"/>
+                        <ProgressBar Grid.Row="19" Grid.Column="3" Grid.ColumnSpan="5" Style="{StaticResource ProgressBarStyle2}" Value="{Binding Parameter.Z2BrokeRate,Mode=TwoWay}"/>
+
+                    </Grid>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="1" Width="140" HorizontalAlignment="Right" Margin="0,0,-7.5,0">
+                <Button Width="auto" Click="{s:Action BtnStop}" Height="auto" s:BorderElement.CornerRadius="10">
+                    <Button.Content>
+                        <StackPanel>
+                            <Border Background="#42de23" Width="140" Height="37.5" CornerRadius="10,10,0,0">
+                                <Label Content="START" Foreground="White" Width="140" Height="37.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                            </Border>
+                            <Border Background="#fa0100" Width="140" Height="37.5" CornerRadius="0,0,10,10">
+                                <Label Content="STOP" Foreground="White" Width="140" Height="37.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+            
+            <!--<s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnStop}" Background="#fa0100" IconText="STOP" IconGeometry="{StaticResource STOPGeometry}"/>-->
+
+        </Grid>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<LargeFieldLinkerData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <AxisPosX xsi:nil="true" />
+  <AxisPosY xsi:nil="true" />
+  <AxisPosX2 xsi:nil="true" />
+  <AxisPosY2 xsi:nil="true" />
+  <AxisPosX3 xsi:nil="true" />
+  <AxisPosY3 xsi:nil="true" />
+  <AxisPosX4 xsi:nil="true" />
+  <AxisPosY4 xsi:nil="true" />
+  <AxisPosX5 xsi:nil="true" />
+  <AxisPosY5 xsi:nil="true" />
+  <RealPosX xsi:nil="true" />
+  <RealPosY xsi:nil="true" />
+  <RealPosX2 xsi:nil="true" />
+  <RealPosY2 xsi:nil="true" />
+  <RealPosX3 xsi:nil="true" />
+  <RealPosY3 xsi:nil="true" />
+  <RealPosX4 xsi:nil="true" />
+  <RealPosY4 xsi:nil="true" />
+  <RealPosX5 xsi:nil="true" />
+  <RealPosY5 xsi:nil="true" />
+</LargeFieldLinkerData>

@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.BarcodeScanAlarmHandleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View" xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" 
+             d:DesignHeight="830" d:DesignWidth="1200">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Command="{s:Action RetryAction}" Grid.Row="1" Grid.Column="1" IconGeometry="{StaticResource KerfCheckAlarmHandlerF1Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1" Content="重试"/>
+                <!--<s:IconButton Command="{s:Action EditKerfCheckDataAction}" Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource KerfCheckAlarmHandlerF2Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="刀痕检测参数"/>-->
+                <s:IconButton Command="{s:Action ReturnAction}" Grid.Row="1" Grid.Column="3"  Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="退回料盒"/>
+                <s:IconButton Command="{s:Action ManualInputAction}" Grid.Row="1" Grid.Column="5"  Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" Content="手动输入"/>
+                <TextBox  Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="5" Width="500" Height="80" Name="txtContent"  Text="{Binding Barcode,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Background="LightGray"  FontSize="20"   VerticalAlignment="Center" HorizontalAlignment="Left"  />
+            </Grid>
+
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+    </Grid>
+</UserControl>

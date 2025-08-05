@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<StepConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <StepItemList>
+    <StepItem>
+      <Name>厚度测量</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>1.厚度测量</ShowName>
+      <CaliClass />
+    </StepItem>
+    <StepItem>
+      <Name>边缘识别</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>Low_CCD</CameraName>
+      <ShowName>2.边缘识别</ShowName>
+      <CaliClass>WaferCenterCalculateByPoint</CaliClass>
+    </StepItem>
+    <StepItem>
+      <Name>手动拉直</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>3.手动拉直</ShowName>
+      <CaliClass />
+    </StepItem>
+    <StepItem>
+      <Name>低倍角度</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>Low_CCD</CameraName>
+      <ShowName>4.低倍角度</ShowName>
+       <CaliClass>LowAngleCalculateByModelAngleAndAsBaseCenter</CaliClass>
+    </StepItem>
+	<StepItem>
+      <Name>步进初步标定</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>5.步进初步标定</ShowName>
+      <CaliClass />
+    </StepItem>	
+    <StepItem>
+      <Name>CH选择</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>6.CH选择</ShowName>
+      <CaliClass />
+    </StepItem>    
+    <StepItem>
+	  <Name>高倍角度</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>7.高倍角度</ShowName>
+      <CaliClass>HighAngleCalculateBaseOnWafer</CaliClass>
+    </StepItem>
+    <StepItem>
+      <Name>步进补偿</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>8.步进补偿</ShowName>
+      <CaliClass />
+    </StepItem>
+    <StepItem>
+      <Name>切割道标定</Name>
+      <IsStart>false</IsStart>
+      <IsDone>false</IsDone>
+      <IsDo>true</IsDo>
+      <CameraName>High_CCD1</CameraName>
+      <ShowName>9.切割道标定</ShowName>
+      <CaliClass />
+    </StepItem>
+  </StepItemList>
+  <MotionCaliCameraName>High_CCD1</MotionCaliCameraName>
+  <IsEdgePatternUseBackLight>true</IsEdgePatternUseBackLight>
+  <IsUseEdgePattern>false</IsUseEdgePattern>
+</StepConfig>

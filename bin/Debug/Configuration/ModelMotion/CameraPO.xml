@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ArrayOfPersistenceObject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <PersistenceObject xsi:type="CameraPO">
+    <CategoryName>粗定位相机</CategoryName>
+    <ID>Low_CCD</ID>
+    <ConfigPath>CameraPO.xml</ConfigPath>
+    <Port>0</Port>
+    <CamType>DEMO</CamType>
+    <SN>CB46175AAK00004</SN>
+    <PixWidth>1024</PixWidth>
+    <PixHeight>1280</PixHeight>
+    <MirrorType>None</MirrorType>
+    <RotateType>D180</RotateType>
+    <Interval>50</Interval>
+    <HeartBeatTime xsi:nil="true" />
+  </PersistenceObject>
+  <PersistenceObject xsi:type="CameraPO">
+    <CategoryName>精定位相机1</CategoryName>
+    <ID>High_CCD1</ID>
+    <ConfigPath>CameraPO.xml</ConfigPath>
+    <Port>0</Port>
+    <CamType>DEMO</CamType>
+    <SN>CD26614AAK00039</SN>
+    <PixWidth>1024</PixWidth>
+    <PixHeight>1280</PixHeight>
+    <MirrorType>None</MirrorType>
+    <RotateType>D180</RotateType>
+    <Interval>50</Interval>
+    <HeartBeatTime xsi:nil="true" />
+  </PersistenceObject>
+</ArrayOfPersistenceObject>

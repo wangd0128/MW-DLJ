@@ -1,0 +1,281 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ParameterSetting.View.UserSettingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:attach ="clr-namespace:MaxwellFramework.Core.Attach;assembly=MaxwellFramework.Core"
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ParameterSetting.View"
+             xmlns:enums="clr-namespace:MXSDC2023.Models.Parameter.System"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="BladeFinishAlarmEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:BladeFinishAlarm"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="FrameLoadDirectionEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:FrameLoadDirection"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="BBDCheckActionEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:BBDCheckAction"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="FrameCheckEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:FrameCheck"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="BBDErrorActionEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:BBDErrorAction"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="InspectionModeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:InspectionMode"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="设备编号" Style="{StaticResource TextBlockStyle}"/>
+                <TextBox Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="3" Width="200" Text="{Binding UserDefineParam.MachineID}" HorizontalAlignment="Left" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="切割高度变更" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="3" Grid.Column="5" Width="155" SelectedValue="{Binding UserDefineParam.CutHighChange,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag" 
+                          attach:UserRightAttach.FullId ="CutHighChangeRightId" attach:UserRightAttach.Id ="CutHighChangeRightId">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="切割速度变更" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="5" Grid.Column="5" Width="155" SelectedValue="{Binding UserDefineParam.CutSpeedChange,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag" 
+                          attach:UserRightAttach.FullId ="CutSpeedChangeRightId" attach:UserRightAttach.Id ="CutSpeedChangeRightId">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+                <TextBlock Grid.Row="7" Grid.Column="1" Text="BBD检查执行" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="7" Grid.Column="5" Width="155" ItemsSource="{Binding Source={StaticResource BBDCheckActionEnum}}" SelectedValue="{Binding UserDefineParam.BBDCheckTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                <TextBlock Grid.Row="9" Grid.Column="1" Text="Recheck间隔" Style="{StaticResource TextBlockStyle}"/>
+                <s:IntNumberBox Grid.Row="9" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.BBDRecheckTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="60"/>
+                <TextBlock Grid.Row="9" Grid.Column="7" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="11" Grid.Column="1" Text="BBD异常后决策" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="11" Grid.Column="5" Width="155" SelectedItem="{Binding UserDefineParam.BBDErrorAction}" ItemsSource="{Binding Source={StaticResource BBDErrorActionEnum}}"/>
+
+                <TextBlock Grid.Row="13" Grid.Column="1" Text="基准线校准" Style="{StaticResource TextBlockStyle}"/>
+                <TextBlock Grid.Row="13" Grid.Column="3" Text="警告" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="13" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.HairLineAdjustWarning,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="{Binding UserDefineParam.HairLineAdjustLimit}" 
+                             attach:UserRightAttach.FullId ="HairLineAdjustRightId" attach:UserRightAttach.Id ="HairLineAdjustRightId"/>
+                <TextBlock Grid.Row="13" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                <TextBlock Grid.Row="15" Grid.Column="3" Text="极限" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="15" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.HairLineAdjustLimit,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.001" Maximum="{Binding ODiameter}" 
+                             attach:UserRightAttach.FullId ="HairLineAdjustRightId" attach:UserRightAttach.Id ="HairLineAdjustRightId"/>
+                <TextBlock Grid.Row="15" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="17" Grid.Column="1" Text="切割位置调整" Style="{StaticResource TextBlockStyle}"/>
+                <TextBlock Grid.Row="17" Grid.Column="3" Text="警告" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="17" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.CutPosAdjustWarning,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="{Binding UserDefineParam.CutPosAdjustLimit}" 
+                             attach:UserRightAttach.FullId ="CutPosAdjustRightId" attach:UserRightAttach.Id ="CutPosAdjustRightId"/>
+                <TextBlock Grid.Row="17" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                <TextBlock Grid.Row="19" Grid.Column="3" Text="极限" Style="{StaticResource TextBlockStyle}"/>
+                <s:NumberBox Grid.Row="19" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.CutPosAdjustLimit,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.001" Maximum="{Binding ODiameter}" 
+                             attach:UserRightAttach.FullId ="CutPosAdjustRightId" attach:UserRightAttach.Id ="CutPosAdjustRightId"/>
+                <TextBlock Grid.Row="19" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="21" Grid.Column="1" Text="真空检查时间" Style="{StaticResource TextBlockStyle}"/>
+                <s:IntNumberBox Grid.Row="21" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.VacuumCheckTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10"/>
+                <TextBlock Grid.Row="21" Grid.Column="7" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="23" Grid.Column="1" Grid.ColumnSpan="3" Text="工作台真空释放时间" Style="{StaticResource TextBlockStyle}"/>
+                <s:IntNumberBox Grid.Row="23" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.CutStageReleaseTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="60"/>
+                <TextBlock Grid.Row="23" Grid.Column="7" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="25" Grid.Column="1" Grid.ColumnSpan="3" Text="清洗台真空释放时间" Style="{StaticResource TextBlockStyle}"/>
+                <s:IntNumberBox Grid.Row="25" Grid.Column="5" Width="155" Value="{Binding UserDefineParam.CleanStageReleaseTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="60"/>
+                <TextBlock Grid.Row="25" Grid.Column="7" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="9" Text="Inspection检测方式" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="1" Grid.Column="11" Width="120" ItemsSource="{Binding Source={StaticResource InspectionModeEnum}}" SelectedValue="{Binding UserDefineParam.InspectionMode,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="9" Text="Frame检测方式" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="3" Grid.Column="11" Width="120" ItemsSource="{Binding Source={StaticResource FrameCheckEnum}}" SelectedValue="{Binding UserDefineParam.FrameCheckStyle,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="9" Text="装片开始位置" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="5" Grid.Column="11" Width="120" ItemsSource="{Binding Source={StaticResource FrameLoadDirectionEnum}}" SelectedValue="{Binding UserDefineParam.FrameLoadPos,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                <TextBlock Grid.Row="7" Grid.Column="9" Text="刀片寿命报警后执行" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="7" Grid.Column="11" Width="120" ItemsSource="{Binding Source={StaticResource BladeFinishAlarmEnum}}" SelectedValue="{Binding UserDefineParam.BladeFinishAlarm,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                <TextBlock Grid.Row="9" Grid.Column="9" Text="Index检查" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="9" Grid.Column="11" Width="120" SelectedValue="{Binding UserDefineParam.FirstThreeCheck,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+                <TextBlock Grid.Row="11" Grid.Column="9" Text="补偿后下一刀自动检查" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="11" Grid.Column="11" Width="120" SelectedValue="{Binding UserDefineParam.AdjustAfterKerf,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+                <TextBlock Grid.Row="13" Grid.Column="9" Text="Y方向电子线显示" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="13" Grid.Column="11" Width="120" SelectedValue="{Binding UserDefineParam.IsShowYLine,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+               
+
+
+                <TextBlock Grid.Row="15" Grid.Column="9" Text="Y切割位置独立(Z2)" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="15" Grid.Column="11" Width="120" SelectedValue="{Binding UserDefineParam.IsTargetIndependent,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+                <TextBlock Grid.Row="17" Grid.Column="9" Text="双实线显示" Style="{StaticResource TextBlockStyle}"/>
+                <ComboBox Grid.Row="17" Grid.Column="11" Width="120" SelectedValue="{Binding UserDefineParam.IsShowCutLine,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" SelectedValuePath="Tag">
+                    <ComboBox.Items>
+                        <ComboBoxItem Content="Yes" Tag="True"/>
+                        <ComboBoxItem Content="No" Tag="False"/>
+                    </ComboBox.Items>
+                </ComboBox>
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="参数2" TopLeftContent="F2" IconGeometry="{StaticResource UserSettingF2Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action Param2Cmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="参数3" TopLeftContent="F3" IconGeometry="{StaticResource UserSettingF2Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action Param3Cmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Content="时间调整" TopLeftContent="F5" IconGeometry="{StaticResource UserSettingF5Geometry}" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Content="用户权限" TopLeftContent="F6" Click="{s:Action UserRightCmd}" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+        </Grid>
+    </Grid>
+</UserControl>

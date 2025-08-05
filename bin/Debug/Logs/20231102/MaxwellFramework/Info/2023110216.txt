@@ -1,0 +1,223 @@
+2023-11-02 16:00:06.535 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:00:06
+
+2023-11-02 16:00:06.699 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0107989
+
+2023-11-02 16:00:07.963 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:01.2630640
+
+2023-11-02 16:00:11.900 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 继续
+Path: MaxwellFramework.Views.RootView
+User: 工程师
+Time: 2023/11/2 16:00:11
+
+2023-11-02 16:06:29.076 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:06:28
+
+2023-11-02 16:06:29.291 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0079559
+
+2023-11-02 16:06:30.610 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:01.3194342
+
+2023-11-02 16:06:33.850 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 继续
+Path: MaxwellFramework.Views.RootView
+User: 工程师
+Time: 2023/11/2 16:06:33
+
+2023-11-02 16:14:51.335 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:14:51
+
+2023-11-02 16:14:51.550 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0076082
+
+2023-11-02 16:14:55.538 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:03.9875292
+
+2023-11-02 16:15:24.702 ; Info ; MaxwellFramework ; ToggleButton Click  Name: toggleButton                            Content: 
+IsChecked: True
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:15:24
+
+2023-11-02 16:15:29.281 ; Info ; MaxwellFramework ; ToggleButton Click  Name: toggleButton                            Content: 
+IsChecked: True
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:15:29
+
+2023-11-02 16:15:33.588 ; Info ; MaxwellFramework ; Text Changed  Name: PART_EditableTextBox                     OldValue: 工程师 NewValue: 工程师
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:15:33
+
+2023-11-02 16:15:34.773 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:15:34
+2023-11-02 16:15:34.981 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0096351
+
+2023-11-02 16:16:41.352 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:16:41
+
+2023-11-02 16:16:41.524 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0082080
+
+2023-11-02 16:16:52.226 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:10.7023961
+
+2023-11-02 16:16:56.403 ; Info ; MaxwellFramework ; 参数管理模块加载用时：00:00:04.1768731
+2023-11-02 16:16:56.657 ; Info ; MaxwellFramework ; 硬件设备初始化模块加载用时：00:00:00.2532711
+2023-11-02 16:16:56.731 ; Info ; MaxwellFramework ; 加载配置文件模块加载用时：00:00:00.0746208
+2023-11-02 16:16:56.832 ; Info ; MaxwellFramework ; 加载配方文件模块加载用时：00:00:00.1002468
+2023-11-02 16:16:57.038 ; Info ; MaxwellFramework ; 加载算法标定文件模块加载用时：00:00:00.2063601
+2023-11-02 16:16:57.038 ; Info ; MaxwellFramework ; 连接BBD控制器模块加载用时：00:00:00.0002310
+2023-11-02 16:16:57.039 ; Info ; MaxwellFramework ; 机器暖机模块加载用时：00:00:00.0010080
+
+2023-11-02 16:17:06.083 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: Recipe > ListBox RowIndex：1
+User: 工程师
+Time: 2023/11/2 16:17:06
+
+2023-11-02 16:17:09.847 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: Home > ListBox RowIndex：0
+User: 工程师
+Time: 2023/11/2 16:17:09
+2023-11-02 16:17:11.596 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 否
+Path: MaxwellControl.Controls.MessageBox
+User: 工程师
+Time: 2023/11/2 16:17:11
+2023-11-02 16:17:12.559 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path:  > ListBox RowIndex：2
+User: 工程师
+Time: 2023/11/2 16:17:12
+
+2023-11-02 16:17:14.495 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: Maintenance > ListBox RowIndex：3
+User: 工程师
+Time: 2023/11/2 16:17:14
+2023-11-02 16:17:15.732 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: Home > ListBox RowIndex：0
+User: 工程师
+Time: 2023/11/2 16:17:15
+
+2023-11-02 16:28:59.544 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:28:59
+
+2023-11-02 16:28:59.608 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0051695
+
+2023-11-02 16:29:05.272 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:05.6640131
+
+2023-11-02 16:29:07.872 ; Info ; MaxwellFramework ; 参数管理模块加载用时：00:00:02.5999940
+2023-11-02 16:29:08.020 ; Info ; MaxwellFramework ; 硬件设备初始化模块加载用时：00:00:00.1472827
+2023-11-02 16:29:08.096 ; Info ; MaxwellFramework ; 加载配置文件模块加载用时：00:00:00.0764832
+2023-11-02 16:29:08.197 ; Info ; MaxwellFramework ; 加载配方文件模块加载用时：00:00:00.1003874
+2023-11-02 16:29:08.356 ; Info ; MaxwellFramework ; 加载算法标定文件模块加载用时：00:00:00.1594043
+2023-11-02 16:29:08.356 ; Info ; MaxwellFramework ; 连接BBD控制器模块加载用时：00:00:00.0001934
+2023-11-02 16:29:08.357 ; Info ; MaxwellFramework ; 机器暖机模块加载用时：00:00:00.0009242
+
+2023-11-02 16:43:34.053 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:43:34
+
+2023-11-02 16:43:34.136 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0109962
+
+2023-11-02 16:43:39.157 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:05.0213218
+
+2023-11-02 16:43:41.972 ; Info ; MaxwellFramework ; 参数管理模块加载用时：00:00:02.8148176
+2023-11-02 16:43:42.151 ; Info ; MaxwellFramework ; 硬件设备初始化模块加载用时：00:00:00.1792535
+2023-11-02 16:43:42.209 ; Info ; MaxwellFramework ; 加载配置文件模块加载用时：00:00:00.0583984
+2023-11-02 16:43:42.310 ; Info ; MaxwellFramework ; 加载配方文件模块加载用时：00:00:00.1003258
+2023-11-02 16:43:42.489 ; Info ; MaxwellFramework ; 加载算法标定文件模块加载用时：00:00:00.1795530
+2023-11-02 16:43:42.490 ; Info ; MaxwellFramework ; 连接BBD控制器模块加载用时：00:00:00.0002425
+2023-11-02 16:43:42.491 ; Info ; MaxwellFramework ; 机器暖机模块加载用时：00:00:00.0009811
+
+2023-11-02 16:43:49.469 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 参数设置 > ListBox RowIndex：2
+User: 工程师
+Time: 2023/11/2 16:43:49
+2023-11-02 16:43:50.836 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 程式 > ListBox RowIndex：1
+User: 工程师
+Time: 2023/11/2 16:43:50
+
+2023-11-02 16:43:52.573 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 监控 > ListBox RowIndex：4
+User: 工程师
+Time: 2023/11/2 16:43:52
+
+2023-11-02 16:43:54.260 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 否
+Path: MaxwellControl.Controls.MessageBox
+User: 工程师
+Time: 2023/11/2 16:43:54
+2023-11-02 16:43:55.220 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: Maintenance > ListBox RowIndex：3
+User: 工程师
+Time: 2023/11/2 16:43:55
+2023-11-02 16:43:56.851 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 系统设置 > ListBox RowIndex：5
+User: 工程师
+Time: 2023/11/2 16:43:56
+
+2023-11-02 16:43:59.393 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 主页 > ListBox RowIndex：0
+User: 工程师
+Time: 2023/11/2 16:43:59
+
+2023-11-02 16:44:04.590 ; Info ; MaxwellFramework ; Button Click  Name: btnClose                                Content: 
+Path: MaxwellFramework.Views.ConfigManagerView
+User: 工程师
+Time: 2023/11/2 16:44:04
+
+2023-11-02 16:44:07.740 ; Info ; MaxwellFramework ; ToggleButton Click  Name: toggleButton                            Content: 
+IsChecked: True
+Path: MaxwellFramework.Views.SwitchUserView
+User: 工程师
+Time: 2023/11/2 16:44:07
+
+2023-11-02 16:44:10.170 ; Info ; MaxwellFramework ; Text Changed  Name: PART_EditableTextBox                     OldValue: 工程师 NewValue: 工程师
+Path: MaxwellFramework.Views.SwitchUserView
+User: 工程师
+Time: 2023/11/2 16:44:10
+2023-11-02 16:44:10.297 ; Info ; MaxwellFramework ; Button Click  Name: btnClose                                Content: 
+Path: MaxwellFramework.Views.SwitchUserView
+User: 工程师
+Time: 2023/11/2 16:44:10
+
+2023-11-02 16:44:13.100 ; Info ; MaxwellFramework ; ToggleButton Click  Name: toggleButton                            Content: 
+IsChecked: True
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:44:13
+
+2023-11-02 16:46:34.604 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/11/2 16:46:34
+
+2023-11-02 16:46:34.685 ; Info ; MaxwellFramework ; 报警模块模块加载用时：00:00:00.0051911
+
+2023-11-02 16:46:41.344 ; Info ; MaxwellFramework ; 设备管理器模块加载用时：00:00:06.6603107
+2023-11-02 16:46:44.209 ; Info ; MaxwellFramework ; 参数管理模块加载用时：00:00:02.8639956
+2023-11-02 16:46:44.423 ; Info ; MaxwellFramework ; 硬件设备初始化模块加载用时：00:00:00.2143318
+2023-11-02 16:46:44.485 ; Info ; MaxwellFramework ; 加载配置文件模块加载用时：00:00:00.0616118
+2023-11-02 16:46:44.586 ; Info ; MaxwellFramework ; 加载配方文件模块加载用时：00:00:00.1001574
+
+2023-11-02 16:46:44.704 ; Info ; MaxwellFramework ; 加载算法标定文件模块加载用时：00:00:00.1182222
+2023-11-02 16:46:44.704 ; Info ; MaxwellFramework ; 连接BBD控制器模块加载用时：00:00:00.0001515
+2023-11-02 16:46:44.705 ; Info ; MaxwellFramework ; 机器暖机模块加载用时：00:00:00.0009615
+
+2023-11-02 16:46:51.156 ; Info ; MaxwellFramework ; CheckBox Checked  Name: cbIsAdmin                                Content: 
+IsCkecked: True
+Path: MaxwellFramework.Views.ConfigManagerView
+User: 工程师
+Time: 2023/11/2 16:46:51
+2023-11-02 16:46:52.045 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 确定
+Path: MaxwellFramework.Views.ConfigManagerView
+User: 工程师
+Time: 2023/11/2 16:46:52
+

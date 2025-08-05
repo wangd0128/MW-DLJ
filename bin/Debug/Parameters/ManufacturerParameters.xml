@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManufacturerParameters xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ManufacturerParametersItem>
+    <Cassette>80</Cassette>
+    <Rail>50</Rail>
+    <Load_Z>50</Load_Z>
+    <Transport_X>50</Transport_X>
+    <Transport_Z>70</Transport_Z>
+    <Main_1>0</Main_1>
+    <Main_2>0</Main_2>
+    <Theta>0</Theta>
+    <X>0</X>
+    <Y1>0</Y1>
+    <Y2>0</Y2>
+    <Z_1>50</Z_1>
+    <Z_2>50</Z_2>
+    <CleaNing_Turn>50</CleaNing_Turn>
+    <Cleaning_Cover>30</Cleaning_Cover>
+    <YGapOffset>0</YGapOffset>
+    <YGapOffsetRange>0</YGapOffsetRange>
+    <Y2GapOffset>0</Y2GapOffset>
+    <Y2GapOffsetRange>0</Y2GapOffsetRange>
+  </ManufacturerParametersItem>
+</ManufacturerParameters>

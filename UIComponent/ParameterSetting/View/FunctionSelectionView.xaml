@@ -1,0 +1,148 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ParameterSetting.View.FunctionSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ParameterSetting.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="15"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="0"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <CheckBox Grid.Row="1" Grid.Column="1" Content="对准自动聚焦" IsChecked="{Binding Parameter.AlignAutoFocus}"/>
+                <CheckBox Grid.Row="1" Grid.Column="3" Content="NCS" IsChecked="{Binding Parameter.NCSIsWork}" IsEnabled="False"/>
+                <CheckBox Grid.Row="3" Grid.Column="1" Content="对准" IsChecked="{Binding Parameter.AlignIsWork}"/>
+                <CheckBox Grid.Row="3" Grid.Column="3" Content="UV功能" IsChecked="{Binding Parameter.UVIsWork}"/>
+                <CheckBox Grid.Row="5" Grid.Column="1" Content="切割" IsChecked="{Binding Parameter.CutIsWork}"/>
+                <CheckBox Grid.Row="5" Grid.Column="3" Content="扫码枪" IsChecked="{Binding Parameter.BarcodeIsWork}"/>
+                <CheckBox Grid.Row="7" Grid.Column="1" Content="清洗" IsChecked="{Binding Parameter.CleanIsWork}"/>
+                <CheckBox Grid.Row="7" Grid.Column="3" Content="上料部离子风" IsChecked="{Binding Parameter.CutIonicWindIsWork}"/>
+                <CheckBox Grid.Row="9" Grid.Column="1" Content="主轴1" IsChecked="{Binding Parameter.Axis_Main_1IsWork}"/>
+                <CheckBox Grid.Row="9" Grid.Column="3" Content="下料部离子风" IsChecked="{Binding Parameter.CleanIonicWindIsWork}"/>
+                <CheckBox Grid.Row="11" Grid.Column="1" Content="主轴2" IsChecked="{Binding Parameter.Axis_Main_2IsWork}"/>
+                <CheckBox Grid.Row="11" Grid.Column="3" Content="胶膜基准线校准" IsChecked="{Binding Parameter.TapeCutHairlineAdjustIsWork}"/>
+                <CheckBox Grid.Row="13" Grid.Column="1" Content="Z1BBD" IsChecked="{Binding Parameter.Z1BBDIsWork}"/>
+                <CheckBox Grid.Row="13" Grid.Column="3" Content="暖机功能" IsChecked="{Binding Parameter.WarmUpIsWork}"/>
+                <CheckBox Grid.Row="15" Grid.Column="1" Content="Z2BBD" IsChecked="{Binding Parameter.Z2BBDIsWork}"/>
+               
+                <CheckBox Grid.Row="15" Grid.Column="3" Content="禁止绝对逃避高度" IsChecked="{Binding Parameter.UseEscapeHeight}"/>
+                <CheckBox Grid.Row="17" Grid.Column="1" Content="主轴CS电压检查" IsChecked="{Binding Parameter.IsMainAxisVoltageCheck}"/>
+                <CheckBox Grid.Row="17" Grid.Column="3" Content="清洗挡水帘" IsChecked="{Binding Parameter.CleanCurtain}"/>
+                <CheckBox Grid.Row="19" Grid.Column="1" Content="自动磨刀首刀检查" IsChecked="{Binding Parameter.SubCTFirstCutInspection}"/>
+                <CheckBox Grid.Row="19" Grid.Column="3" Content="自动磨刀后预切割" IsChecked="{Binding Parameter.SubCTPreCut}"/>
+                <CheckBox Grid.Row="21" Grid.Column="1" Content="NCS中刀片吹气常开" IsChecked="{Binding Parameter.NcsBladeBlowAlways}"/>
+                <CheckBox Grid.Row="21" Grid.Column="3" Content="保湿功能" IsChecked="{Binding Parameter.HydratingIsWork}"/>
+                <CheckBox Grid.Row="23" Grid.Column="1" Content="NCS中NCS吹气常开" IsChecked="{Binding Parameter.NcsBlowAlways}"/>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Content="动作角度参数" TopLeftContent="F1" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF1Geometry}" Click="{s:Action ActionAngleParamCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="信号灯参数" TopLeftContent="F2" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF2Geometry}" Click="{s:Action SignalLampParamCmd}" />
+                <s:IconButton Grid.Row="1" Grid.Column="5" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Content="供水参数" TopLeftContent="F5" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF5Geometry}" Click="{s:Action WaterTechniqueParamCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource BottomButtonStyle}" Click="{s:Action PreCutParamCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource BottomButtonStyle}" Click="{s:Action KerfCheckCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Content="清洗参数" TopLeftContent="F9" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF9Geometry}" Click="{s:Action GeneralCleaningParamCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Content="选配功能" TopLeftContent="F10" Style="{StaticResource BottomButtonStyle}" IconGeometry="{StaticResource FunctionSelectionF10Geometry}" Click="{s:Action OptionalFunctionCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

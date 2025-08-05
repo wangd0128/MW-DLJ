@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.SamplingCardOfflineHandlerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             mc:Ignorable="d" 
+             xmlns:s="http://www.maxwell-gp.com/"
+             d:DesignHeight="830" d:DesignWidth="1200">
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1" Content="全自动操作中止" IconGeometry="{StaticResource BladeBreakageHandleF2Geometry}" Command="{s:Action AbortFullAutoAction}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" IconGeometry="{StaticResource BladeBreakageHandleF1Geometry}" Command="{s:Action ContinueFullAutoAction}">
+                    <s:IconButton.Content>
+                        <TextBlock TextAlignment="Center">继续<LineBreak/>(重启控制器)</TextBlock>
+                    </s:IconButton.Content>
+                </s:IconButton>
+
+                <Grid Grid.Row="3" Grid.Column="3" Grid.RowSpan="3" Grid.ColumnSpan="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" FontSize="18">Step1：拔掉小电脑和采集卡网线</TextBlock>
+                    <TextBlock Grid.Row="3" FontSize="18">Step2：将小电脑和采集卡断电以后再上电</TextBlock>
+                    <TextBlock Grid.Row="5" FontSize="18">Step3：重新插好小电脑与采集卡网线</TextBlock>
+                    <TextBlock Grid.Row="7" FontSize="18">Step4：继续全自动加工</TextBlock>
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+
+    </Grid>
+</UserControl>

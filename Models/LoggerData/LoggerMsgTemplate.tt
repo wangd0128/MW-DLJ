@@ -1,0 +1,138 @@
+﻿<#@ template debug="true" hostspecific="false" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System" #>
+<#@ output extension=".cs" #>
+<#
+	List<String> stringList = new List<String>(){"PON","POFF","EMO","INI","FAS","FAE","PRO","CUT","Map","Load","Unload","CUTCH","CHTCH","ALI","ALM","CTC","CLN",
+	"UVL","CUTL1","CUTL2","KC1","KC2","HA1K","HA2K","POSK","POS2K","ERR","ERRSET","ERRCLR","ERRRCV","WAIT","HEI","SPD","POS","POS2",
+	"BL1","BL2","ST1","ST2","STC1","STC2","STD1","STD2","VOL1","VOL2","VOLERR","HA1","HA2","POSC","HAC","DMW","DMC","PAS","PRECUT","LL","HL","SubCT","Dressing","FID","DL1","DL2"};
+
+	Dictionary<string,List<string>> LogDataDictionary = new Dictionary<string,List<string>>();
+
+	LogDataDictionary.Add("PON",new List<string>(){"PON","开机"});
+	LogDataDictionary.Add("POFF",new List<string>(){"POFF","关机"});
+	LogDataDictionary.Add("EMO",new List<string>(){"EMO","急停"});
+	LogDataDictionary.Add("INI",new List<string>(){"INI","系统初始化","结果"});
+	LogDataDictionary.Add("FAS",new List<string>(){"FAS","全自动开始"});
+	LogDataDictionary.Add("FAE",new List<string>(){"FAE","全自动结束","结果","处理片数","未处理片数","总片数"});
+	LogDataDictionary.Add("PRO",new List<string>(){"PRO","流程开始","配方路径","配方名称","加工片","CH1步进","CH2步进","加工物形状","加工物尺寸"});
+
+	LogDataDictionary.Add("CUT",new List<string>(){"CUT","切割","配方名称","切割时间","Z1总切割长度","Z1总切割条数","Z2总切割长度","Z2总切割条数","结果","最大切割速度","Z1轴高度","Z2轴高度","切割模式"});
+	LogDataDictionary.Add("Map",new List<string>(){"Map","料盒扫描","结果"});
+	LogDataDictionary.Add("Load",new List<string>(){"Load","上料","层数"});
+	LogDataDictionary.Add("Unload",new List<string>(){"Unload","下料","层数"});
+	LogDataDictionary.Add("CUTCH",new List<string>(){"CUTCH","开始切割道角度","通道","对准角度","切割角度","角度偏差"});
+	LogDataDictionary.Add("CHTCH",new List<string>(){"CHTCH","转面角度","模组角度","对准角度","角度偏差"});
+	LogDataDictionary.Add("ALI",new List<string>(){"ALI","对准","配方名称","对准时间","低倍Q值","CH1_Q值","CH2_Q值","CH3_Q值","CH4_Q值","结果","ImagePathList"});
+
+	LogDataDictionary.Add("ALM",new List<string>(){"ALM","手动对准","配方名称","通道","Y轴坐标","对齐角度"});
+	LogDataDictionary.Add("CTC",new List<string>(){"CTC","切割盘尺寸检查","结果","尺寸","X轴坐标","Y轴坐标","Theta轴坐标","Z轴坐标"});
+	LogDataDictionary.Add("CLN",new List<string>(){"CLN","清洗","配方名称","清洗时间1","清洗转速1","清洗时间2","清洗转速2","干燥时间","干燥转速"});
+	LogDataDictionary.Add("UVL",new List<string>(){"UVL","UV照射","强度","时间"});
+	LogDataDictionary.Add("CUTL1",new List<string>(){"CUTL1","Z1轴切割道","行","X轴起始位置","X轴结束位置","Y轴位置","Z1轴位置","Theta轴位置"});
+	LogDataDictionary.Add("CUTL2",new List<string>(){"CUTL2","Z2轴切割道","行","X轴起始位置","X轴结束位置","Y轴位置","Z2轴位置","Theta轴位置"});
+	LogDataDictionary.Add("DL1",new List<string>(){"DL1","Z1轴切割道","行","X轴起始位置","X轴结束位置","Y轴位置","Z1轴位置","Theta轴位置"});
+	LogDataDictionary.Add("DL2",new List<string>(){"DL2","Z2轴切割道","行","X轴起始位置","X轴结束位置","Y轴位置","Z2轴位置","Theta轴位置"});
+
+	LogDataDictionary.Add("KC1",new List<string>(){"KC1","Z1轴刀痕检测","处理时间","结果检测位置","检测长度","刀片宽度","中心偏移","崩边","中心_崩边","目标位置","目标Q值","检测分数","ImagePathList"});
+	LogDataDictionary.Add("HA1K",new List<string>(){"HA1K","Z1轴基准线自动调整","基准线补偿值","旧补偿值"});
+	LogDataDictionary.Add("POSK",new List<string>(){"POSK","Z1轴切割位置自动调整","配方","补偿量"});
+	LogDataDictionary.Add("KC2",new List<string>(){"KC2","Z2轴刀痕检测","处理时间","结果检测位置","检测长度","刀片宽度","中心偏移","崩边","中心_崩边","目标位置","目标Q值","检测分数","ImagePathList"});
+	LogDataDictionary.Add("HA2K",new List<string>(){"HA2K","Z2轴基准线自动调整","基准线补偿值","旧补偿值"});
+	LogDataDictionary.Add("POS2K",new List<string>(){"POS2K","Z2轴切割位置自动调整","配方","补偿量"});
+
+	LogDataDictionary.Add("ERR",new List<string>(){"ERR","错误","故障时间","故障ID","报警信息"});
+	LogDataDictionary.Add("ERRSET",new List<string>(){"ERRSET","故障发生","故障ID","报警信息"});
+	LogDataDictionary.Add("ERRCLR",new List<string>(){"ERRCLR","错误解除","故障ID"});
+	LogDataDictionary.Add("ERRRCV",new List<string>(){"ERRRCV","错误排查","流程","操作"});
+	LogDataDictionary.Add("WAIT",new List<string>(){"WAIT","暂停","暂停时间"});
+	LogDataDictionary.Add("HEI1",new List<string>(){"HEI1","Z1高度校正","变更前","变更后"});
+	LogDataDictionary.Add("HEI2",new List<string>(){"HEI2","Z2高度校正","变更前","变更后"});
+	LogDataDictionary.Add("SPD",new List<string>(){"SPD","切割速度变更","变更前","变更后"});
+	LogDataDictionary.Add("POS",new List<string>(){"POS","Z1轴切割位置校正","配方名称","补偿量"});
+	LogDataDictionary.Add("POS2",new List<string>(){"POS2","Z2轴切割位置校正","配方名称","补偿量"});
+
+	LogDataDictionary.Add("BL1",new List<string>(){"BL1","Z1轴刀片更换","刀片ID","刀片型号","总切割长度","总切割行数","总磨耗量"});
+	LogDataDictionary.Add("ST1",new List<string>(){"ST1","Z1轴测高","模式","刀片ID","刀刃露出量","总切割长度","总切割行数","工作台位置","工作台_传感器","工作台_轴心","主轴转速","结果"});
+	LogDataDictionary.Add("STC1",new List<string>(){"STC1","Z1轴磨刀台测高","工作台位置","NCS位置","磨刀台位置","工作台_NCS","工作台_磨刀台"});
+	LogDataDictionary.Add("STD1",new List<string>(){"STD1","Z1轴非接触式测高","模式","测高位置1","测高位置2","测高位置3"});
+
+	LogDataDictionary.Add("BL2",new List<string>(){"BL2","Z2轴刀片更换","刀片ID","刀片型号","总切割长度","总切割行数","总磨耗量"});
+	LogDataDictionary.Add("ST2",new List<string>(){"ST2","Z2轴测高","模式","刀片ID","刀刃露出量","总切割长度","总切割行数","工作台位置","工作台_传感器","工作台_轴心","主轴转速","结果"});
+	LogDataDictionary.Add("STC2",new List<string>(){"STC2","Z2轴磨刀台测高","工作台位置","NCS位置","磨刀台位置","工作台_NCS","工作台_磨刀台"});
+	LogDataDictionary.Add("STD2",new List<string>(){"STD2","Z2轴非接触式测高","模式","测高位置1","测高位置2","测高位置3"});
+
+	LogDataDictionary.Add("VOL1",new List<string>(){"VOL1","Z1轴电压","电压值1","电压值2","电压值3","电压差值"});
+	LogDataDictionary.Add("VOL2",new List<string>(){"VOL2","Z2轴电压","电压值1","电压值2","电压值3","电压差值"});
+	LogDataDictionary.Add("VOLERR",new List<string>(){"VOLERR","测高电压报警","轴","电压值1","电压值2","电压值3","电压差值"});
+	LogDataDictionary.Add("HA1",new List<string>(){"HA1","Z1轴基准线矫正","基准线补偿值","旧补偿值"});
+	LogDataDictionary.Add("HA2",new List<string>(){"HA2","Z2轴基准线矫正","基准线补偿值","旧补偿值"});
+	LogDataDictionary.Add("POSC",new List<string>(){"POSC","切割位置矫正警告","轴","警告值","补偿量"});
+	LogDataDictionary.Add("HAC",new List<string>(){"HAC","基准线矫正警告","轴","警告值","补偿量"});
+
+	LogDataDictionary.Add("DMW",new List<string>(){"DMW","数据写入","文件名称","结果"});
+	LogDataDictionary.Add("DMC",new List<string>(){"DMC","数据变更","文件名称","数据名称","说明","变更前","变更后"});
+	LogDataDictionary.Add("PAS",new List<string>(){"PAS","密码","权限","信息"});
+	LogDataDictionary.Add("PRECUT",new List<string>(){"PRECUT","预切割","状态"});
+	LogDataDictionary.Add("LL",new List<string>(){"LL","低倍","曝光","增益"});
+	LogDataDictionary.Add("HL",new List<string>(){"HL","高倍","曝光","增益"});
+	LogDataDictionary.Add("SubCT",new List<string>(){"SubCT","自动磨刀","轴","磨刀条数","磨刀速度","磨刀刀高"});
+	LogDataDictionary.Add("Dressing",new List<string>(){"Dressing","手动磨刀","轴","磨刀条数","磨刀速度","磨刀刀高"});
+	LogDataDictionary.Add("FID",new List<string>(){"FID","FrameID","结果","层数","读取内容"});
+
+	List<List<string>> LoggerInfoList = new List<List<string>>();
+#>
+using System;
+using System.Collections.Generic;
+
+namespace MXSDC2023.Models.LoggerData
+{
+    public interface ILoggerMsg
+    {
+    }
+
+<#
+	foreach(KeyValuePair<string,List<string>> item in LogDataDictionary)
+	{
+#>
+    public class <#= item.Key #>Class : ILoggerMsg
+    {
+	<#
+		string trasnlationValue = "";
+
+		trasnlationValue = "= \"" + item.Value[1] +"\";";
+
+		for(int i = 0;i<item.Value.Count;i++)
+		{
+			if(i != 0)
+			{
+				trasnlationValue = "";
+			}
+
+			if(i == 1)
+			{
+				continue;
+			}
+
+			string typeName = "string";
+			
+			if(item.Value[i] == "ImagePathList")
+			{
+				typeName = "List<string>";
+			}
+
+		#>[LoggerInfoAttribute]
+		public <#=typeName#> <#= item.Value[i] #> { get; set; } <#= trasnlationValue #>
+
+<#
+}
+#>
+    }
+
+<#
+}
+#>
+}

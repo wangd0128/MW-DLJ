@@ -1,0 +1,32 @@
+2023-11-02 15:56:23.481 ; Error ; MaxwellFramework ; 加载MaxwellFramework.UserManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null时出错!/r/n无法加载一个或多个请求的类型。有关更多信息，请检索 LoaderExceptions 属性。
+
+2023-11-02 15:56:55.403 ; Error ; MaxwellFrameWork ; MwFramework.Device.PlcIOsPO Create Failed!	System.IO.FileNotFoundException: 未能加载文件或程序集“CPC.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null”或它的某一个依赖项。系统找不到指定的文件。
+文件名:“CPC.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null”
+   在 MwFramework.Device.OMRON.OMRONIO.Open()
+   在 MwFramework.Device.Drivers.PersistenceObject.OpenDevice(String devicePath)
+   在 MwFramework.Device.PlcIOsPO.CreateDevice()
+   在 MwFramework.ManagerService.DeviceManagerService.Open()
+
+=== 预绑定状态信息 ===
+日志: DisplayName = CPC.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+ (Fully-specified)
+日志: Appbase = file:///D:/部门/Source/git/sdc1/Bin/
+日志: 初始 PrivatePath = NULL
+调用程序集: MwFramework.Device.OMRON, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null。
+===
+日志: 此绑定从 LoadFrom 加载上下文开始。
+警告: 将不在 LoadFrom 上下文中探测本机映像。仅在默认加载上下文中探测本机映像，例如，使用 Assembly.Load()。
+日志: 正在使用应用程序配置文件: D:\部门\Source\git\sdc1\Bin\MXSDC2021.exe.Config
+日志: 使用主机配置文件: 
+日志: 使用 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\config\machine.config 的计算机配置文件。
+日志: 此时没有为引用应用策略(私有、自定义、分部或基于位置的程序集绑定)。
+日志: 尝试下载新的 URL file:///D:/部门/Source/git/sdc1/Bin/CPC.Core.DLL。
+日志: 尝试下载新的 URL file:///D:/部门/Source/git/sdc1/Bin/CPC.Core/CPC.Core.DLL。
+日志: 尝试下载新的 URL file:///D:/部门/Source/git/sdc1/Bin/CPC.Core.EXE。
+日志: 尝试下载新的 URL file:///D:/部门/Source/git/sdc1/Bin/CPC.Core/CPC.Core.EXE。
+日志: 尝试下载新的 URL file:///D:/部门/SOURCE/GIT/SDC1/BIN/DEVICEMOUDLES/CARD/OMRON/CPC.Core.DLL。
+日志: 尝试下载新的 URL file:///D:/部门/SOURCE/GIT/SDC1/BIN/DEVICEMOUDLES/CARD/OMRON/CPC.Core/CPC.Core.DLL。
+日志: 尝试下载新的 URL file:///D:/部门/SOURCE/GIT/SDC1/BIN/DEVICEMOUDLES/CARD/OMRON/CPC.Core.EXE。
+日志: 尝试下载新的 URL file:///D:/部门/SOURCE/GIT/SDC1/BIN/DEVICEMOUDLES/CARD/OMRON/CPC.Core/CPC.Core.EXE。
+
+

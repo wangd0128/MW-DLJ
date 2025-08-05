@@ -1,0 +1,80 @@
+2023-12-06 09:19:11.629 ; Trace ; Operation ; Button => 登 录按钮 => Clicked！
+
+2023-12-06 09:19:27.590 ; Trace ; Operation ; TabItem => 自动边缘识别界面=> Selected！
+2023-12-06 09:19:27.769 ; Trace ; Operation ; TabItem => Block大小示教界面=> Selected！
+2023-12-06 09:19:27.777 ; Trace ; Operation ; TabItem => 芯片大小示教界面=> Selected！
+2023-12-06 09:19:27.847 ; Trace ; Operation ; TabItem => 自动步进补偿界面=> Selected！
+2023-12-06 09:19:27.888 ; Trace ; Operation ; TabItem => 正常切割道标定界面=> Selected！
+
+2023-12-06 09:19:28.416 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:19:28.474 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+2023-12-06 09:19:28.484 ; Trace ; Operation ; TabItem => 创建模板界面=> Selected！
+
+2023-12-06 09:19:34.652 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:19:36.773 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:19:36.810 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:23:31.475 ; Trace ; Operation ; Button => 启动按钮 => Clicked！
+
+2023-12-06 09:23:33.693 ; Trace ; Operation ; Button => 启动按钮 => Clicked！
+
+2023-12-06 09:25:31.113 ; Trace ; Operation ; Button => 启动按钮 => Clicked！
+2023-12-06 09:25:31.657 ; Trace ; Operation ; Button => 启动按钮 => Clicked！
+2023-12-06 09:25:32.121 ; Trace ; Operation ; Button => 启动按钮 => Clicked！
+
+2023-12-06 09:36:53.613 ; Trace ; Operation ; Button => 手动操作按钮 => Clicked！
+
+2023-12-06 09:36:56.073 ; Trace ; Operation ; Button => 返回按钮 => Clicked！
+
+2023-12-06 09:36:56.745 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-12-06 09:36:58.716 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-12-06 09:37:05.297 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:37:05.426 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:41:53.492 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:54.076 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:54.581 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:55.034 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:55.372 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+
+2023-12-06 09:41:55.702 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:56.044 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:56.458 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:56.787 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:57.170 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:41:57.530 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:57.864 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:58.268 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+
+2023-12-06 09:41:58.642 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:41:59.028 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:41:59.442 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:41:59.818 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:42:00.198 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:42:00.578 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:42:00.982 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:42:01.406 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+
+2023-12-06 09:42:01.829 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:42:18.294 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+2023-12-06 09:42:18.781 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:42:19.187 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+
+2023-12-06 09:42:35.721 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+
+2023-12-06 09:42:37.340 ; Trace ; Operation ; TabItem => 当前信息显示界面=> Selected！
+
+2023-12-06 09:42:43.081 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:42:45.199 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:42:45.276 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+2023-12-06 09:42:46.515 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+
+2023-12-06 09:42:53.039 ; Trace ; Operation ; RadioButton => *选项 => Checked！
+2023-12-06 09:42:53.133 ; Trace ; Operation ; TabItem => 实时状态监控界面=> Selected！
+

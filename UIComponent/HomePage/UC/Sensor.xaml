@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.UC.Sensor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.UC"
+             xmlns:converter="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             mc:Ignorable="d" 
+             x:Name="sensor">
+    <UserControl.Resources>
+        <converter:DecimalFormatConverter x:Key="DecimalFormatConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Border>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="{Binding SensorName,ElementName=sensor}" HorizontalAlignment="Center" Margin="15,5,0,-5"/>
+                <local:Dashboard x:Name="dashboard1" Width="200" Height="200" Grid.Row="1" Minimum="{Binding MinValue,ElementName=sensor}"
+                LongTickCount="5" Maximum="{Binding MaxValue,ElementName=sensor}" ShortTickCount="4" Skin="Speed"
+                MinLimit="{Binding MinLimit,ElementName=sensor}" MaxLimit="{Binding MaxLimit,ElementName=sensor}"
+                Value="{Binding CurrentValue,ElementName=sensor}" DecimalPlace="{Binding DecimalPlace,ElementName=sensor}">
+                    <local:Dashboard.ContentTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,55" HorizontalAlignment="Center" Orientation="Vertical">
+                                <TextBlock HorizontalAlignment="Center" FontSize="14" Foreground="{Binding ValueBrush,ElementName=dashboard1}" >
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{StaticResource DecimalFormatConverter}">
+                                            <Binding Path="Value" ElementName="dashboard1"/>
+                                            <Binding Path="DecimalPlace" ElementName="dashboard1"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock HorizontalAlignment="Center" Text="{Binding ValueUnit,ElementName=sensor}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </local:Dashboard.ContentTemplate>
+                </local:Dashboard>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

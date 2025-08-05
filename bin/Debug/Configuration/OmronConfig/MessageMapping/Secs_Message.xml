@@ -1,0 +1,190 @@
+<message name="SECS_SECSStatusChange">
+  <object id="HCommonService" method="SECSStatusChange" />
+</message>
+<message name="SECS_SECSSelectChange">
+  <object id="HCommonService" method="SECSSelectChange" />
+</message>
+<message name="SECS_S1F0_H">
+  <object id="S1FnService" method="HandleS1F0_H" />
+</message>
+<message name="SECS_S1F1_H">
+  <object id="S1FnService" method="HandleS1F1_H" />
+</message>
+<message name="SECS_S1F2_H">
+  <object id="S1FnService" method="HandleS1F2_H" />
+</message>
+<message name="SECS_S1F3_H">
+  <object id="S1FnService" method="HandleS1F3_H" />
+</message>
+<message name="SECS_S1F5_H">
+  <object id="S1FnService" method="HandleS1F5_H" />
+</message>
+<message name="SECS_S1F11_H">
+  <object id="S1FnService" method="HandleS1F11_H" />
+</message>
+
+<message name="SECS_S1F13_E">
+  <object id="S1FnService" method="CommandS1F13_E" />
+</message>
+<message name="SECS_S1F13_H">
+  <object id="S1FnService" method="HandleS1F13_H" />
+</message>
+<message name="SECS_S1F14_H">
+  <object id="S1FnService" method="HandleS1F14_H" />
+</message>
+<message name="SECS_S1F15_H">
+  <object id="S1FnService" method="HandleS1F15_H" />
+</message>
+<message name="SECS_S1F17_H">
+  <object id="S1FnService" method="HandleS1F17_H" />
+</message>
+<message name="SECS_S2F13_H">
+  <object id="S2FnService" method="HandleS2F13_H" />
+</message>
+<message name="SECS_S2F15_H">
+  <object id="S2FnService" method="HandleS2F15_H" />
+</message>
+<message name="SECS_S2F18_H">
+  <object id="S2FnService" method="HandleS2F18_H" />
+</message>
+<message name="SECS_S2F19_H">
+  <object id="S2FnService" method="HandleS2F19_H" />
+</message>
+<message name="SECS_S2F23_H">
+  <object id="S2FnService" method="HandleS2F23_H" />
+</message>
+<message name="SECS_S2F29_H">
+  <object id="S2FnService" method="HandleS2F29_H" />
+</message>
+<message name="SECS_S2F31_H">
+  <object id="S2FnService" method="HandleS2F31_H" />
+</message>
+<message name="SECS_S2F37_H">
+  <object id="S2FnService" method="HandleS2F37_H" />
+</message>
+
+<message name="SECS_S2F41_2_H">
+  <object id="S2FnService" method="HandleS2F41_2_H" />
+</message>
+
+<message name="SECS_S2F41_06_H">
+  <object id="S2FnService" method="HandleS2F41_06_H" />
+</message>
+
+<message name="SECS_S2F103_H">
+  <object id="S2FnService" method="HandleS2F103_H" />
+</message>
+<message name="SECS_S2F105_H">
+  <object id="S2FnService" method="HandleS2F105_H" />
+</message>
+<message name="SECS_S6F4_H">
+  <object id="S6FnService" method="HandleS6F4_H" />
+</message>
+<message name="SECS_S6F3_500_E">
+  <object id="S6FnService" method="CommandS6F3_500_E" />
+</message>
+<message name="SECS_S6F3_01_E">
+  <object id="S6FnService" method="CommandS6F3_01_E" />
+</message>
+<message name="SECS_S6F11_01_E">
+  <object id="S6FnService" method="CommandS6F11_E" />
+</message>
+<message name="SECS_S6F11_104_E">
+  <object id="S6FnService" method="CommandS6F11_104_E" />
+</message>
+<message name="SECS_S6F11_105_E">
+  <object id="S6FnService" method="CommandS6F11_105_E" />
+</message>
+<message name="SECS_S6F11_108_E">
+  <object id="S6FnService" method="CommandS6F11_108_E" />
+</message>
+<message name="SECS_S6F11_109_E">
+  <object id="S6FnService" method="CommandS6F11_109_E" />
+</message>
+<message name="SECS_HostModeChange">
+  <object id="S6FnService" method="HostModeChange" />
+</message>
+<message name="SECS_S6F11_118_E">
+  <object id="S6FnService" method="CommandS6F11_118_E" />
+</message>
+<message name="SECS_S6F11_323_E">
+  <object id="S6FnService" method="CommandS6F11_323_E" />
+</message>
+<message name="SECS_S6F11_324_E">
+  <object id="S6FnService" method="CommandS6F11_324_E" />
+</message>
+<message name="SECS_S6F11_331_E">
+  <object id="S6FnService" method="CommandS6F11_331_E" />
+</message>
+<message name="SECS_S6F11_332_E">
+  <object id="S6FnService" method="CommandS6F11_332_E" />
+</message>
+<message name="SECS_S6F11_401_E">
+  <object id="S6FnService" method="CommandS6F11_401_E" />
+</message>
+<message name="SECS_S6F141_E">
+  <object id="S6FnService" method="CommandS6F141_E" />
+</message>
+<message name="SECS_S6F142_H">
+  <object id="S6FnService" method="HandleS6F142_H" />
+</message>
+
+<message name="SECS_S6F12_H">
+  <object id="S6FnService" method="HandleS6F12_H" />
+</message>
+<message name="SECS_S5F3_H">
+	<object id="S5FnService" method="HandleS5F3_H" />
+</message>
+<message name="SECS_S5F5_H">
+	<object id="S5FnService" method="HandleS5F5_H" />
+</message>
+<message name="SECS_S5F6_H">
+	<object id="S5FnService" method="HandleS5F6_H" />
+</message>
+<message name="SECS_S5F103_H">
+	<object id="S5FnService" method="HandleS5F103_H" />
+</message>
+<message name="SECS_S5F1_E">
+  <object id="S5FnService" method="CommandS5F1_E" />
+</message>
+<message name="SECS_S5F1_H">
+	<object id="S5FnService" method="HandleS5F1_H" />
+</message>
+<message name="SECS_S7F19_H">
+	<object id="S7FnService" method="HandleS7F19_H" />
+</message>
+<message name="SECS_S7F23_H">
+	<object id="S7FnService" method="HandleS7F23_H" />
+</message>
+<message name="SECS_S7F25_H">
+	<object id="S7FnService" method="HandleS7F25_H" />
+</message>
+<message name="SECS_S10F6_H">
+	<object id="S10FnService" method="HandleS10F6_H" />
+</message>
+<message name="SECS_S10F5_H">
+	<object id="S10FnService" method="HandleS10F5_H" />
+</message>
+<message name="SECS_S10F1_E">
+  <object id="S10FnService" method="CommandS5F10_E" />
+</message>
+
+<message name="SECS_S9F1_E">
+	<object id="S9FnService" method="S9F1_E_UnrecognizedDeviceID" />
+</message>
+<message name="SECS_S9F3_E">
+	<object id="S9FnService" method="S9F3_E_UnrecognizedStreamType" />
+</message>
+<message name="SECS_S9F5_E">
+	<object id="S9FnService" method="S9F5_E_UnrecognizedFunctionType" />
+</message>
+<message name="SECS_S9F7_E">
+	<object id="S9FnService" method="S9F7_E_IllegalData" />
+</message>	
+<message name="SECS_S9F9_E">
+	<object id="S9FnService" method="S9F9_E_TransactionTimerTimeout" />
+</message>
+<message name="SECS_S9F11_E">
+	<object id="S9FnService" method="S9F11_E_DataTooLong" />
+</message>
+

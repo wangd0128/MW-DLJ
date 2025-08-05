@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BaselineCalibrationParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BaseLineItem>
+    <SelectAxis>Z1</SelectAxis>
+    <Shape>Round</Shape>
+    <XLength>100</XLength>
+    <Thickness>1</Thickness>
+    <SpinnerSpeedZ1>30000</SpinnerSpeedZ1>
+    <SpinnerSpeedZ2>30000</SpinnerSpeedZ2>
+    <Z1Height>5</Z1Height>
+    <Z2Height>5</Z2Height>
+    <TapeThickness>0.07</TapeThickness>
+    <CutSpeed>10</CutSpeed>
+  </BaseLineItem>
+  <SheetBaseLineItem>
+    <SelectAxis>Z1</SelectAxis>
+    <Thickness>1</Thickness>
+    <TapeThickness>0.07</TapeThickness>
+    <SpinnerSpeedZ1>30000</SpinnerSpeedZ1>
+    <SpinnerSpeedZ2>30000</SpinnerSpeedZ2>
+    <Z1Height>5</Z1Height>
+    <Z2Height>5</Z2Height>
+    <CutSpeed>10</CutSpeed>
+  </SheetBaseLineItem>
+</BaselineCalibrationParameter>

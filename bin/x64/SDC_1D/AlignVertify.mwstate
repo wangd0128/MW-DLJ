@@ -1,0 +1,544 @@
+//开始
+def AlignVertifyStart(StartImpl)
+{
+   1 -> AlignVertifyOnlyCutEvent;
+   2 -> AlignVertifyExitEvent;
+   3 -> AlignVertifyLowAngleAdjustInitialEvent;
+   4 -> AlignVertifyEdgePatternInitialEvent;
+   5 -> AlignVertifyAutoEvent;
+}
+
+AlignVertifyOnlyCutEvent -> AlignVertifyStart to AlignVertifyCuttingMotionState;
+AlignVertifyExitEvent -> AlignVertifyStart to AlignVertifyEnd;
+AlignVertifyLowAngleAdjustInitialEvent -> AlignVertifyStart to AlignVertifyLowAngleAdjustInitialState;
+AlignVertifyEdgePatternInitialEvent -> AlignVertifyStart to AlignVertifyEdgePatternInitialState;
+AlignVertifyAutoEvent -> AlignVertifyStart to AlignVertifyLoadResetSignalState;
+
+//上料流程
+def AlignVertifyLoadResetSignalState(LoadResetSignal)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyLoadResetSignalState to AlignVertifyLoadAskForWaferState;
+AlignVertifyRetryEvent -> AlignVertifyLoadResetSignalState to AlignVertifyLoadResetSignalState;
+AlignVertifyTerminateEvent -> AlignVertifyLoadResetSignalState to AlignVertifyEnd;
+
+def AlignVertifyLoadAskForWaferState(LoadAskForWafer)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyEdgePatternInitialEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyLoadAskForWaferState to AlignVertifyWaitForLoadDoneState;
+AlignVertifyRetryEvent -> AlignVertifyLoadAskForWaferState to AlignVertifyLoadAskForWaferState;
+AlignVertifyTerminateEvent -> AlignVertifyLoadAskForWaferState to AlignVertifyEnd;
+AlignVertifyEdgePatternInitialEvent -> AlignVertifyLoadAskForWaferState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyWaitForLoadDoneState(WaitForLoadDone)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyWaitForLoadDoneState to AlignVertifyLoadDoneResetSignalState;
+AlignVertifyRetryEvent -> AlignVertifyWaitForLoadDoneState to AlignVertifyWaitForLoadDoneState;
+AlignVertifyTerminateEvent -> AlignVertifyWaitForLoadDoneState to AlignVertifyEnd;
+
+def AlignVertifyLoadDoneResetSignalState(LoadDoneResetSignal)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyLoadDoneResetSignalState to AlignVertifyEdgePatternInitialState;
+AlignVertifyRetryEvent -> AlignVertifyLoadDoneResetSignalState to AlignVertifyLoadDoneResetSignalState;
+AlignVertifyTerminateEvent -> AlignVertifyLoadDoneResetSignalState to AlignVertifyEnd;
+
+//重新对焦流程动作
+def AlignVertifyReFocusState(AutoFocusProcedure)
+{
+    1 -> AlignVertifyTerminateEvent;
+    2 -> AlignVertifyMoveToHighPointEvent;
+    3 -> AlignVertifyMoveToStepConfirmPtEvent;
+    4 -> AlignVertifyRetryEvent;
+    5 -> AlignVertifyAutoFocusProcedureAlignSkipEvent;
+}
+
+AlignVertifyTerminateEvent -> AlignVertifyReFocusState to AlignVertifyEnd;
+AlignVertifyMoveToHighPointEvent -> AlignVertifyReFocusState to AlignVertifyMoveToHighPointState;
+AlignVertifyMoveToStepConfirmPtEvent -> AlignVertifyReFocusState to AlignVertifyMoveToStepConfirmPtState;
+AlignVertifyRetryEvent -> AlignVertifyReFocusState to AlignVertifyEdgePatternInitialState;
+AlignVertifyAutoFocusProcedureAlignSkipEvent -> AlignVertifyReFocusState to AlignVertifyHighAngleAdjustEndState;
+
+//视觉参数配置根据传入数据决定下一流程流转步骤
+def AlignVertifyVisionPrepareState(VisionPrepare)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifyTerminateEvent;
+    3 -> AlignVertifyMoveToEdgePointEvent;
+    4 -> AlignVertifyMoveToLowPointEvent;
+    5 -> AlignVertifyTurnToChannelEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyVisionPrepareState to AlignVertifyVisionPrepareState;
+AlignVertifyTerminateEvent -> AlignVertifyVisionPrepareState to AlignVertifyEnd;
+AlignVertifyMoveToEdgePointEvent -> AlignVertifyVisionPrepareState to AlignVertifyMoveToEdgePointState;
+AlignVertifyMoveToLowPointEvent -> AlignVertifyVisionPrepareState to AlignVertifyMoveToLowPointState;
+AlignVertifyTurnToChannelEvent -> AlignVertifyVisionPrepareState to AlignVertifyTurnToChannelState;
+
+//晶圆中心对位
+def AlignVertifyEdgePatternInitialState(EdgePatternInitial)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyTerminateEvent;
+    3 -> AlignVertifySkipEvent;
+    4 -> AlignVertifyCuttingEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+    6 -> AlignVertifyUnloadEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyVisionPrepareState;
+AlignVertifyTerminateEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyEnd;
+AlignVertifySkipEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyLowAngleAdjustInitialState;
+AlignVertifyCuttingEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyCuttingMotionState;
+AlignVertifyAlignRetryEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyEdgePatternInitialState
+AlignVertifyUnloadEvent -> AlignVertifyEdgePatternInitialState to AlignVertifyUnloadResetSignalState;
+
+def AlignVertifyMoveToEdgePointState(MoveToEdgePoint4Pt)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyMoveToEdgePointState to AlignVertifyEdgePatternInitialState;
+AlignVertifySkipEvent -> AlignVertifyMoveToEdgePointState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyMoveToEdgePointState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyMoveToEdgePointState to AlignVertifyEdgePatternState;
+AlignVertifyAlignRetryEvent -> AlignVertifyMoveToEdgePointState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyEdgePatternState(EdgePattern)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyEdgePatternState to AlignVertifyEdgePatternInitialState;
+AlignVertifySkipEvent -> AlignVertifyEdgePatternState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyEdgePatternState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyEdgePatternState to AlignVertifyEdgePatternCheckState;
+AlignVertifyAlignRetryEvent -> AlignVertifyEdgePatternState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyEdgePatternCheckState(EdgePatternCheck)
+{
+    1 -> AlignVertifyFitWaferCenterEvent;
+    2 -> AlignVertifyMoveToEdgePointEvent;
+}
+
+AlignVertifyFitWaferCenterEvent -> AlignVertifyEdgePatternCheckState to AlignVertifyMoveToEdgePointState;
+AlignVertifyMoveToEdgePointEvent -> AlignVertifyEdgePatternCheckState to AlignVertifyMoveToEdgePointState;
+
+def AlignVertifyFitWaferCenterState(WaferCenterCalculate)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyFitWaferCenterState to AlignVertifyEdgePatternInitialState;
+AlignVertifySkipEvent -> AlignVertifyFitWaferCenterState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyFitWaferCenterState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyFitWaferCenterState to AlignVertifyLowAngleAdjustInitialState;
+AlignVertifyAlignRetryEvent -> AlignVertifyFitWaferCenterState to AlignVertifyEdgePatternInitialState;
+
+//晶圆粗拉直初始化步骤
+def AlignVertifyLowAngleAdjustInitialState(LowAngleAdjustInitial)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyLowAngleAdjustInitialState to AlignVertifyVisionPrepareState;
+AlignVertifyTerminateEvent -> AlignVertifyLowAngleAdjustInitialState to AlignVertifyEnd;
+
+def AlignVertifyMoveToLowPointState(MoveToLowPoint)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyMoveToLowPointState to AlignVertifyLowAngleAdjustInitialState;
+AlignVertifySkipEvent -> AlignVertifyMoveToLowPointState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyMoveToLowPointState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyMoveToLowPointState to AlignVertifyLowAnglePatternState;
+AlignVertifyAlignRetryEvent -> AlignVertifyMoveToLowPointState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyLowAnglePatternState(LowAnglePattern)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent;
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyTwoPtAdjustEvent;
+    6 -> AlignVertifyPointBEvent;
+    7 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyLowAnglePatternState to AlignVertifyLowAngleAdjustInitialState;
+AlignVertifySkipEvent -> AlignVertifyLowAnglePatternState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyLowAnglePatternState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyLowAnglePatternState to AlignVertifyLowAngleAdjustState;
+AlignVertifyTwoPtAdjustEvent -> AlignVertifyLowAnglePatternState to AlignVertifyLowAngleTwoPtAdjustState;
+AlignVertifyPointBEvent -> AlignVertifyLowAnglePatternState to AlignVertifyMoveToLowPointState;
+AlignVertifyAlignRetryEvent -> AlignVertifyLowAnglePatternState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyLowAngleFinalCheckState(LowAngleFinalCheck)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifyTwoPtAdjustEvent;
+    3 -> AlignVertifySkipEvent;
+    4 -> AlignVertifyTerminateEvent;
+    5 -> AlignVertifyNextEvent;
+    7 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyLowAnglePatternState;
+AlignVertifyTwoPtAdjustEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyMoveToLowPointState;
+AlignVertifyTerminateEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyAlignRetryEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyEdgePatternInitialState;
+AlignVertifySkipEvent -> AlignVertifyLowAngleFinalCheckState to AlignVertifyHighAngleAdjustEndState;
+
+def AlignVertifyLowAngleTwoPtAdjustState(LowAngleTwoPtAdjust)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyLowAngleTwoPtAdjustState to AlignVertifyLowAngleTwoPtAdjustState;
+AlignVertifySkipEvent -> AlignVertifyLowAngleTwoPtAdjustState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyLowAngleTwoPtAdjustState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyLowAngleTwoPtAdjustState to AlignVertifyLowAngleAdjustState;
+AlignVertifyAlignRetryEvent -> AlignVertifyLowAngleTwoPtAdjustState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyLowAngleAdjustState(LowAngleAdjust)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyLowAngleAdjustState to AlignVertifyLowAngleAdjustState;
+AlignVertifySkipEvent -> AlignVertifyLowAngleAdjustState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyLowAngleAdjustState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyLowAngleAdjustState to AlignVertifyLowAngleFinalCheckState;
+AlignVertifyAlignRetryEvent -> AlignVertifyLowAngleAdjustState to AlignVertifyEdgePatternInitialState;
+
+//晶圆精拉直
+def AlignVertifyHighAngleAdjustInitialState(HighAngleAdjustInitial)
+{
+    1 -> AlignVertifyHighAngleAdjustInitialNextEvent;
+    2 -> AlignVertifyHighAngleAdjustInitialTerminateEvent;
+    3 -> AlignVertifyHighAngleAdjustInitialCuttingEvent;
+    4 -> AlignVertifyHighAngleAdjustInitialTerminateEvent;
+    5 -> AlignVertifyHighAngleAdjustInitialAlignRetryEvent;
+}
+
+AlignVertifyHighAngleAdjustInitialNextEvent -> AlignVertifyHighAngleAdjustInitialState to AlignVertifyVisionPrepareState;
+AlignVertifyHighAngleAdjustInitialTerminateEvent -> AlignVertifyHighAngleAdjustInitialState to AlignVertifyEnd; //手动切割自动对位跳转到End
+AlignVertifyHighAngleAdjustInitialCuttingEvent -> AlignVertifyHighAngleAdjustInitialState to AlignVertifyCuttingMotionState; 
+AlignVertifyHighAngleAdjustInitialAlignRetryEvent -> AlignVertifyHighAngleAdjustInitialState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyTurnToChannelState(TurnToChannel)
+{
+    1 -> AlignVertifyTurnToChannelRetryEvent;
+    2 -> AlignVertifyTurnToChannelSkipEvent;
+    3 -> AlignVertifyTurnToChannelTerminateEvent
+    4 -> AlignVertifyTurnToChannelNextEvent;
+    5 -> AlignVertifyTurnToChannelAlignRetryEvent;
+}
+
+AlignVertifyTurnToChannelRetryEvent -> AlignVertifyTurnToChannelState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyTurnToChannelSkipEvent -> AlignVertifyTurnToChannelState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTurnToChannelTerminateEvent -> AlignVertifyTurnToChannelState to AlignVertifyEnd;
+AlignVertifyTurnToChannelNextEvent -> AlignVertifyTurnToChannelState to AlignVertifyMoveToHighPointState;
+AlignVertifyTurnToChannelAlignRetryEvent -> AlignVertifyTurnToChannelState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyMoveToHighPointState(MoveToHighPoint)
+{
+    1 -> AlignVertifyMoveToHighPointRetryEvent;
+    2 -> AlignVertifyMoveToHighPointSkipEvent;
+    3 -> AlignVertifyMoveToHighPointTerminateEvent
+    4 -> AlignVertifyMoveToHighPointNextEvent;
+    5 -> AlignVertifyMoveToHighPointAlignRetryEvent;
+    6 -> AlignVertifyMoveToHighPointFocusEvent;
+}
+
+AlignVertifyMoveToHighPointRetryEvent -> AlignVertifyMoveToHighPointState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyMoveToHighPointSkipEvent -> AlignVertifyMoveToHighPointState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyMoveToHighPointTerminateEvent -> AlignVertifyMoveToHighPointState to AlignVertifyEnd;
+AlignVertifyMoveToHighPointNextEvent -> AlignVertifyMoveToHighPointState to AlignVertifyHighAnglePatternState;
+AlignVertifyMoveToHighPointAlignRetryEvent -> AlignVertifyMoveToHighPointState to AlignVertifyEdgePatternInitialState;
+AlignVertifyMoveToHighPointFocusEvent -> AlignVertifyMoveToHighPointState to AlignVertifyReFocusState;
+
+def AlignVertifyHighAnglePatternState(HighAnglePattern)
+{
+    1 -> AlignVertifyHighAnglePatternRetryEvent;
+    2 -> AlignVertifyHighAnglePatternSkipEvent;
+    3 -> AlignVertifyHighAnglePatternTerminateEvent
+    4 -> AlignVertifyHighAnglePatternMoveToPointBEvent;
+    5 -> AlignVertifyHighAnglePatternHighAngleTwoPtAdjustEvent;
+    6 -> AlignVertifyHighAnglePatternAlignRetryEvent;
+	7 -> AlignVertifyHighAngleSinglePtAdjustEvent;
+}
+
+AlignVertifyHighAnglePatternRetryEvent -> AlignVertifyHighAnglePatternState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyHighAnglePatternSkipEvent -> AlignVertifyHighAnglePatternState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyHighAnglePatternTerminateEvent -> AlignVertifyHighAnglePatternState to AlignVertifyEnd;
+AlignVertifyHighAnglePatternMoveToPointBEvent -> AlignVertifyHighAnglePatternState to AlignVertifyMoveToHighPointState;
+AlignVertifyHighAnglePatternHighAngleTwoPtAdjustEvent -> AlignVertifyHighAnglePatternState to AlignVertifyHighAngleTwoPtAdjustState;
+AlignVertifyHighAnglePatternAlignRetryEvent -> AlignVertifyHighAnglePatternState to AlignVertifyEdgePatternInitialState;
+AlignVertifyHighAngleSinglePtAdjustEvent -> AlignVertifyHighAnglePatternState to AlignVertifyHighAngleSinglePtAdjustState;
+
+//单点拉直
+def AlignVertifyHighAngleSinglePtAdjustState(HighAngleSinglePtAdjust)
+{
+    1 -> AlignVertifyHighAngleSinglePtAdjustRetryEvent;
+    2 -> AlignVertifyHighAngleSinglePtAdjustTerminateEvent
+    3 -> AlignVertifyHighAngleSinglePtAdjustNextEvent;
+}
+AlignVertifyHighAngleSinglePtAdjustRetryEvent -> AlignVertifyHighAngleSinglePtAdjustState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyHighAngleSinglePtAdjustTerminateEvent -> AlignVertifyHighAngleSinglePtAdjustState to AlignVertifyEnd;
+AlignVertifyHighAngleSinglePtAdjustNextEvent -> AlignVertifyHighAngleSinglePtAdjustState to AlignVertifyHighAngleSinglePtCheckState;
+
+def AlignVertifyHighAngleSinglePtCheckState(HighAngleSinglePtCheck)
+{
+    1 -> AlignVertifyHighAngleSinglePtCheckRetryEvent;
+    2 -> AlignVertifyHighAngleSinglePtCheckSkipEvent
+    3 -> AlignVertifyHighAngleSinglePtCheckTerminateEvent;
+    4 -> AlignVertifyHighAngleSinglePtCheckNextEvent;
+    6 -> AlignVertifyHighAngleSinglePtCheckAlignRetryEvent;
+}
+AlignVertifyHighAngleSinglePtCheckRetryEvent -> AlignVertifyHighAngleSinglePtCheckState to AlignVertifyMoveToHighPointState;
+AlignVertifyHighAngleSinglePtCheckSkipEvent -> AlignVertifyHighAngleSinglePtCheckState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyHighAngleSinglePtCheckTerminateEvent -> AlignVertifyHighAngleSinglePtCheckState to AlignVertifyEnd;
+AlignVertifyHighAngleSinglePtCheckNextEvent -> AlignVertifyHighAngleSinglePtCheckState to AlignVertifyMoveToHighPointState;
+AlignVertifyHighAngleSinglePtCheckAlignRetryEvent -> AlignVertifyHighAngleSinglePtCheckState to AlignVertifyEdgePatternInitialState;
+
+
+def AlignVertifyHighAngleTwoPtAdjustState(HighAngleTwoPtAdjust)
+{
+    1 -> AlignVertifyHighAngleTwoPtAdjustRetryEvent;
+    2 -> AlignVertifyHighAngleTwoPtAdjustSkipEvent;
+    3 -> AlignVertifyHighAngleTwoPtAdjustTerminateEvent
+    4 -> AlignVertifyHighAngleTwoPtAdjustMoveToPointAEvent;
+    5 -> AlignVertifyHighAngleTwoPtAdjustHighAngleFinalCheckEvent;
+    6 -> AlignVertifyHighAngleTwoPtAdjustAlignRetryEvent;
+}
+
+AlignVertifyHighAngleTwoPtAdjustRetryEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyHighAngleTwoPtAdjustState;
+AlignVertifyHighAngleTwoPtAdjustSkipEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyHighAngleTwoPtAdjustTerminateEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyEnd;
+AlignVertifyHighAngleTwoPtAdjustMoveToPointAEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyMoveToHighPointState;
+AlignVertifyHighAngleTwoPtAdjustHighAngleFinalCheckEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyHighAngleFinalCheckState;
+AlignVertifyHighAngleTwoPtAdjustAlignRetryEvent -> AlignVertifyHighAngleTwoPtAdjustState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyHighAngleFinalCheckState(HighAngleFinalCheck)
+{
+    1 -> AlignVertifyHighAngleFinalCheckRetryEvent;
+    2 -> AlignVertifyHighAngleFinalCheckRefocusEvent;
+    3 -> AlignVertifyHighAngleFinalCheckNextEvent
+    4 -> AlignVertifyHighAngleFinalCheckTerminateEvent;
+    5 -> AlignVertifyHighAngleFinalCheckNextEvent;
+    6 -> AlignVertifyHighAngleFinalCheckAlignRetryEvent;
+}
+
+AlignVertifyHighAngleFinalCheckRetryEvent -> AlignVertifyHighAngleFinalCheckState to AlignVertifyMoveToHighPointState;
+AlignVertifyHighAngleFinalCheckRefocusEvent -> AlignVertifyHighAngleFinalCheckState to AlignVertifyReFocusState;
+AlignVertifyHighAngleFinalCheckTerminateEvent -> AlignVertifyHighAngleFinalCheckState to AlignVertifyEnd;
+AlignVertifyHighAngleFinalCheckNextEvent -> AlignVertifyHighAngleFinalCheckState to AlignVertifyStepConfirmInitialState;
+AlignVertifyHighAngleFinalCheckAlignRetryEvent -> AlignVertifyHighAngleFinalCheckState to AlignVertifyEdgePatternInitialState;
+
+
+//步进确认
+def AlignVertifyStepConfirmInitialState(StepConfirmInitial)
+{
+    1 -> AlignVertifyNextEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyStepConfirmInitialState to AlignVertifyMoveToStepConfirmPtState;
+
+def AlignVertifyMoveToStepConfirmPtState(MoveToStepConfirmPt)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyMoveToStepConfirmPtState to AlignVertifyStepConfirmInitialState;
+AlignVertifySkipEvent -> AlignVertifyMoveToStepConfirmPtState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyMoveToStepConfirmPtState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyMoveToStepConfirmPtState to AlignVertifyStepConfirmPatternState;
+AlignVertifyAlignRetryEvent -> AlignVertifyMoveToStepConfirmPtState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyStepConfirmPatternState(StepConfirmPattern)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent
+    4 -> AlignVertifyNextEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyStepConfirmPatternState to AlignVertifyStepConfirmInitialState;
+AlignVertifySkipEvent -> AlignVertifyStepConfirmPatternState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyStepConfirmPatternState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyStepConfirmPatternState to AlignVertifyStepConfirmApproachState;
+AlignVertifyAlignRetryEvent -> AlignVertifyStepConfirmPatternState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyStepConfirmApproachState(StepConfirmApproatch)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifySkipEvent;
+    3 -> AlignVertifyTerminateEvent
+    4 -> AlignVertifyMoveToPtBEvent;
+    5 -> AlignVertifyStepConfirmEvent;
+    6 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyStepConfirmPatternState;
+AlignVertifySkipEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyTerminateEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyEnd;
+AlignVertifyMoveToPtBEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyMoveToStepConfirmPtState;
+AlignVertifyStepConfirmEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyStepConfirmOffsetCheckState;
+AlignVertifyAlignRetryEvent -> AlignVertifyStepConfirmApproachState to AlignVertifyEdgePatternInitialState;
+
+def AlignVertifyStepConfirmOffsetCheckState(StepConfirmOffsetCheck)
+{
+    1 -> AlignVertifyRetryEvent;
+    2 -> AlignVertifyRefocusEvent;
+    3 -> AlignVertifySkipEvent;
+    4 -> AlignVertifyTerminateEvent;
+    5 -> AlignVertifyNextEvent;
+    6 -> AlignVertifyAngleDiffErrorEvent;
+    7 -> AlignVertifyAlignRetryEvent;
+}
+
+AlignVertifyRetryEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyMoveToStepConfirmPtState;
+AlignVertifyRefocusEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyReFocusState;
+AlignVertifyTerminateEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyEnd;
+AlignVertifyNextEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyHighAngleAdjustEndState;
+AlignVertifyAngleDiffErrorEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyMoveToStepConfirmPtState;
+AlignVertifyAlignRetryEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyEdgePatternInitialState;
+AlignVertifySkipEvent -> AlignVertifyStepConfirmOffsetCheckState to AlignVertifyHighAngleAdjustEndState;
+
+def AlignVertifyHighAngleAdjustEndState(HighAngleAdjustEnd)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyTerminateEvent;
+    3 -> AlignVertifyCuttingEvent;
+    4 -> AlignVertifyTerminateEvent;
+    5 -> AlignVertifyAlignRetryEvent;
+    6 -> AlignVertifyUnloadEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyHighAngleAdjustEndState to AlignVertifyHighAngleAdjustInitialState;
+AlignVertifyTerminateEvent -> AlignVertifyHighAngleAdjustEndState to AlignVertifyEnd;
+AlignVertifyCuttingEvent -> AlignVertifyHighAngleAdjustEndState to AlignVertifyCuttingMotionState;
+AlignVertifyAlignRetryEvent -> AlignVertifyHighAngleAdjustEndState to AlignVertifyEdgePatternInitialState;
+AlignVertifyUnloadEvent -> AlignVertifyHighAngleAdjustEndState to AlignVertifyUnloadResetSignalState;
+
+//切割流程
+def AlignVertifyCuttingMotionState(CuttingMotion)
+{
+   1 -> AlignVertifyNextEvent;
+   2 -> AlignVertifyExitEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyCuttingMotionState to AlignVertifyCuttingProcedureState;
+AlignVertifyExitEvent -> AlignVertifyCuttingMotionState to AlignVertifyEnd;
+
+//CH切割动作流程
+def AlignVertifyCuttingProcedureState(CuttingProcedure)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyExitEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyCuttingProcedureState to AlignVertifyUnloadResetSignalState;
+AlignVertifyExitEvent -> AlignVertifyCuttingProcedureState to AlignVertifyEnd;
+
+//下料流程
+def AlignVertifyUnloadResetSignalState(UnloadResetSignal)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyUnloadResetSignalState to AlignVertifyAskForUnloadWaferState;
+AlignVertifyRetryEvent -> AlignVertifyUnloadResetSignalState to AlignVertifyUnloadResetSignalState;
+AlignVertifyTerminateEvent -> AlignVertifyUnloadResetSignalState to AlignVertifyEnd;
+
+def AlignVertifyAskForUnloadWaferState(AskForUnloadWafer)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyAskForUnloadWaferState to AlignVertifyWaitUnloadFinishedState;
+AlignVertifyRetryEvent -> AlignVertifyAskForUnloadWaferState to AlignVertifyAskForUnloadWaferState;
+AlignVertifyTerminateEvent -> AlignVertifyAskForUnloadWaferState to AlignVertifyEnd;
+
+def AlignVertifyWaitUnloadFinishedState(WaitUnloadFinished)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyWaitUnloadFinishedState to AlignVertifyUnloadDoneResetSignalState;
+AlignVertifyRetryEvent -> AlignVertifyWaitUnloadFinishedState to AlignVertifyWaitUnloadFinishedState;
+AlignVertifyTerminateEvent -> AlignVertifyWaitUnloadFinishedState to AlignVertifyEnd;
+
+def AlignVertifyUnloadDoneResetSignalState(UnloadDoneResetSignal)
+{
+    1 -> AlignVertifyNextEvent;
+    2 -> AlignVertifyRetryEvent;
+    3 -> AlignVertifyTerminateEvent;
+}
+
+AlignVertifyNextEvent -> AlignVertifyUnloadDoneResetSignalState to AlignVertifyLoadResetSignalState;
+AlignVertifyRetryEvent -> AlignVertifyUnloadDoneResetSignalState to AlignVertifyUnloadDoneResetSignalState;
+AlignVertifyTerminateEvent -> AlignVertifyUnloadDoneResetSignalState to AlignVertifyEnd;
+
+//结束流程
+def AlignVertifyEnd(Exit)
+{
+    0 -> AlignVertifyEndEvent;
+}

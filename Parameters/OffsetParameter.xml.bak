@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OffsetParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <BladeToCameraOffsetX1>120.59762415159605</BladeToCameraOffsetX1>
+    <BladeToCameraOffsetY1>-0.18683895040842913</BladeToCameraOffsetY1>
+    <BladeToCameraOffsetY2>0.6271169755250936</BladeToCameraOffsetY2>
+  <BladeToCameraOffsetY2>0.6271169755250936</BladeToCameraOffsetY2>
+</OffsetParameter>

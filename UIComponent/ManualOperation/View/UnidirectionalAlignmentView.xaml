@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManualOperation.View.UnidirectionalAlignmentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManualOperation.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:controls="http://www.maxwell.com/controls"
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.ManualOperation.ViewModel" 
+             d:DataContext="{d:DesignInstance Type=viewmodel:UnidirectionalAlignmentViewModel}"
+             mc:Ignorable="d" d:DesignHeight="830" d:DesignWidth="1200" Unloaded="{s:Action UnidirectionalAlignmentView_Unloaded}">
+    <UserControl.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <!--顶部控制-->
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0">
+                <ContentControl s:View.Model="{Binding CameraVision}" VerticalAlignment="Top" Margin="0 55 0 0"/>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Row="1" Grid.Column="1" Content="当前相机"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" IsReadOnly="True" Text="{Binding CameraName, Mode=OneWay}" Width="120" Height="35" Margin="5 0 0 0" />
+
+                        <Label Grid.Row="3" Grid.Column="1" Content="通道"/>
+                        <TextBox Text="{Binding ProcessData.UIShowChannel}" Grid.Row="3" Grid.Column="3" Width="120" Height="35" Margin="5 0 0 0" IsReadOnly="True"/>
+
+                    </Grid>
+
+                </Grid>
+            </StackPanel>
+        </Border>
+
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Background="#fa0100" IconText="STOP" IconGeometry="{StaticResource STOPGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Command="{s:Action EnterAction}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="5" Style="{StaticResource RightButtonStyle}" Command="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Content="基准线缩小" TopLeftContent="F4" IconGeometry="{StaticResource UnidirectionalAlignmentViewF4Geometry}" Style="{StaticResource BottomButtonStyle}" PreviewMouseDown ="{s:Action BtnDecreaseCameraBaseLineStartMouseDown}" PreviewMouseUp="{s:Action BtnCameraBaseStopChange}" LostMouseCapture="{s:Action BtnCameraBaseStopChange}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Content="θ方向调准" TopLeftContent="F5" IconGeometry="{StaticResource UnidirectionalAlignmentViewF5Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnThetaAlignClick}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Content="光量" TopLeftContent="F7" IconGeometry="{StaticResource UnidirectionalAlignmentViewF7Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action LightAdjustmentCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Content="对焦" TopLeftContent="F8" IconGeometry="{StaticResource UnidirectionalAlignmentViewF8Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action FocusAdjustmentCmd}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Content="基准线扩大" TopLeftContent="F9" IconGeometry="{StaticResource UnidirectionalAlignmentViewF9Geometry}" Style="{StaticResource BottomButtonStyle}" PreviewMouseDown="{s:Action BtnIncreaseCameraBaseLineMouseDown}" PreviewMouseUp="{s:Action BtnCameraBaseStopChange}" LostMouseCapture="{s:Action BtnCameraBaseStopChange}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Content="倍率切换" TopLeftContent="F10" IconGeometry="{StaticResource UnidirectionalAlignmentViewF10Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnCameraChangeClick}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

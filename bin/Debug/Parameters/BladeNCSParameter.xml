@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<BladeNCSParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Z1RefSensorVoltage>5.0</Z1RefSensorVoltage>
+    <Z2RefSensorVoltage>5.0</Z2RefSensorVoltage>
+  </Item>
+</BladeNCSParameter>

@@ -1,0 +1,266 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.RecipeInfo2View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:mwControl="http://www.maxwell.com/controls"
+             xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:common="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <common:EnumToBool x:Key="enumToBool"/>
+        <mwControl:BoolInverterConverter x:Key="boolInverterConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="5"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Grid.Row="1" Header="Sub_CT" DataContext="{Binding Parameter}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="10"/>
+                            </Grid.RowDefinitions>
+
+                            <CheckBox Grid.Row="1" Grid.Column="3" Content="刀片磨刀" HorizontalAlignment="Left" IsChecked="{Binding BladeConditioning}"/>
+                            <RadioButton Grid.Row="1" Grid.Column="7" Content="跟随Z1" HorizontalAlignment="Left" GroupName="SubSharpenSetType" IsChecked="{Binding SetModel,Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:ParameterSetModel.FollowZ1}}"/>
+
+                            <CheckBox Grid.Row="3" Grid.Column="3" Content="磨刀前测高" HorizontalAlignment="Left" IsChecked="{Binding AutoSetupBefore}"/>
+                            <RadioButton Grid.Row="3" Grid.Column="7" Content="跟随Z2" HorizontalAlignment="Left" GroupName="SubSharpenSetType" IsChecked="{Binding SetModel,Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:ParameterSetModel.FollowZ2}}"/>
+
+                            <CheckBox Grid.Row="5" Grid.Column="3" Content="磨刀后测高" HorizontalAlignment="Left" IsChecked="{Binding AutoSetupAfter}"/>
+                            <RadioButton Grid.Row="5" Grid.Column="7" Content="独立设置" HorizontalAlignment="Left" GroupName="SubSharpenSetType" IsChecked="{Binding SetModel,Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:ParameterSetModel.Independent}}"/>
+
+                            <CheckBox Grid.Row="7" Grid.Column="3" Content="磨刀方向跟随" HorizontalAlignment="Left" IsChecked="{Binding IsDirFollowCutMode}"/>
+
+                            <CheckBox Grid.Row="7" Grid.Column="7" Content="多段磨刀" HorizontalAlignment="Left" IsChecked="{Binding IsMultiSegAutoDress}"/>
+
+                            <TextBlock Grid.Row="9" Grid.Column="3" Text="Z1" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="9" Grid.Column="7" Text="Z2" HorizontalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="11" Grid.Column="1" Text="主轴转速" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="11" Grid.Column="3" Value="{Binding Sub_CTSpindleRevZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding SDCParameter.EquipmentParameter.EquipmentInfoItem.SpinnerRevLimit}" Maximum="60000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="11" Grid.Column="5" Text="r/min" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="11" Grid.Column="7" Value="{Binding Sub_CTSpindleRevZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding SDCParameter.EquipmentParameter.EquipmentInfoItem.SpinnerRevLimit}" Maximum="60000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="11" Grid.Column="9" Text="r/min" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="13" Grid.Column="1" Text="磨刀间隔米数" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding Sub_CTLength_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="13" Grid.Column="5" Text="m" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="13" Grid.Column="7" Value="{Binding Sub_CTLength_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="13" Grid.Column="9" Text="m" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="15" Grid.Column="1" Text="磨刀间隔行数" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="15" Grid.Column="3" Value="{Binding Sub_CTLines_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="15" Grid.Column="5" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="15" Grid.Column="7" Value="{Binding Sub_CTLines_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="15" Grid.Column="9" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="17" Grid.Column="1" Text="磨刀间隔频率" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="17" Grid.Column="3" Value="{Binding Sub_CTPieces_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="17" Grid.Column="5" Text="片" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="17" Grid.Column="7" Value="{Binding Sub_CTPieces_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="17" Grid.Column="9" Text="片" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="19" Grid.Column="1" Text="步进" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="19" Grid.Column="3" Value="{Binding Sub_CTPitch_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="75" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="19" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="19" Grid.Column="7" Value="{Binding Sub_CTPitch_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="75" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="19" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="21" Grid.Column="1" Text="磨刀刀高" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="21" Grid.Column="3" Value="{Binding Sub_CTBladeHigh_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMin}" Maximum="{Binding SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMax}" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="21" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="21" Grid.Column="7" Value="{Binding Sub_CTBladeHigh_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMin}" Maximum="{Binding SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMax}" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="21" Grid.Column="9" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="23" Grid.Column="1" Text="换刀磨刀刀数" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="23" Grid.Column="3" Value="{Binding Sub_CTLinesBladeChange_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="23" Grid.Column="5" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="23" Grid.Column="7" Value="{Binding Sub_CTLinesBladeChange_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="23" Grid.Column="9" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="25" Grid.Column="1" Text="切割中磨刀刀数" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="25" Grid.Column="3" Value="{Binding Sub_CTLinesCutting_Z1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="25" Grid.Column="5" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="25" Grid.Column="7" Value="{Binding Sub_CTLinesCutting_Z2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="25" Grid.Column="9" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="27" Grid.Column="1" Text="切割中磨刀速度" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="27" Grid.Column="3" Value="{Binding Z1SubTCSharpenSpeed,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.1" Maximum="1000" IsEnabled="{Binding Z1IsEnable}"/>
+                            <TextBlock Grid.Row="27" Grid.Column="5" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="27" Grid.Column="7" Value="{Binding Z2SubTCSharpenSpeed,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.1" Maximum="1000" IsEnabled="{Binding Z2IsEnable}"/>
+                            <TextBlock Grid.Row="27" Grid.Column="9" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                        </Grid>
+                    </GroupBox>
+
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Content="刀片匹配启用" HorizontalAlignment="Left" IsChecked="{Binding Parameter.BladeMatchingEnabled}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="刀片型号Z1" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Row="3" Grid.Column="3" Width="240" ItemsSource="{Binding SDCParameter.BladeDataBaseParameter.Item.BladeDataItems}" DisplayMemberPath="Model" SelectedValue="{Binding Parameter.BladeSelectedNameZ1}" SelectedValuePath="Model"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片型号Z2" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Row="5" Grid.Column="3" Width="240" ItemsSource="{Binding SDCParameter.BladeDataBaseParameter.Item.BladeDataItems}" DisplayMemberPath="Model" SelectedValue="{Binding Parameter.BladeSelectedNameZ2}" SelectedValuePath="Model"/>
+
+                    </Grid>
+
+                </Grid>
+
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="多段磨刀" TopLeftContent="F2" IconGeometry="{StaticResource RecipeInfoViewF5Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action JumpMuliSegAutoDressView}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <!--右侧控制栏-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconGeometry="{StaticResource ENTERGeometry}" IconText="ENTER" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconGeometry="{StaticResource EXITGeometry}" IconText="EXIT"/>
+        </Grid>
+
+
+    </Grid>
+</UserControl>

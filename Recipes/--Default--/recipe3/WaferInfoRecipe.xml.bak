@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<WaferInfoRecipe xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WaferName>wafer1</WaferName>
+  <WaferType>Notch</WaferType>
+  <FlatDistance>70</FlatDistance>
+  <WaferSize>Inch_6</WaferSize>
+  <Diameter>300</Diameter>
+  <StepCH1>4.025</StepCH1>
+  <StepCH2>3.98</StepCH2>
+  <WaferThickness>0.791</WaferThickness>
+  <TotalThickness>0.866</TotalThickness>
+  <FilmThickness>0.075</FilmThickness>
+  <ChannelNum>2</ChannelNum>
+  <AngleCH1>0</AngleCH1>
+  <AngleCH2>90</AngleCH2>
+  <AngleDifference>90</AngleDifference>
+  <FlatPosition>OnRight</FlatPosition>
+  <IsMPWFuncUsed>false</IsMPWFuncUsed>
+  <IsMultiCHFuncUsed>false</IsMultiCHFuncUsed>
+  <ChannelInfoItemList>
+    <ChannelInfoItem>
+      <WaferChannel>CH1</WaferChannel>
+      <Angle>0</Angle>
+      <Step>8.2798130476751712</Step>
+      <AngleOffset>0.52310001850128174</AngleOffset>
+    </ChannelInfoItem>
+    <ChannelInfoItem>
+      <WaferChannel>CH2</WaferChannel>
+      <Angle>90</Angle>
+      <Step>8.3799894177952385</Step>
+      <AngleOffset>0.52300262451171875</AngleOffset>
+    </ChannelInfoItem>
+  </ChannelInfoItemList>
+</WaferInfoRecipe>

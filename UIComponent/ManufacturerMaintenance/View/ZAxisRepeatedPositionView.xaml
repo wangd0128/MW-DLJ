@@ -1,0 +1,197 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManufacturerMaintenance.View.ZAxisRepeatedPositionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManufacturerMaintenance.View"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="MainAxisEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:MainAxis"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid IsEnabled="{Binding RepeatLocationParam.IsEnabled}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="动作轴" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding Source={StaticResource MainAxisEnum}}" SelectedItem="{Binding RepeatLocationParam.MainAxis,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="下降行程" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="3" Minimum="-10" Maximum="100" Value="{Binding RepeatLocationParam.DropDistance,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="测量次数" Style="{StaticResource TextBlockStyle}"/>
+                    <s:IntNumberBox Grid.Row="5" Grid.Column="3" Minimum="0" Maximum="100" Value="{Binding RepeatLocationParam.MeasureTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="5" Text="次" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="等待时间" Style="{StaticResource TextBlockStyle}"/>
+                    <s:IntNumberBox Grid.Row="7" Grid.Column="3" Minimum="0" Maximum="1000" Value="{Binding RepeatLocationParam.WaitTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="s" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="9" Grid.Column="1" Text="当前次数" Style="{StaticResource TextBlockStyle}"/>
+                    <s:IntNumberBox Grid.Row="9" Grid.Column="3" Minimum="0" Maximum="100" Value="{Binding RepeatLocationParam.CurrentTime,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" IsEnabled="False"/>
+                    <TextBlock Grid.Row="9" Grid.Column="5" Text="次" Style="{StaticResource TextBlockStyle}"/>
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid IsEnabled="{Binding RepeatLocationParam.IsEnabled}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" Content="气缸示教" TopLeftContent="F2" Click="{s:Action CylinderTeachingCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" Content="Z1 Up" TopLeftContent="F3" IconGeometry="{StaticResource EndFaceRepairListF3Geometry}" IsNeedRedMark="True"
+                              PreviewMouseDown="Z1_JogN_PreviewMouseDown" 
+                              PreviewMouseUp="Z1_JogN_PreviewMouseUp" 
+                              LostMouseCapture="Z1_JogN_LostMouseCapture" 
+                              PreviewTouchDown="Z1_JogN_PreviewTouchDown" 
+                              PreviewTouchUp="Z1_JogN_PreviewTouchUp" 
+                              LostTouchCapture="Z1_JogN_LostTouchCapture"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" Content="Z2 Up" TopLeftContent="F5" IconGeometry="{StaticResource EndFaceRepairListF3Geometry}" IsNeedRedMark="True"
+                              PreviewMouseDown="Z2_JogN_PreviewMouseDown" 
+                              PreviewMouseUp="Z2_JogN_PreviewMouseUp" 
+                              LostMouseCapture="Z2_JogN_LostMouseCapture" 
+                              PreviewTouchDown="Z2_JogN_PreviewTouchDown" 
+                              PreviewTouchUp="Z2_JogN_PreviewTouchUp" 
+                              LostTouchCapture="Z2_JogN_LostTouchCapture"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" Content="Z1 Down" TopLeftContent="F8" IsNeedRedMark="True"
+                              PreviewMouseDown="Z1_JogP_PreviewMouseDown" 
+                              PreviewMouseUp="Z1_JogP_PreviewMouseUp" 
+                              LostMouseCapture="Z1_JogP_LostMouseCapture" 
+                              PreviewTouchDown="Z1_JogP_PreviewTouchDown" 
+                              PreviewTouchUp="Z1_JogP_PreviewTouchUp" 
+                              LostTouchCapture="Z1_JogP_LostTouchCapture">
+                    <s:IconButton.IconGeometry>
+                        <GeometryGroup>
+                            <PathGeometry Figures="M928.88,703.989l-10,13.666h5.331v4.1h9.33v-4.1h5.331Zm-4.665,23.886h9.33v-4.1h-9.33v4.1Zm0,6.121h9.33v-4.1h-9.33V734Z">
+                                <PathGeometry.Transform>
+                                    <RotateTransform Angle="180"/>
+                                </PathGeometry.Transform>
+                            </PathGeometry>
+                        </GeometryGroup>
+                    </s:IconButton.IconGeometry>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" Content="Z2 Down" TopLeftContent="F10" IsNeedRedMark="True"
+                              PreviewMouseDown="Z2_JogP_PreviewMouseDown" 
+                              PreviewMouseUp="Z2_JogP_PreviewMouseUp" 
+                              LostMouseCapture="Z2_JogP_LostMouseCapture" 
+                              PreviewTouchDown="Z2_JogP_PreviewTouchDown" 
+                              PreviewTouchUp="Z2_JogP_PreviewTouchUp" 
+                              LostTouchCapture="Z2_JogP_LostTouchCapture">
+                    <s:IconButton.IconGeometry>
+                        <GeometryGroup>
+                            <PathGeometry Figures="M928.88,703.989l-10,13.666h5.331v4.1h9.33v-4.1h5.331Zm-4.665,23.886h9.33v-4.1h-9.33v4.1Zm0,6.121h9.33v-4.1h-9.33V734Z">
+                                <PathGeometry.Transform>
+                                    <RotateTransform Angle="180"/>
+                                </PathGeometry.Transform>
+                            </PathGeometry>
+                        </GeometryGroup>
+                    </s:IconButton.IconGeometry>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition />
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnStartCmd}" Background="#42de23" IconText="START" IconGeometry="{StaticResource STARTGeometry}" IsEnabled="{Binding RepeatLocationParam.IsEnabled}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnStopCmd}" Background="#fa0100" IconText="STOP" IconGeometry="{StaticResource STOPGeometry}" IsEnabled="{Binding IsStart,Mode=TwoWay}"/>
+            <s:IconButton Grid.Row="5" Style="{StaticResource GrayIconButtonStyle}" Click="{s:Action ToAxisOperation}" Content="轴操作" IsEnabled="{Binding RepeatLocationParam.IsEnabled}"/>
+            <s:IconButton Grid.Row="7" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}" IsEnabled="{Binding RepeatLocationParam.IsEnabled}"/>
+            <s:IconButton Grid.Row="9" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}" IsEnabled="{Binding RepeatLocationParam.IsEnabled}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

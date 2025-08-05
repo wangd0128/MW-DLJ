@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BladeBBDParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <Z1Sensitivity>37.13</Z1Sensitivity>
+    <Z1AmountOfWearAll>85</Z1AmountOfWearAll>
+    <Z1AmountOfWearPart>70</Z1AmountOfWearPart>
+    <Z1SprinklerOpen>false</Z1SprinklerOpen>
+    <Z1SprinklerClose>false</Z1SprinklerClose>
+    <Z2Sensitivity>34.22</Z2Sensitivity>
+    <Z2AmountOfWearAll>85</Z2AmountOfWearAll>
+    <Z2AmountOfWearPart>70</Z2AmountOfWearPart>
+    <Z2SprinklerOpen>false</Z2SprinklerOpen>
+    <Z2SprinklerClose>false</Z2SprinklerClose>
+  </Item>
+</BladeBBDParameter>

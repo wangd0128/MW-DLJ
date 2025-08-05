@@ -1,0 +1,251 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManualOperation.View.SemiAutoCuttingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManualOperation.View"
+             xmlns:con="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+               xmlns:attach ="clr-namespace:MaxwellFramework.Core.Attach;assembly=MaxwellFramework.Core"
+             xmlns:s="http://www.maxwell-gp.com/"
+              xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:controls="http://www.maxwell.com/controls"
+             mc:Ignorable="d" Unloaded="{s:Action ViewUnloaded}">
+    <UserControl.Resources>
+        <uiHelper:EnumToBoolInveter x:Key="enumToBoolInverter"/>
+        <con:PreCutStateConverter x:Key="preCutStateConverter"/>
+        <con:CutDirectionToStringConverter x:Key="cutDirectionToStringConverter"/>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <!--顶部控制-->
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0">
+
+                <s:PopupEx IsOpen="{Binding PopupExIsOpen}" PlacementTarget="{Binding ElementName=PlaceTarget}" PopupAnimation="None"  HorizontalOffset="210" VerticalOffset="300" AllowsTransparency="True" Placement="Top">
+                    <ContentControl s:View.Model="{Binding CuttingLine}" Height="300" Width="350"/>
+                </s:PopupEx>
+                <s:PopupEx IsOpen="{Binding PopupExButtonIsOpen}" PlacementTarget="{Binding ElementName=PlaceTarget}" PopupAnimation="None"  HorizontalOffset="480" VerticalOffset="40" AllowsTransparency="True" Placement="Top">
+                    <ContentControl s:View.Model="{Binding CuttingLineOpenButton}"/>
+                </s:PopupEx>
+
+                <ContentControl x:Name="PlaceTarget" s:View.Model="{Binding CameraVision}" VerticalAlignment="Top" Margin="0 55 0 0"/>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="通道"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" Height="35" IsReadOnly="True" Text="{Binding ProcessData.UIShowChannel, Mode=OneWay}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="100"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="刀片高度"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Z1"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="3" IsReadOnly="True"  Height="35" VerticalAlignment="Center" HorizontalAlignment="Right" Value="{Binding Z1CuttingHeight, Mode=OneWay}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="5" Text="mm"/>
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="Z2"/>
+                        <s:NumberBox Grid.Row="7" Grid.Column="3" Height="35" IsReadOnly="True" Value="{Binding Z2CuttingHeight, Mode=OneWay}"  />
+                        <TextBlock Grid.Row="7" Grid.Column="5" Text="mm"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="7" Text="刀片高度校正"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="7" Value="{Binding Z1HeightOffset, Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="-0.1" Maximum="0.1"  IsEnabled="{Binding CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}" />
+                        <TextBlock Grid.Row="5" Grid.Column="9" Text="mm"/>
+                        <s:NumberBox Grid.Row="7" Grid.Column="7" Value="{Binding Z2HeightOffset, Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="-0.1" Maximum="0.1" IsShowRange="False">
+                            <s:NumberBox.Style>
+                                <Style TargetType="s:NumberBox" BasedOn="{StaticResource NumberBoxBaseStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CutMethod, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Dual}}" Value="False">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CutMethod, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z1}}" Value="False">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </s:NumberBox.Style>
+                        </s:NumberBox>
+                        <TextBlock Grid.Row="7" Grid.Column="9" Text="mm"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Text="进刀速度"/>
+                        <s:NumberBox Grid.Row="11" Grid.Column="3" Height="35" IsReadOnly="True" Value="{Binding CuttingSpeed, Mode=OneWay}"/>
+                        <TextBlock Grid.Row="11" Grid.Column="5" Text="mm/s"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="7" Text="进刀速度更新"/>
+                        <s:NumberBox Grid.Row="11" Grid.Column="7"  Value="{Binding CutSpeedOffset, Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.1" Maximum="600" />
+                        <TextBlock Grid.Row="11" Grid.Column="9" Text="mm/s"/>
+
+                        <TextBlock Grid.Row="13" Grid.Column="1" Grid.ColumnSpan="3" Text="切割方向"/>
+                        <TextBox Grid.Row="15" Grid.Column="3" IsReadOnly="True" Text="{Binding Direction, Mode=OneWay,Converter={StaticResource cutDirectionToStringConverter}}"/>
+
+                        <TextBlock Grid.Row="13" Grid.Column="7" Text="偏移量"/>
+                        <s:NumberBox Grid.Row="15" Grid.Column="7" Minimum="0" Maximum="{Binding ODiameter}" Value="{Binding YOffset, Mode=OneWayToSource,UpdateSourceTrigger=LostFocus}" />
+                        <TextBlock Grid.Row="15" Grid.Column="9" Text="mm"/>
+
+                        <TextBlock Grid.Row="17" Grid.Column="1" Grid.ColumnSpan="3" Text="切割条数"/>
+                        <s:IntNumberBox Grid.Row="19" Grid.Column="3" Minimum="0" Maximum="999" Value="{Binding LineNub, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Row="19" Grid.Column="5" Text="lines"/>
+                    </Grid>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnStartManualCutClick}" Background="#42de23" IconText="START" IconGeometry="{StaticResource STARTGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Visibility="Hidden" IconText="Y1&#13;Resume Cut">
+                <s:IconButton.Content>
+                    <Grid Width="140">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="5"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="1" Width="30" Height="30" BorderThickness="2" BorderBrush="#fff" Background="#42de23">
+                            <Path Data="{StaticResource STARTGeometry}" Fill="#fff" Stroke="Black" Stretch="Fill" Width="20" Height="20"/>
+                        </Border>
+                    </Grid>
+                </s:IconButton.Content>
+            </s:IconButton>
+            <s:IconButton Grid.Row="5" Style="{StaticResource RightButtonStyle}" Visibility="Hidden" IconText="Y2&#13;Resume Cut">
+                <s:IconButton.Content>
+                    <Grid Width="140">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="5"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="1" Width="30" Height="30" BorderThickness="2" BorderBrush="#fff" Background="#42de23">
+                            <Path Data="{StaticResource STARTGeometry}" Fill="#fff" Stroke="Black" Stretch="Fill" Width="20" Height="20"/>
+                        </Border>
+                    </Grid>
+                </s:IconButton.Content>
+            </s:IconButton>
+            <s:IconButton Grid.Row="7" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBackClick}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" x:Name="btnRearOffset"  Content="偏移后方" TopLeftContent="F1" IconGeometry="{StaticResource SemiAutoCuttingViewF1Geometry}" Click="{s:Action BtnRearOffsetClick}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" x:Name="btnHeightAlign" Content="刀片高度校正" TopLeftContent="F2" IconGeometry="{StaticResource SemiAutoCuttingViewF2Geometry}" Click="{s:Action BtnHeightAlignClick}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True" />
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" x:Name="btnManualAlign" Content="手动对准" TopLeftContent="F4" IconGeometry="{StaticResource SemiAutoCuttingViewF4Geometry}" Click="{s:Action BtnManualAlignClick}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" x:Name="btnRearCut" Content="向后切" Click="{s:Action BtnRearCutClick}" IconGeometry="{StaticResource SemiAutoCuttingViewF5Geometry}" TopLeftContent="F5" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" x:Name="btnFrontOffset" Content="偏移前方" TopLeftContent="F6" IconGeometry="{StaticResource SemiAutoCuttingViewF6Geometry}" Click="{s:Action BtnFrontOffsetClick}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" x:Name="btnSpeedOffset" Content="进刀速度更新" TopLeftContent="F7" IconGeometry="{StaticResource SemiAutoCuttingViewF7Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action BtnSpeedAlignClick}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" x:Name="btnCutParameter" Content="切割参数" Click="{s:Action BtnCutParameterClick}" TopLeftContent="F8" IconGeometry="{StaticResource SemiAutoCuttingViewF8Geometry}" 
+                              Style="{StaticResource BottomButtonStyle}"  attach:UserRightAttach.Id ="ShowRecipeRightId" attach:UserRightAttach.FullId ="ShowRecipeRightId"  />
+                <s:IconButton Grid.Row="3" Grid.Column="7" x:Name="btnPreCut" Click="{s:Action BtnPreCut}" TopLeftContent="F9" IsNeedRedMark="True">
+                    <s:IconButton.Style>
+                        <Style TargetType="s:IconButton" BasedOn="{StaticResource BottomButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PreCutStateData.IsRunning}" Value="False">
+                                    <Setter Property="Content" Value="预切割 ON"/>
+                                    <Setter Property="IconGeometry" Value="{StaticResource AutoCutStandByViewF9Geometry}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding PreCutStateData.IsRunning}" Value="True">
+                                    <Setter Property="Content" Value="预切割 OFF"/>
+                                    <Setter Property="IconGeometry" Value="{StaticResource BladeInfoViewF4Geometry}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </s:IconButton.Style>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="9" x:Name="btnFrontCut" Content="向前切" Click="{s:Action BtnFrontCutClick}" TopLeftContent="F10" IconGeometry="{StaticResource SemiAutoCuttingViewF10Geometry}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SDCSizeChangeParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <CurrentFrame>
+      <FrameName>8inch-25</FrameName>
+      <Floor>25</Floor>
+      <ProdectFloorDistance>6.35</ProdectFloorDistance>
+      <ProdectFirstFloorLoadLocation>24.019</ProdectFirstFloorLoadLocation>
+      <ProdectFirstFloorCheckLocation>1.15</ProdectFirstFloorCheckLocation>
+      <WaferSize>Inch_12</WaferSize>
+    </CurrentFrame>
+    <CurrentSize>Inch_12</CurrentSize>
+    <CurrentFrameName>8inch-25</CurrentFrameName>
+    <FrameSelectedIndex>-1</FrameSelectedIndex>
+  </Item>
+</SDCSizeChangeParameter>

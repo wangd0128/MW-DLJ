@@ -1,0 +1,475 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.RecipeInfoUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:enums="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:mw="http://www.maxwell.com/controls"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:recipe="clr-namespace:MXSDC2023.Models.Parameter.Recipe" 
+             d:DataContext="{d:DesignInstance Type=recipe:RecipeInfoItem}"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <common:EnumToBool x:Key="enumToBool"/>
+        <common:EnumToBoolInveter x:Key="enumToBoolInverter"/>
+        <mw:BoolInverterConverter x:Key="boolInverterConverter"/>
+        <local:DecimalToStringConverter x:Key="DecimalToStringConverter"/>
+        <s:BoolToVisibilityConverter x:Key="BoolConverter" />
+        <uiHelper:EnumDescriptionConverter x:Key="EnumConverter"/>
+        <s:BoolToVisibilityConverter x:Key="BoolConverterBack" TrueVisibility="Hidden" FalseVisibility="Visible" />
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}" >
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="100"/>
+        </Style>
+        <ObjectDataProvider x:Key="CHOrderEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CHOrder"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="CutModeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CutMode"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="CutMethodEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:CutMethod"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="AutoSetupTimingEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:AutoSetupTiming"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="WaferShapeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:WaferShape"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="WaferSizeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enums:EWaferSize"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="0"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="0"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Text="切割参数No." Style="{StaticResource TextBlockStyle}"/>
+            <TextBox Grid.Column="3" IsReadOnly="True" Text="{Binding RecipePath, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Grid.Column="5" Text="/" FontSize="18" Margin="5,0,5,0" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+            <TextBox Grid.Column="7" IsReadOnly="True" Width="500" Text="{Binding RecipePPID}" />
+        </Grid>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="ID" Margin="0,0,10,0" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBox Width="450" Text="{Binding RecipeName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="50"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal">
+                        <TextBlock Text="主轴转速" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Text="Z1" Margin="10,0" Style="{StaticResource TextBlockStyle}"/>
+                        <s:IntNumberBox Value="{Binding SpindleRevZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding DataContext.SDCParameter.BladeSetupParameter.SetupParameter.SpinnerRevLimit,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" Maximum="60000"/>
+                        <TextBlock Text="r/min" Margin="5,0,20,0" Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Text="Z2" Margin="10,0" Style="{StaticResource TextBlockStyle}"/>
+                        <s:IntNumberBox Value="{Binding SpindleRevZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="{Binding DataContext.SDCParameter.BladeSetupParameter.SetupParameter.SpinnerRevLimit,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" Maximum="60000"/>
+                        <TextBlock Text="r/min" Margin="5,0,0,0" Style="{StaticResource TextBlockStyle}"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="5"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="1" Text="切割模式" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Row="3" Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Source={StaticResource CutModeEnum}}" SelectedValue="{Binding CutMode,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="切割方法" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Width="200" SelectionChanged="{s:Action CutMethodSelectionChanged}" ItemsSource="{Binding Source={StaticResource CutMethodEnum}}" SelectedValue="{Binding CutMethod,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsSubIndexAndNormalDisEnable}"/>
+
+                    </Grid>
+
+                    <GroupBox Grid.Row="7" Header="加工物形状及尺寸(ROUND=圆形, RECTANGLE=方形)">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                            </Grid.RowDefinitions>
+
+                            <ComboBox Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="5" Width="150" HorizontalAlignment="Left" ItemsSource="{Binding Source={StaticResource WaferShapeEnum}}" SelectedValue="{Binding WaferShape,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                            <ComboBox Grid.Row="3" Grid.Column="5" Grid.ColumnSpan="5" Width="150" HorizontalAlignment="Left" ItemsSource="{Binding Source={StaticResource WaferSizeEnum}}" SelectedValue="{Binding OWaferSize,Mode=TwoWay,UpdateSourceTrigger=LostFocus}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="圆形" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="3" Grid.Column="11" Value="{Binding ODiameter,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="{Binding ODiameterRange}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="方形" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="3" Text="CH1" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding SquareCH1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="310"/>
+                            <TextBlock Grid.Row="5" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="9" Text="CH2" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="5" Grid.Column="11" Value="{Binding SquareCH2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="310"/>
+                            <TextBlock Grid.Row="5" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+
+                        </Grid>
+                    </GroupBox>
+
+                    <Grid Grid.Row="9">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="10"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="厚度" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+
+                            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="加工物" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Value="{Binding WorkThickness,Mode=TwoWay}" Minimum="0" Maximum="12" Margin="10,0,5,0"/>
+                                <TextBlock Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="3" Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="膜厚" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Value="{Binding TapeThickness,Mode=TwoWay}" 
+                                             Minimum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.TapeThicknessMin,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" 
+                                             Maximum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.TapeThicknessMax,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" Margin="10,0,5,0"/>
+                                <TextBlock Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <Grid Grid.Row="11">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="0"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <CheckBox Grid.Row="1" Grid.Column="3" Width="auto" Content="通用清洗参数" HorizontalAlignment="Center" IsChecked="{Binding IsGeneralCutWash}"/>
+                        <CheckBox Grid.Row="1" Grid.Column="5" Width="auto" Content="通用切割水参数" HorizontalAlignment="Center" IsChecked="{Binding IsGeneralCutWater,Mode=TwoWay}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="CH切割顺序" Style="{StaticResource TextBlockStyle}" Margin="0,0,10,0"/>
+                        <ComboBox Grid.Row="3" Grid.Column="3" Width="140" ItemsSource="{Binding Source={StaticResource CHOrderEnum}}" SelectedValue="{Binding CHOrder}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <CheckBox IsChecked="{Binding IsEdgeEnable}" Grid.Row="3" Grid.Column="5" Content="Edge启用" Visibility="{Binding IsEdgeEnableVisible,Converter={StaticResource BoolConverter} }" />
+                    </Grid>
+                </Grid>
+
+            </Grid>
+
+            <Grid Grid.Column="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="5"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="5"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片高度" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                    <Grid Grid.Row="1" Grid.Column="5" IsEnabled="{Binding CutMode , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMode.Sub_Index}}">
+                        <s:NumberBox Grid.Row="1" Grid.Column="5" Value="{Binding DownLengthZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" 
+                                 Minimum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMin,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" 
+                                 Maximum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMax,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}"
+                                 IsEnabled="{Binding CutMethod , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z2}}"/>
+                    </Grid>
+
+                    <TextBlock Grid.Row="1" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="9" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                    <Grid Grid.Row="1" Grid.Column="11" IsEnabled="{Binding CutMode , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMode.Sub_Index}}">
+                        <s:NumberBox Grid.Row="1" Grid.Column="11" Value="{Binding DownLengthZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" IsShowRange="False"
+                                 Minimum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMin,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}" 
+                                 Maximum="{Binding DataContext.SDCParameter.ParamThresholdSettingParam.Item.BladeHeightMax,RelativeSource={RelativeSource AncestorType=local:RecipeInfoUC}}">
+                            <s:NumberBox.Style>
+                                <Style TargetType="s:NumberBox" BasedOn="{StaticResource NumberBoxBaseStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CutMethod, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Dual}}" Value="False">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CutMethod, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMethod.Z1}}" Value="False">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </s:NumberBox.Style>
+                        </s:NumberBox>
+                    </Grid>
+
+                    <TextBlock Grid.Row="1" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="进刀速度" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="3" Grid.Column="5" Value="{Binding CutSpeed,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0.1" Maximum="600" DecimalPlaces="1"
+                                  IsEnabled="{Binding CutMode , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMode.Sub_Index}}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="7" Text="mm/s" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="步进" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="3" Text="CH1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="5" Grid.Column="5" LostFocus="Ch1IndexShow_LostFocus" Value="{Binding Ch1IndexShow,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="4" Minimum="0.1" Maximum="{Binding ODiameterRange}"
+                                  IsEnabled="{Binding CutMode , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMode.Sub_Index}}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="7" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="9" Text="CH2" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="5" Grid.Column="11" LostFocus="Ch2IndexShow_LostFocus" Value="{Binding Ch2IndexShow,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" DecimalPlaces="4" Minimum="0.1"  Maximum="{Binding ODiameterRange}"
+                                  IsEnabled="{Binding CutMode , Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:CutMode.Sub_Index}}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+
+
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="Z轴自动降刀" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="切割米数" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="9" Grid.Column="3" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="9" Grid.Column="5" Value="{Binding AutoDropInterval_LengthZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="999"/>
+                    <TextBlock Grid.Row="9" Grid.Column="7" Text="m" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="11" Grid.Column="3" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="11" Grid.Column="5" Value="{Binding AutoDropInterval_LengthZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="999"/>
+                    <TextBlock Grid.Row="11" Grid.Column="7" Text="m" Style="{StaticResource TextBlockStyle}"/>
+                    
+                    <TextBlock Grid.Row="7" Grid.Column="11" Text="下降量" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="9" Grid.Column="9" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="9" Grid.Column="11" Value="{Binding AutoDrop_StepZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"  DecimalPlaces="4" Minimum="0" Maximum="0.1"/>
+                    <TextBlock Grid.Row="9" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Grid.Row="11" Grid.Column="9" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                    <s:NumberBox Grid.Row="11" Grid.Column="11" Value="{Binding AutoDrop_StepZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"  DecimalPlaces="4" Minimum="0" Maximum="0.1"/>
+                    <TextBlock Grid.Row="11" Grid.Column="13" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+
+                    <TextBlock Grid.Row="13" Grid.Column="1" Text="预切参数" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBlock Text="No." Grid.Row="13" Grid.Column="3" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox Grid.Row="13" Grid.Column="5" Grid.ColumnSpan="3" Width="120" ItemsSource="{Binding SDCParameter.PreCutParameter.PreCutParamList}" DisplayMemberPath="Id" SelectedValue="{Binding PreCutParam}" SelectedValuePath="Id"/>
+
+
+
+
+                    <GroupBox Grid.Row="15" Grid.Column="1" Grid.ColumnSpan="13" Header="自动测高">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="15"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="15"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="5"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="测高时机" Style="{StaticResource TextBlockStyle}"/>
+                            <ComboBox Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="7" Width="200" ItemsSource="{Binding Source={StaticResource AutoSetupTimingEnum}}" SelectedValue="{Binding AutoSetupTiming}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="间隔(米数)" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="3" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="5" Grid.Column="5" Value="{Binding AutoSetupInterval_LengthZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ2}}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="7" Text="m" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="9" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox Grid.Row="5" Grid.Column="11" Value="{Binding AutoSetupInterval_LengthZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="1000" IsEnabled="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ1}}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="13" Text="m" HorizontalAlignment="Left" Style="{StaticResource TextBlockStyle}"/>
+
+                            <TextBlock Grid.Row="7" Grid.Column="1" Text="间隔(行数)" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBlock Grid.Row="9" Grid.Column="3" Text="Z1" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="9" Grid.Column="5" Value="{Binding AutoSetupInterval_LinesZ1,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ2}}"/>
+                            <TextBlock Grid.Row="9" Grid.Column="7" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+                            <TextBlock Grid.Row="9" Grid.Column="9" Text="Z2" Style="{StaticResource TextBlockStyle}"/>
+                            <s:IntNumberBox Grid.Row="9" Grid.Column="11" Value="{Binding AutoSetupInterval_LinesZ2,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10000" IsEnabled="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBoolInverter},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ1}}"/>
+                            <TextBlock Grid.Row="9" Grid.Column="13" Text="lines" Style="{StaticResource TextBlockStyle}"/>
+
+                            <RadioButton Grid.Row="11" Grid.Column="3" Grid.ColumnSpan="5" Content="与Z2同时" HorizontalAlignment="Left" IsChecked="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ2}}"/>
+                            <RadioButton Grid.Row="11" Grid.Column="9" Grid.ColumnSpan="5" Content="与Z1同时" HorizontalAlignment="Left" IsChecked="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:AutoSetupSimultaneously.SimultaneouslyWithZ1}}"/>
+                            <RadioButton Grid.Row="13" Grid.Column="3" Grid.ColumnSpan="5" Content="不同时" HorizontalAlignment="Left" IsChecked="{Binding AutoSetupSimultaneously, Converter={StaticResource enumToBool},ConverterParameter={x:Static enums:AutoSetupSimultaneously.DifferentTimes}}"/>
+
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+            </Grid>
+        </Grid>
+
+    </Grid>
+</UserControl>

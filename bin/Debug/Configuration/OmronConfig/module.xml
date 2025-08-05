@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<objects xmlns:db="http://www.springframework.net/database" xmlns="http://www.springframework.net">
+  <object id="PLC1Module" type="MaxWell.OrmonPLCModule.PLCModule,MaxWell.OrmonPLCModule" init-method="Init">
+    <property name="Name" value="PLC1Module" />
+    <property name="ConfigFileName" value="Configuration\OmronConfig\config_plc.xml" />
+    <property name="FormatFileName">
+      <list element-type="string">
+        <value>Configuration\OmronConfig\欧姆龙PLC_Tag_Map_SDC_Mod20230530.xlsx</value>
+      </list>
+    </property>
+    <property name="MessageServer" ref="MessageServer" />
+    <property name="QueueServer" ref="QueueServer" />
+    <property name="State" value="5" />
+  </object>
+</objects>

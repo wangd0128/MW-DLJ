@@ -1,0 +1,542 @@
+//开始
+def Start(StartImpl)
+{
+   1 -> OnlyCutEvent;
+   2 -> StartExitEvent;
+   3 -> LowAngleAdjustInitialEvent;
+   4 -> StartEdgePatternInitialEvent;
+   5 -> AutoEvent;
+}
+
+OnlyCutEvent -> Start to CuttingMotionState;
+StartExitEvent -> Start to End;
+LowAngleAdjustInitialEvent -> Start to LowAngleAdjustInitialState;
+StartEdgePatternInitialEvent -> Start to EdgePatternInitialState;
+AutoEvent -> Start to LoadResetSignalState;
+
+//上料流程
+def LoadResetSignalState(LoadResetSignal)
+{
+    1 -> LoadResetSignalNextEvent;
+    2 -> LoadResetSignalRetryEvent;
+    3 -> LoadResetSignalTerminateEvent;
+}
+
+LoadResetSignalNextEvent -> LoadResetSignalState to LoadAskForWaferState;
+LoadResetSignalRetryEvent -> LoadResetSignalState to LoadResetSignalState;
+LoadResetSignalTerminateEvent -> LoadResetSignalState to End;
+
+def LoadAskForWaferState(LoadAskForWafer)
+{
+    1 -> LoadAskForWaferNextEvent;
+    2 -> LoadAskForWaferRetryEvent;
+    3 -> LoadAskForWaferTerminateEvent;
+    4 -> LoadAskForWaferEdgePatternInitialEvent;
+}
+
+LoadAskForWaferNextEvent -> LoadAskForWaferState to WaitForLoadDoneState;
+LoadAskForWaferRetryEvent -> LoadAskForWaferState to LoadAskForWaferState;
+LoadAskForWaferTerminateEvent -> LoadAskForWaferState to End;
+LoadAskForWaferEdgePatternInitialEvent -> LoadAskForWaferState to EdgePatternInitialState;
+
+def WaitForLoadDoneState(WaitForLoadDone)
+{
+    1 -> WaitForLoadDoneNextEvent;
+    2 -> WaitForLoadDoneRetryEvent;
+    3 -> WaitForLoadDoneTerminateEvent;
+}
+
+WaitForLoadDoneNextEvent -> WaitForLoadDoneState to LoadDoneResetSignalState;
+WaitForLoadDoneRetryEvent -> WaitForLoadDoneState to WaitForLoadDoneState;
+WaitForLoadDoneTerminateEvent -> WaitForLoadDoneState to End;
+
+def LoadDoneResetSignalState(LoadDoneResetSignal)
+{
+    1 -> LoadDoneResetSignalNextEvent;
+    2 -> LoadDoneResetSignalRetryEvent;
+    3 -> LoadDoneResetSignalTerminateEvent;
+}
+
+LoadDoneResetSignalNextEvent -> LoadDoneResetSignalState to EdgePatternInitialState;
+LoadDoneResetSignalRetryEvent -> LoadDoneResetSignalState to LoadDoneResetSignalState;
+LoadDoneResetSignalTerminateEvent -> LoadDoneResetSignalState to End;
+
+//重新对焦流程动作
+def ReFocusState(AutoFocusProcedure)
+{
+    1 -> AutoFocusProcedureTerminateEvent;
+    2 -> AutoFocusProcedureMoveToHighPointEvent;
+    3 -> AutoFocusProcedureMoveToStepConfirmPtEvent;
+    4 -> AutoFocusProcedureAlignRetryEvent;
+    5 -> AutoFocusProcedureAlignSkipEvent;
+}
+
+AutoFocusProcedureTerminateEvent -> ReFocusState to End;
+AutoFocusProcedureMoveToHighPointEvent -> ReFocusState to MoveToHighPointState;
+AutoFocusProcedureMoveToStepConfirmPtEvent -> ReFocusState to MoveToStepConfirmPtState;
+AutoFocusProcedureAlignRetryEvent -> ReFocusState to EdgePatternInitialState;
+AutoFocusProcedureAlignSkipEvent -> ReFocusState to HighAngleAdjustEndState;
+
+//视觉参数配置根据传入数据决定下一流程流转步骤
+def VisionPrepareState(VisionPrepare)
+{
+    1 -> VisionPrepareRetryEvent;
+    2 -> VisionPrepareTerminateEvent;
+    3 -> VisionPrepareMoveToEdgePointEvent;
+    4 -> VisionPrepareMoveToLowPointEvent;
+    5 -> VisionPrepareTurnToChannelEvent;
+}
+
+VisionPrepareRetryEvent -> VisionPrepareState to VisionPrepareState;
+VisionPrepareTerminateEvent -> VisionPrepareState to End;
+VisionPrepareMoveToEdgePointEvent -> VisionPrepareState to MoveToEdgePointState;
+VisionPrepareMoveToLowPointEvent -> VisionPrepareState to MoveToLowPointState;
+VisionPrepareTurnToChannelEvent -> VisionPrepareState to TurnToChannelState;
+
+//晶圆中心对位
+def EdgePatternInitialState(EdgePatternInitial)
+{
+    1 -> EdgePatternInitialNextEvent;
+    2 -> EdgePatternInitialTerminateEvent;
+    3 -> EdgePatternInitialSkipEvent;
+    4 -> EdgePatternInitialCuttingEvent;
+    5 -> EdgePatternInitialAlignRetryEvent;
+    6 -> EdgePatternInitialUnloadEvent;
+}
+
+EdgePatternInitialNextEvent -> EdgePatternInitialState to VisionPrepareState;
+EdgePatternInitialTerminateEvent -> EdgePatternInitialState to End;
+EdgePatternInitialSkipEvent -> EdgePatternInitialState to LowAngleAdjustInitialState;
+EdgePatternInitialCuttingEvent -> EdgePatternInitialState to CuttingMotionState;
+EdgePatternInitialAlignRetryEvent -> EdgePatternInitialState to EdgePatternInitialState
+EdgePatternInitialUnloadEvent -> EdgePatternInitialState to UnloadResetSignalState;
+
+def MoveToEdgePointState(MoveToEdgePoint4Pt)
+{
+    1 -> MoveToEdgePoint4PtRetryEvent;
+    2 -> MoveToEdgePoint4PtSkipEvent;
+    3 -> MoveToEdgePoint4PtTerminateEvent;
+    4 -> MoveToEdgePoint4PtNextEvent;
+    5 -> MoveToEdgePoint4PtAlignRetryEvent;
+}
+
+MoveToEdgePoint4PtRetryEvent -> MoveToEdgePointState to EdgePatternInitialState;
+MoveToEdgePoint4PtSkipEvent -> MoveToEdgePointState to HighAngleAdjustEndState;
+MoveToEdgePoint4PtTerminateEvent -> MoveToEdgePointState to End;
+MoveToEdgePoint4PtNextEvent -> MoveToEdgePointState to EdgePatternState;
+MoveToEdgePoint4PtAlignRetryEvent -> MoveToEdgePointState to EdgePatternInitialState;
+
+def EdgePatternState(EdgePattern)
+{
+    1 -> EdgePatternRetryEvent;
+    2 -> EdgePatternSkipEvent;
+    3 -> EdgePatternTerminateEvent;
+    4 -> EdgePatternNextEvent;
+    5 -> EdgePatternAlignRetryEvent;
+}
+
+EdgePatternRetryEvent -> EdgePatternState to EdgePatternInitialState;
+EdgePatternSkipEvent -> EdgePatternState to HighAngleAdjustEndState;
+EdgePatternTerminateEvent -> EdgePatternState to End;
+EdgePatternNextEvent -> EdgePatternState to EdgePatternCheckState;
+EdgePatternAlignRetryEvent -> EdgePatternState to EdgePatternInitialState;
+
+def EdgePatternCheckState(EdgePatternCheck)
+{
+    1 -> EdgePatternCheckFitWaferCenterEvent;
+    2 -> EdgePatternCheckMoveToEdgePointEvent;
+}
+
+EdgePatternCheckFitWaferCenterEvent -> EdgePatternCheckState to MoveToEdgePointState;
+EdgePatternCheckMoveToEdgePointEvent -> EdgePatternCheckState to MoveToEdgePointState;
+
+def FitWaferCenterState(WaferCenterCalculate)
+{
+    1 -> WaferCenterCalculateRetryEvent;
+    2 -> WaferCenterCalculateSkipEvent;
+    3 -> WaferCenterCalculateTerminateEvent;
+    4 -> WaferCenterCalculateNextEvent;
+    5 -> WaferCenterCalculateAlignRetryEvent;
+}
+
+WaferCenterCalculateRetryEvent -> FitWaferCenterState to EdgePatternInitialState;
+WaferCenterCalculateSkipEvent -> FitWaferCenterState to HighAngleAdjustEndState;
+WaferCenterCalculateTerminateEvent -> FitWaferCenterState to End;
+WaferCenterCalculateNextEvent -> FitWaferCenterState to LowAngleAdjustInitialState;
+WaferCenterCalculateAlignRetryEvent -> FitWaferCenterState to EdgePatternInitialState;
+
+//晶圆粗拉直初始化步骤
+def LowAngleAdjustInitialState(LowAngleAdjustInitial)
+{
+    1 -> LowAngleAdjustInitialNextEvent;
+    2 -> LowAngleAdjustInitialTerminateEvent;
+}
+
+LowAngleAdjustInitialNextEvent -> LowAngleAdjustInitialState to VisionPrepareState;
+LowAngleAdjustInitialTerminateEvent -> LowAngleAdjustInitialState to End;
+
+def MoveToLowPointState(MoveToLowPoint)
+{
+    1 -> MoveToLowPointRetryEvent;
+    2 -> MoveToLowPointSkipEvent;
+    3 -> MoveToLowPointTerminateEvent;
+    4 -> MoveToLowPointNextEvent;
+    5 -> MoveToLowPointAlignRetryEvent;
+}
+
+MoveToLowPointRetryEvent -> MoveToLowPointState to LowAngleAdjustInitialState;
+MoveToLowPointSkipEvent -> MoveToLowPointState to HighAngleAdjustEndState;
+MoveToLowPointTerminateEvent -> MoveToLowPointState to End;
+MoveToLowPointNextEvent -> MoveToLowPointState to LowAnglePatternState;
+MoveToLowPointAlignRetryEvent -> MoveToLowPointState to EdgePatternInitialState;
+
+def LowAnglePatternState(LowAnglePattern)
+{
+    1 -> LowAnglePatternRetryEvent;
+    2 -> LowAnglePatternSkipEvent;
+    3 -> LowAnglePatternTerminateEvent;
+    4 -> LowAnglePatternNextEvent;
+    5 -> LowAnglePatternTwoPtAdjustEvent;
+    6 -> LowAnglePatternPointBEvent;
+    7 -> LowAnglePatternAlignRetryEvent;
+}
+
+LowAnglePatternRetryEvent -> LowAnglePatternState to LowAngleAdjustInitialState;
+LowAnglePatternSkipEvent -> LowAnglePatternState to HighAngleAdjustEndState;
+LowAnglePatternTerminateEvent -> LowAnglePatternState to End;
+LowAnglePatternNextEvent -> LowAnglePatternState to LowAngleAdjustState;
+LowAnglePatternTwoPtAdjustEvent -> LowAnglePatternState to LowAngleTwoPtAdjustState;
+LowAnglePatternPointBEvent -> LowAnglePatternState to MoveToLowPointState;
+LowAnglePatternAlignRetryEvent -> LowAnglePatternState to EdgePatternInitialState;
+
+def LowAngleFinalCheckState(LowAngleFinalCheck)
+{
+    1 -> LowAngleFinalCheckRetryEvent;
+    2 -> LowAngleFinalCheckTwoPtAdjustEvent;
+    3 -> LowAngleFinalCheckSkipEvent;
+    4 -> LowAngleFinalCheckTerminateEvent;
+    5 -> LowAngleFinalCheckNextEvent;
+    7 -> LowAngleFinalCheckAlignRetryEvent;
+}
+
+LowAngleFinalCheckRetryEvent -> LowAngleFinalCheckState to LowAnglePatternState;
+LowAngleFinalCheckTwoPtAdjustEvent -> LowAngleFinalCheckState to MoveToLowPointState;
+LowAngleFinalCheckTerminateEvent -> LowAngleFinalCheckState to End;
+LowAngleFinalCheckNextEvent -> LowAngleFinalCheckState to HighAngleAdjustInitialState;
+LowAngleFinalCheckAlignRetryEvent -> LowAngleFinalCheckState to EdgePatternInitialState;
+LowAngleFinalCheckSkipEvent -> LowAngleFinalCheckState to HighAngleAdjustEndState;
+
+def LowAngleTwoPtAdjustState(LowAngleTwoPtAdjust)
+{
+    1 -> LowAngleTwoPtAdjustRetryEvent;
+    2 -> LowAngleTwoPtAdjustSkipEvent;
+    3 -> LowAngleTwoPtAdjustTerminateEvent
+    4 -> LowAngleTwoPtAdjustNextEvent;
+    5 -> LowAngleTwoPtAdjustAlignRetryEvent;
+}
+
+LowAngleTwoPtAdjustRetryEvent -> LowAngleTwoPtAdjustState to LowAngleTwoPtAdjustState;
+LowAngleTwoPtAdjustSkipEvent -> LowAngleTwoPtAdjustState to HighAngleAdjustEndState;
+LowAngleTwoPtAdjustTerminateEvent -> LowAngleTwoPtAdjustState to End;
+LowAngleTwoPtAdjustNextEvent -> LowAngleTwoPtAdjustState to LowAngleAdjustState;
+LowAngleTwoPtAdjustAlignRetryEvent -> LowAngleTwoPtAdjustState to EdgePatternInitialState;
+
+def LowAngleAdjustState(LowAngleAdjust)
+{
+    1 -> LowAngleAdjustRetryEvent;
+    2 -> LowAngleAdjustSkipEvent;
+    3 -> LowAngleAdjustTerminateEvent
+    4 -> LowAngleAdjustNextEvent;
+    5 -> LowAngleAdjustAlignRetryEvent;
+}
+
+LowAngleAdjustRetryEvent -> LowAngleAdjustState to LowAngleAdjustState;
+LowAngleAdjustSkipEvent -> LowAngleAdjustState to HighAngleAdjustEndState;
+LowAngleAdjustTerminateEvent -> LowAngleAdjustState to End;
+LowAngleAdjustNextEvent -> LowAngleAdjustState to LowAngleFinalCheckState;
+LowAngleAdjustAlignRetryEvent -> LowAngleAdjustState to EdgePatternInitialState;
+
+//晶圆精拉直
+def HighAngleAdjustInitialState(HighAngleAdjustInitial)
+{
+    1 -> HighAngleAdjustInitialNextEvent;
+    2 -> HighAngleAdjustInitialTerminateEvent;
+    3 -> HighAngleAdjustInitialCuttingEvent;
+    4 -> HighAngleAdjustInitialTerminateEvent;
+    5 -> HighAngleAdjustInitialAlignRetryEvent;
+}
+
+HighAngleAdjustInitialNextEvent -> HighAngleAdjustInitialState to VisionPrepareState;
+HighAngleAdjustInitialTerminateEvent -> HighAngleAdjustInitialState to End; //手动切割自动对位跳转到End
+HighAngleAdjustInitialCuttingEvent -> HighAngleAdjustInitialState to CuttingMotionState; 
+HighAngleAdjustInitialAlignRetryEvent -> HighAngleAdjustInitialState to EdgePatternInitialState;
+
+def TurnToChannelState(TurnToChannel)
+{
+    1 -> TurnToChannelRetryEvent;
+    2 -> TurnToChannelSkipEvent;
+    3 -> TurnToChannelTerminateEvent
+    4 -> TurnToChannelNextEvent;
+    5 -> TurnToChannelAlignRetryEvent;
+}
+
+TurnToChannelRetryEvent -> TurnToChannelState to HighAngleAdjustInitialState;
+TurnToChannelSkipEvent -> TurnToChannelState to HighAngleAdjustEndState;
+TurnToChannelTerminateEvent -> TurnToChannelState to End;
+TurnToChannelNextEvent -> TurnToChannelState to MoveToHighPointState;
+TurnToChannelAlignRetryEvent -> TurnToChannelState to EdgePatternInitialState;
+
+def MoveToHighPointState(MoveToHighPoint)
+{
+    1 -> MoveToHighPointRetryEvent;
+    2 -> MoveToHighPointSkipEvent;
+    3 -> MoveToHighPointTerminateEvent
+    4 -> MoveToHighPointNextEvent;
+    5 -> MoveToHighPointAlignRetryEvent;
+    6 -> MoveToHighPointFocusEvent;
+}
+
+MoveToHighPointRetryEvent -> MoveToHighPointState to HighAngleAdjustInitialState;
+MoveToHighPointSkipEvent -> MoveToHighPointState to HighAngleAdjustEndState;
+MoveToHighPointTerminateEvent -> MoveToHighPointState to End;
+MoveToHighPointNextEvent -> MoveToHighPointState to HighAnglePatternState;
+MoveToHighPointAlignRetryEvent -> MoveToHighPointState to EdgePatternInitialState;
+MoveToHighPointFocusEvent -> MoveToHighPointState to ReFocusState;
+
+def HighAnglePatternState(HighAnglePattern)
+{
+    1 -> HighAnglePatternRetryEvent;
+    2 -> HighAnglePatternSkipEvent;
+    3 -> HighAnglePatternTerminateEvent
+    4 -> HighAnglePatternMoveToPointBEvent;
+    5 -> HighAnglePatternHighAngleTwoPtAdjustEvent;
+    6 -> HighAnglePatternAlignRetryEvent;
+	7 -> HighAngleSinglePtAdjustEvent;
+}
+
+HighAnglePatternRetryEvent -> HighAnglePatternState to HighAngleAdjustInitialState;
+HighAnglePatternSkipEvent -> HighAnglePatternState to HighAngleAdjustEndState;
+HighAnglePatternTerminateEvent -> HighAnglePatternState to End;
+HighAnglePatternMoveToPointBEvent -> HighAnglePatternState to MoveToHighPointState;
+HighAnglePatternHighAngleTwoPtAdjustEvent -> HighAnglePatternState to HighAngleTwoPtAdjustState;
+HighAnglePatternAlignRetryEvent -> HighAnglePatternState to EdgePatternInitialState;
+HighAngleSinglePtAdjustEvent -> HighAnglePatternState to HighAngleSinglePtAdjustState;
+
+//单点拉直
+def HighAngleSinglePtAdjustState(HighAngleSinglePtAdjust)
+{
+    1 -> HighAngleSinglePtAdjustRetryEvent;
+    2 -> HighAngleSinglePtAdjustTerminateEvent
+    3 -> HighAngleSinglePtAdjustNextEvent;
+}
+HighAngleSinglePtAdjustRetryEvent -> HighAngleSinglePtAdjustState to HighAngleAdjustInitialState;
+HighAngleSinglePtAdjustTerminateEvent -> HighAngleSinglePtAdjustState to End;
+HighAngleSinglePtAdjustNextEvent -> HighAngleSinglePtAdjustState to HighAngleSinglePtCheckState;
+
+def HighAngleSinglePtCheckState(HighAngleSinglePtCheck)
+{
+    1 -> HighAngleSinglePtCheckRetryEvent;
+    2 -> HighAngleSinglePtCheckSkipEvent
+    3 -> HighAngleSinglePtCheckTerminateEvent;
+    4 -> HighAngleSinglePtCheckNextEvent;
+    6 -> HighAngleSinglePtCheckAlignRetryEvent;
+}
+HighAngleSinglePtCheckRetryEvent -> HighAngleSinglePtCheckState to MoveToHighPointState;
+HighAngleSinglePtCheckSkipEvent -> HighAngleSinglePtCheckState to HighAngleAdjustEndState;
+HighAngleSinglePtCheckTerminateEvent -> HighAngleSinglePtCheckState to End;
+HighAngleSinglePtCheckNextEvent -> HighAngleSinglePtCheckState to MoveToHighPointState;
+HighAngleSinglePtCheckAlignRetryEvent -> HighAngleSinglePtCheckState to EdgePatternInitialState;
+
+def HighAngleTwoPtAdjustState(HighAngleTwoPtAdjust)
+{
+    1 -> HighAngleTwoPtAdjustRetryEvent;
+    2 -> HighAngleTwoPtAdjustSkipEvent;
+    3 -> HighAngleTwoPtAdjustTerminateEvent
+    4 -> HighAngleTwoPtAdjustMoveToPointAEvent;
+    5 -> HighAngleTwoPtAdjustHighAngleFinalCheckEvent;
+    6 -> HighAngleTwoPtAdjustAlignRetryEvent;
+}
+
+HighAngleTwoPtAdjustRetryEvent -> HighAngleTwoPtAdjustState to HighAngleTwoPtAdjustState;
+HighAngleTwoPtAdjustSkipEvent -> HighAngleTwoPtAdjustState to HighAngleAdjustEndState;
+HighAngleTwoPtAdjustTerminateEvent -> HighAngleTwoPtAdjustState to End;
+HighAngleTwoPtAdjustMoveToPointAEvent -> HighAngleTwoPtAdjustState to MoveToHighPointState;
+HighAngleTwoPtAdjustHighAngleFinalCheckEvent -> HighAngleTwoPtAdjustState to HighAngleFinalCheckState;
+HighAngleTwoPtAdjustAlignRetryEvent -> HighAngleTwoPtAdjustState to EdgePatternInitialState;
+
+def HighAngleFinalCheckState(HighAngleFinalCheck)
+{
+    1 -> HighAngleFinalCheckRetryEvent;
+    2 -> HighAngleFinalCheckRefocusEvent;
+    3 -> HighAngleFinalCheckNextEvent
+    4 -> HighAngleFinalCheckTerminateEvent;
+    5 -> HighAngleFinalCheckNextEvent;
+    6 -> HighAngleFinalCheckAlignRetryEvent;
+}
+
+HighAngleFinalCheckRetryEvent -> HighAngleFinalCheckState to MoveToHighPointState;
+HighAngleFinalCheckRefocusEvent -> HighAngleFinalCheckState to ReFocusState;
+HighAngleFinalCheckTerminateEvent -> HighAngleFinalCheckState to End;
+HighAngleFinalCheckNextEvent -> HighAngleFinalCheckState to StepConfirmInitialState;
+HighAngleFinalCheckAlignRetryEvent -> HighAngleFinalCheckState to EdgePatternInitialState;
+
+//步进确认
+def StepConfirmInitialState(StepConfirmInitial)
+{
+    1 -> StepConfirmInitialNextEvent;
+}
+
+StepConfirmInitialNextEvent -> StepConfirmInitialState to MoveToStepConfirmPtState;
+
+def MoveToStepConfirmPtState(MoveToStepConfirmPt)
+{
+    1 -> MoveToStepConfirmPtRetryEvent;
+    2 -> MoveToStepConfirmPtSkipEvent;
+    3 -> MoveToStepConfirmPtTerminateEvent
+    4 -> MoveToStepConfirmPtNextEvent;
+    5 -> MoveToStepConfirmPtAlignRetryEvent;
+}
+
+MoveToStepConfirmPtRetryEvent -> MoveToStepConfirmPtState to StepConfirmInitialState;
+MoveToStepConfirmPtSkipEvent -> MoveToStepConfirmPtState to HighAngleAdjustEndState;
+MoveToStepConfirmPtTerminateEvent -> MoveToStepConfirmPtState to End;
+MoveToStepConfirmPtNextEvent -> MoveToStepConfirmPtState to StepConfirmPatternState;
+MoveToStepConfirmPtAlignRetryEvent -> MoveToStepConfirmPtState to EdgePatternInitialState;
+
+def StepConfirmPatternState(StepConfirmPattern)
+{
+    1 -> StepConfirmPatternRetryEvent;
+    2 -> StepConfirmPatternSkipEvent;
+    3 -> StepConfirmPatternTerminateEvent
+    4 -> StepConfirmPatternNextEvent;
+    5 -> StepConfirmPatternAlignRetryEvent;
+}
+
+StepConfirmPatternRetryEvent -> StepConfirmPatternState to StepConfirmInitialState;
+StepConfirmPatternSkipEvent -> StepConfirmPatternState to HighAngleAdjustEndState;
+StepConfirmPatternTerminateEvent -> StepConfirmPatternState to End;
+StepConfirmPatternNextEvent -> StepConfirmPatternState to StepConfirmApproachState;
+StepConfirmPatternAlignRetryEvent -> StepConfirmPatternState to EdgePatternInitialState;
+
+def StepConfirmApproachState(StepConfirmApproatch)
+{
+    1 -> StepConfirmApproatchRetryEvent;
+    2 -> StepConfirmApproatchSkipEvent;
+    3 -> StepConfirmApproatchTerminateEvent
+    4 -> StepConfirmApproatchMoveToPtBEvent;
+    5 -> StepConfirmApproatchStepConfirmEvent;
+    6 -> StepConfirmApproatchAlignRetryEvent;
+}
+
+StepConfirmApproatchRetryEvent -> StepConfirmApproachState to StepConfirmPatternState;
+StepConfirmApproatchSkipEvent -> StepConfirmApproachState to HighAngleAdjustEndState;
+StepConfirmApproatchTerminateEvent -> StepConfirmApproachState to End;
+StepConfirmApproatchMoveToPtBEvent -> StepConfirmApproachState to MoveToStepConfirmPtState;
+StepConfirmApproatchStepConfirmEvent -> StepConfirmApproachState to StepConfirmOffsetCheckState;
+StepConfirmApproatchAlignRetryEvent -> StepConfirmApproachState to EdgePatternInitialState;
+
+def StepConfirmOffsetCheckState(StepConfirmOffsetCheck)
+{
+    1 -> StepConfirmOffsetCheckRetryEvent;
+    2 -> StepConfirmOffsetCheckRefocusEvent;
+    3 -> StepConfirmOffsetCheckSkipEvent;
+    4 -> StepConfirmOffsetCheckTerminateEvent;
+    5 -> StepConfirmOffsetCheckNextEvent;
+    6 -> StepConfirmOffsetCheckAngleDiffErrorEvent;
+    7 -> StepConfirmOffsetCheckAlignRetryEvent;
+}
+
+StepConfirmOffsetCheckRetryEvent -> StepConfirmOffsetCheckState to MoveToStepConfirmPtState;
+StepConfirmOffsetCheckRefocusEvent -> StepConfirmOffsetCheckState to ReFocusState;
+StepConfirmOffsetCheckTerminateEvent -> StepConfirmOffsetCheckState to End;
+StepConfirmOffsetCheckNextEvent -> StepConfirmOffsetCheckState to HighAngleAdjustEndState;
+StepConfirmOffsetCheckAngleDiffErrorEvent -> StepConfirmOffsetCheckState to MoveToStepConfirmPtState;
+StepConfirmOffsetCheckAlignRetryEvent -> StepConfirmOffsetCheckState to EdgePatternInitialState;
+StepConfirmOffsetCheckSkipEvent -> StepConfirmOffsetCheckState to HighAngleAdjustEndState;
+
+def HighAngleAdjustEndState(HighAngleAdjustEnd)
+{
+    1 -> HighAngleAdjustEndNextEvent;
+    2 -> HighAngleAdjustEndTerminateEvent;
+    3 -> HighAngleAdjustEndCuttingEvent;
+    4 -> HighAngleAdjustEndTerminateEvent;
+    5 -> HighAngleAdjustEndAlignRetryEvent;
+    6 -> HighAngleAdjustEndUnloadEvent;
+}
+
+HighAngleAdjustEndNextEvent -> HighAngleAdjustEndState to HighAngleAdjustInitialState;
+HighAngleAdjustEndTerminateEvent -> HighAngleAdjustEndState to End;
+HighAngleAdjustEndCuttingEvent -> HighAngleAdjustEndState to CuttingMotionState;
+HighAngleAdjustEndAlignRetryEvent -> HighAngleAdjustEndState to EdgePatternInitialState;
+HighAngleAdjustEndUnloadEvent -> HighAngleAdjustEndState to UnloadResetSignalState;
+
+//切割流程
+def CuttingMotionState(CuttingMotion)
+{
+   1 -> CuttingMotionNextEvent;
+   2 -> CuttingMotionExitEvent;
+}
+
+CuttingMotionNextEvent -> CuttingMotionState to CuttingProcedureState;
+CuttingMotionExitEvent -> CuttingMotionState to End;
+
+//CH切割动作流程
+def CuttingProcedureState(CuttingProcedure)
+{
+    1 -> CuttingProcedureNextEvent;
+    2 -> CuttingProcedureExitEvent;
+}
+
+CuttingProcedureNextEvent -> CuttingProcedureState to UnloadResetSignalState;
+CuttingProcedureExitEvent -> CuttingProcedureState to End;
+
+//下料流程
+def UnloadResetSignalState(UnloadResetSignal)
+{
+    1 -> UnloadResetSignalNextEvent;
+    2 -> UnloadResetSignalRetryEvent;
+    3 -> UnloadResetSignalTerminateEvent;
+}
+
+UnloadResetSignalNextEvent -> UnloadResetSignalState to AskForUnloadWaferState;
+UnloadResetSignalRetryEvent -> UnloadResetSignalState to UnloadResetSignalState;
+UnloadResetSignalTerminateEvent -> UnloadResetSignalState to End;
+
+def AskForUnloadWaferState(AskForUnloadWafer)
+{
+    1 -> AskForUnloadWaferNextEvent;
+    2 -> AskForUnloadWaferRetryEvent;
+    3 -> AskForUnloadWaferTerminateEvent;
+}
+
+AskForUnloadWaferNextEvent -> AskForUnloadWaferState to WaitUnloadFinishedState;
+AskForUnloadWaferRetryEvent -> AskForUnloadWaferState to AskForUnloadWaferState;
+AskForUnloadWaferTerminateEvent -> AskForUnloadWaferState to End;
+
+def WaitUnloadFinishedState(WaitUnloadFinished)
+{
+    1 -> WaitUnloadFinishedNextEvent;
+    2 -> WaitUnloadFinishedRetryEvent;
+    3 -> WaitUnloadFinishedTerminateEvent;
+}
+
+WaitUnloadFinishedNextEvent -> WaitUnloadFinishedState to UnloadDoneResetSignalState;
+WaitUnloadFinishedRetryEvent -> WaitUnloadFinishedState to WaitUnloadFinishedState;
+WaitUnloadFinishedTerminateEvent -> WaitUnloadFinishedState to End;
+
+def UnloadDoneResetSignalState(UnloadDoneResetSignal)
+{
+    1 -> UnloadDoneResetSignalNextEvent;
+    2 -> UnloadDoneResetSignalRetryEvent;
+    3 -> UnloadDoneResetSignalTerminateEvent;
+}
+
+UnloadDoneResetSignalNextEvent -> UnloadDoneResetSignalState to LoadResetSignalState;
+UnloadDoneResetSignalRetryEvent -> UnloadDoneResetSignalState to UnloadDoneResetSignalState;
+UnloadDoneResetSignalTerminateEvent -> UnloadDoneResetSignalState to End;
+
+//结束流程
+def End(Exit)
+{
+    0 -> EndEvent;
+}

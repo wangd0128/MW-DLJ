@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CameraFusionParam xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <FusionData>
+    <FusionData>
+      <Id>High_CCD1</Id>
+      <CenterRealX>178.69259643554685</CenterRealX>
+      <CenterRealY>460.92581176757813</CenterRealY>
+      <CenterRulerX>178.69259643554688</CenterRulerX>
+      <CenterRulerY>460.92581176757813</CenterRulerY>
+    </FusionData>
+  </FusionData>
+</CameraFusionParam>

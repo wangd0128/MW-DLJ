@@ -1,0 +1,5 @@
+<object-definition>
+  <message name="MLK_Alarm_Struct_Block">
+	<object id="PLCService" method="MLK_Alarm_Struct_Block" />
+  </message>
+</object-definition>

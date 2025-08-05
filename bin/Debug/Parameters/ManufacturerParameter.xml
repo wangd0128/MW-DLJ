@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManufacturerParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TorqueSettingItem>
+    <Cassette>40</Cassette>
+    <Rail>90</Rail>
+    <Load_Z>40</Load_Z>
+    <Transport_X>45</Transport_X>
+    <Transport_Z>40</Transport_Z>
+    <Main_1>45</Main_1>
+    <Main_2>45</Main_2>
+    <Theta>20</Theta>
+    <X>80</X>
+    <Y1>55</Y1>
+    <Y2>55</Y2>
+    <Z_1>40</Z_1>
+    <Z_2>40</Z_2>
+    <Cleaning_Turn>60</Cleaning_Turn>
+    <Cleaning_Cover>30</Cleaning_Cover>
+    <YGapOffset>0</YGapOffset>
+    <YGapOffsetRange>0</YGapOffsetRange>
+    <Y2GapOffset>0</Y2GapOffset>
+    <Y2GapOffsetRange>0</Y2GapOffsetRange>
+  </TorqueSettingItem>
+  <PermissionsItem>
+    <Item>
+      <Permissions />
+    </Item>
+  </PermissionsItem>
+</ManufacturerParameter>

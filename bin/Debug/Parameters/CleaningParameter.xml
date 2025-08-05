@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CleaningParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <STCleanEnable>false</STCleanEnable>
+    <STCleanBlowEnable>false</STCleanBlowEnable>
+    <STCleanWay>Always</STCleanWay>
+    <STCleanFrequency>1</STCleanFrequency>
+    <STCleanTime>10</STCleanTime>
+    <STCleanSpeed>1000</STCleanSpeed>
+    <STCleanBlowTime>10</STCleanBlowTime>
+    <STCleanBlowSpeed>1000</STCleanBlowSpeed>
+    <CTCleanEnable>false</CTCleanEnable>
+    <CTCleanBlowEnable>false</CTCleanBlowEnable>
+    <CTCleanTheataEnable>false</CTCleanTheataEnable>
+    <CTCleanWay>Always</CTCleanWay>
+    <XStartPosition>0</XStartPosition>
+    <CleanWay>OnlyAirCurtain</CleanWay>
+    <CTCleanFrequency>1</CTCleanFrequency>
+    <CTCleanNumber>6</CTCleanNumber>
+    <CTCleanSpeed>200</CTCleanSpeed>
+    <XEndPosition>0</XEndPosition>
+    <VacuumPreTime>0</VacuumPreTime>
+  </Item>
+</CleaningParameter>

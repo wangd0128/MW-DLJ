@@ -1,0 +1,77 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.AlignTroubleShootingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" 
+             d:DesignHeight="640" d:DesignWidth="1010">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <!--卸片功能暂不开发-->
+                <!--<s:IconButton Command="{s:Action RetryAlignAction}" Grid.Row="1" Grid.Column="1" IconGeometry="{StaticResource AlignTroubleShootingF1Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1">
+                        <TextBlock TextAlignment="Center">重试<LineBreak/>-对准-</TextBlock>
+                    </s:IconButton>
+                    <s:IconButton Command="{s:Action ManualAlignAction}" Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource AlignTroubleShootingF2Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="手动对准" />
+                    <s:IconButton Command="{s:Action ExitWaferAction}" Grid.Row="1" Grid.Column="5" IconGeometry="{StaticResource AlignTroubleShootingF3Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" Content="卸片"/>
+                    <s:IconButton Command="{s:Action RetrySpecialAlignAction}" Grid.Row="1" Grid.Column="7" IconGeometry="{StaticResource AlignTroubleShootingF4Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F4">
+                        <TextBlock TextAlignment="Center">目标识别验证<LineBreak/>（切割以外）</TextBlock>
+                    </s:IconButton>
+                    <s:IconButton Command="{s:Action ChangeRecipeAction}" Grid.Row="1" Grid.Column="9" IconGeometry="{StaticResource AlignTroubleShootingF5Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F5" Content="切割参数变更"/>
+                    <s:IconButton Command="{s:Action AbortFullAutoAction}" Grid.Row="3" Grid.Column="1" IconGeometry="{StaticResource AlignTroubleShootingF6Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F6" Content="全自动操作终止" />
+                    <s:IconButton Command="{s:Action TargetAlignAction}" Grid.Row="3" Grid.Column="3" IconGeometry="{StaticResource AlignTroubleShootingF7Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F7" Content="目标识别操作" />
+                    <s:IconButton Command="{s:Action VisionConfigAction}" Grid.Row="3" Grid.Column="5" IconGeometry="{StaticResource AlignTroubleShootingF8Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F8" Content="光量变更" />-->
+
+                <s:IconButton Command="{s:Action RetryAlignAction}" Grid.Row="1" Grid.Column="1" IconGeometry="{StaticResource AlignTroubleShootingF1Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1">
+                    <TextBlock TextAlignment="Center">重试<LineBreak/>-对准-</TextBlock>
+                </s:IconButton>
+                <s:IconButton Command="{s:Action ManualAlignAction}" Grid.Row="1" Grid.Column="3" IconGeometry="{StaticResource AlignTroubleShootingF2Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="手动对准" />
+                <!--<s:IconButton Command="{s:Action ExitWaferAction}" Grid.Row="1" Grid.Column="5" IconGeometry="{StaticResource AlignTroubleShootingF3Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F3" Content="卸片"/>-->
+                <s:IconButton Command="{s:Action RetrySpecialAlignAction}" Grid.Row="1" Grid.Column="5" IconGeometry="{StaticResource AlignTroubleShootingF4Geometry}" Style="{StaticResource MainButtonStyle}" IconWidth="45" TopLeftContent="F3">
+                    <TextBlock TextAlignment="Center">目标识别验证<LineBreak/>（切割以外）</TextBlock>
+                </s:IconButton>
+                <s:IconButton Command="{s:Action ChangeRecipeAction}" Grid.Row="1" Grid.Column="7" IconGeometry="{StaticResource AlignTroubleShootingF5Geometry}" Style="{StaticResource MainButtonStyle}" IconWidth="80" TopLeftContent="F4" Content="切割参数变更"/>
+                <s:IconButton Command="{s:Action AbortFullAutoAction}" Grid.Row="1" Grid.Column="9" IconGeometry="{StaticResource AlignTroubleShootingF6Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F5" Content="全自动操作终止" />
+                <s:IconButton Command="{s:Action TargetAlignAction}" Grid.Row="3" Grid.Column="1" IconGeometry="{StaticResource AlignTroubleShootingF7Geometry}" Style="{StaticResource MainButtonStyle}" IconWidth="50" TopLeftContent="F6" Content="目标识别操作" />
+                <s:IconButton Command="{s:Action VisionConfigAction}" Grid.Row="3" Grid.Column="3" IconGeometry="{StaticResource AlignTroubleShootingF8Geometry}" Style="{StaticResource MainButtonStyle}" IconWidth="70" TopLeftContent="F7" Content="光量变更" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+    </Grid>
+</UserControl>

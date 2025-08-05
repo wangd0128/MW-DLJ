@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SemiConfigParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SemiConfigItem>
+    <IsThicknessChangeAlarm>false</IsThicknessChangeAlarm>
+    <ThicknessChangelimit>0.02</ThicknessChangelimit>
+    <AngleLimit>0.0002</AngleLimit>
+    <YLimit>0.001</YLimit>
+    <IsMPWVisible>false</IsMPWVisible>
+    <IsMutiCHVisible>false</IsMutiCHVisible>
+  </SemiConfigItem>
+</SemiConfigParameter>

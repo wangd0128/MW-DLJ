@@ -1,0 +1,837 @@
+﻿<UserControl
+    x:Class="MXSDC2023.UIComponent.BladeMaintenance.UIControls.BladeInfoUC"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.UIControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:s="http://www.maxwell-gp.com/"
+    xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <uiHelper:DoubleToBoolConverter x:Key="doubleToBool" />
+        <Style
+            x:Key="AltimetryFont"
+            BasedOn="{StaticResource TextBlockStyle}"
+            TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+        <Style BasedOn="{StaticResource ProgressBarStyle1}" TargetType="ProgressBar">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value, Mode=OneWay, Converter={StaticResource doubleToBool}, ConverterParameter=102, FallbackValue=false}" Value="False">
+                    <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush2}" />
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value, Mode=OneWay, Converter={StaticResource doubleToBool}, ConverterParameter=98, FallbackValue=false}" Value="True" />
+                        <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Value, Mode=OneWay, Converter={StaticResource doubleToBool}, ConverterParameter=102, FallbackValue=false}" Value="False" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush1}" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+        <ControlTemplate x:Key="ContactedAltimetryMaintance" TargetType="ContentControl">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="34" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource AltimetryFont}" Text="接触测高电压" />
+                <s:NumberBox
+                    Grid.Column="2"
+                    IsEnabled="False"
+                    Value="{Binding CTSetupVoltage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Column="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="V" />
+            </Grid>
+        </ControlTemplate>
+        <ControlTemplate x:Key="NoContactedAltimetryMaintance" TargetType="ContentControl">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="22" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource AltimetryFont}" Text="非接触测高电压" />
+                <s:NumberBox
+                    Grid.Column="2"
+                    IsEnabled="False"
+                    Value="{Binding NCSSetupVoltage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Column="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="V" />
+            </Grid>
+        </ControlTemplate>
+        <ControlTemplate x:Key="NCSPositionTemplate" TargetType="ContentControl">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                    <RowDefinition Height="auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource AltimetryFont}" Text="NCS位置第一次" />
+                <s:NumberBox
+                    Grid.Column="2"
+                    IsEnabled="False"
+                    Value="{Binding BladeNCSSetupResult1, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Column="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="2"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="NCS位置第二次" />
+                <s:NumberBox
+                    Grid.Row="2"
+                    Grid.Column="2"
+                    IsEnabled="False"
+                    Value="{Binding BladeNCSSetupResult2, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="NCS位置第三次" />
+                <s:NumberBox
+                    Grid.Row="4"
+                    Grid.Column="2"
+                    IsEnabled="False"
+                    Value="{Binding BladeNCSSetupResult3, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="4"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+            </Grid>
+        </ControlTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10" />
+            <RowDefinition />
+            <RowDefinition Height="10" />
+            <RowDefinition />
+            <RowDefinition Height="10" />
+        </Grid.RowDefinitions>
+        <GroupBox
+            Name="bladeInfoGroupZ1"
+            Grid.Row="1"
+            Header="Z1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1" />
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="45" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="42" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="1" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Name="textBlockVoltage1"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="非接触测高电压值" />
+                <ProgressBar
+                    Name="progressBarVoltage1"
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Height="20"
+                    Background="LightGray"
+                    Maximum="120"
+                    Minimum="0"
+                    Value="{Binding Z1Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <s:NumberBox
+                    Name="numberBoxVoltage1"
+                    Grid.Row="1"
+                    Grid.Column="13"
+                    IsEnabled="False"
+                    Value="{Binding Z1SensorVoltage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Name="textBlockVoltageUnit1"
+                    Grid.Row="1"
+                    Grid.Column="15"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="V" />
+
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---刀片信息---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片ID" />
+                <TextBox
+                    Grid.Row="5"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Width="345"
+                    HorizontalContentAlignment="Right"
+                    IsEnabled="False"
+                    Text="{Binding BladeManager.Z1BladeInfoItem.ID, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片型号" />
+                <TextBox
+                    Grid.Row="7"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Width="345"
+                    HorizontalContentAlignment="Right"
+                    IsEnabled="False"
+                    Text="{Binding BladeManager.Z1BladeInfoItem.Model, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片外径" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="3"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.BladeDiameter, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="7"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="测高位置" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="9"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.Z1SetupInformation.CTSetupPos, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="11"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="工作台-NCS间距" />
+                <s:NumberBox
+                    Grid.Row="11"
+                    Grid.Column="3"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.Z1SetupInformation.CTToNCSZDistance, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+                <ContentControl
+                    Name="contentControlNCSPosition1"
+                    Grid.Row="11"
+                    Grid.RowSpan="5"
+                    Grid.Column="7"
+                    Grid.ColumnSpan="5"
+                    DataContext="{Binding BladeSetupParameter.Z1SetupInformation, UpdateSourceTrigger=PropertyChanged}"
+                    Template="{StaticResource NCSPositionTemplate}" />
+                <ContentControl
+                    Name="contentControl1"
+                    Grid.Row="13"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="5"
+                    DataContext="{Binding BladeSetupParameter.Z1SetupInformation, UpdateSourceTrigger=PropertyChanged}"
+                    Template="{StaticResource NoContactedAltimetryMaintance}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="主轴转速" />
+                <s:NumberBox
+                    Grid.Row="15"
+                    Grid.Column="3"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.SetupParameter.Z1Rev, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="r/min" />
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---磨耗量---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="新装刀片开始" />
+                <s:NumberBox
+                    Grid.Row="5"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.WearAmountTotal, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="上次测高开始" />
+                <s:NumberBox
+                    Grid.Row="7"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.WearAmountLastSetup, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="目前刀刃露出量" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.BladeOutNow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+
+                <TextBlock Grid.Row="11" Grid.Column="13" Text="磨耗极限量" Style="{StaticResource AltimetryFont}"/>
+                <s:NumberBox Grid.Row="11" Grid.Column="15" IsEnabled="False" Value="{Binding BladeManager.Z1BladeInfoItem.WearLimit,Mode=OneWay}"/>
+                <TextBlock Grid.Row="11" Grid.Column="17" Text="mm" Style="{StaticResource AltimetryFont}"/>
+
+                <TextBlock Grid.Row="13" Grid.Column="13" Text="刀刃必需值" Style="{StaticResource AltimetryFont}"/>
+                <s:NumberBox Grid.Row="13" Grid.Column="15" IsEnabled="False" Value="{Binding BladeManager.Z1BladeInfoItem.BladeLimit}"/>
+                <TextBlock Grid.Row="13" Grid.Column="17" Text="mm" Style="{StaticResource AltimetryFont}"/>
+
+
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---累计切割---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="新装刀片开始" />
+                <s:NumberBox
+                    Grid.Row="5"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLength, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="7"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLines, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="上次测高开始" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLengthSetup, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="11"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLinesSetup, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+                <TextBlock
+                    Grid.Row="13"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="从清零开始" />
+                <s:NumberBox
+                    Grid.Row="13"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLengthReset, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="13"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="15"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z1BladeInfoItem.CumulativeCutLinesReset, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+            </Grid>
+        </GroupBox>
+
+
+        <GroupBox
+            Name="bladeInfoGroupZ2"
+            Grid.Row="3"
+            Header="Z2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1" />
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="45" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="42" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="5" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="1" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Name="textBlockVoltage2"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="非接触测高电压值" />
+                <ProgressBar
+                    Name="progressBarVoltage2"
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Height="20"
+                    Background="LightGray"
+                    Maximum="120"
+                    Minimum="0"
+                    Value="{Binding Z2Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <s:NumberBox
+                    Name="numberBoxVoltage2"
+                    Grid.Row="1"
+                    Grid.Column="13"
+                    IsEnabled="False"
+                    Value="{Binding Z2SensorVoltage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Name="textBlockVoltageUnit2"
+                    Grid.Row="1"
+                    Grid.Column="15"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="V" />
+
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---刀片信息---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片ID" />
+                <TextBox
+                    Grid.Row="5"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Width="345"
+                    HorizontalContentAlignment="Right"
+                    IsEnabled="False"
+                    Text="{Binding BladeManager.Z2BladeInfoItem.ID, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片型号" />
+                <TextBox
+                    Grid.Row="7"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="7"
+                    Width="345"
+                    HorizontalContentAlignment="Right"
+                    IsEnabled="False"
+                    Text="{Binding BladeManager.Z2BladeInfoItem.Model, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="刀片外径" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="3"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.BladeDiameter, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="7"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="测高位置" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="9"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.Z2SetupInformation.CTSetupPos, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="11"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="工作台-NCS间距" />
+                <s:NumberBox
+                    Grid.Row="11"
+                    Grid.Column="3"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.Z2SetupInformation.CTToNCSZDistance, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+                <ContentControl
+                    Name="contentControlNCSPosition2"
+                    Grid.Row="11"
+                    Grid.RowSpan="5"
+                    Grid.Column="7"
+                    Grid.ColumnSpan="5"
+                    DataContext="{Binding BladeSetupParameter.Z2SetupInformation, UpdateSourceTrigger=PropertyChanged}"
+                    Template="{StaticResource NCSPositionTemplate}" />
+                <ContentControl
+                    Name="contentControl2"
+                    Grid.Row="13"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="5"
+                    DataContext="{Binding BladeSetupParameter.Z2SetupInformation, UpdateSourceTrigger=PropertyChanged}"
+                    Template="{StaticResource NoContactedAltimetryMaintance}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="1"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="主轴转速" />
+                <s:NumberBox
+                    Grid.Row="15"
+                    Grid.Column="3"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeSetupParameter.SetupParameter.Z2Rev, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="5"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="r/min" />
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---磨耗量---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="新装刀片开始" />
+                <s:NumberBox
+                    Grid.Row="5"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.WearAmountTotal, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="上次测高开始" />
+                <s:NumberBox
+                    Grid.Row="7"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.WearAmountLastSetup, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="13"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="目前刀刃露出量" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="15"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.BladeOutNow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="17"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="mm" />
+                
+                <TextBlock Grid.Row="11" Grid.Column="13" Text="磨耗极限量" Style="{StaticResource AltimetryFont}"/>
+                <s:NumberBox Grid.Row="11" Grid.Column="15" IsEnabled="False" Value="{Binding BladeManager.Z2BladeInfoItem.WearLimit,Mode=OneWay}"/>
+                <TextBlock Grid.Row="11" Grid.Column="17" Text="mm" Style="{StaticResource AltimetryFont}"/>
+
+                <TextBlock Grid.Row="13" Grid.Column="13" Text="刀刃必需值" Style="{StaticResource AltimetryFont}"/>
+                <s:NumberBox Grid.Row="13" Grid.Column="15" IsEnabled="False" Value="{Binding BladeManager.Z2BladeInfoItem.BladeLimit}"/>
+                <TextBlock Grid.Row="13" Grid.Column="17" Text="mm" Style="{StaticResource AltimetryFont}"/>
+
+
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="---累计切割---" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="新装刀片开始" />
+                <s:NumberBox
+                    Grid.Row="5"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLength, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="7"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLines, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="上次测高开始" />
+                <s:NumberBox
+                    Grid.Row="9"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLengthSetup, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="9"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="11"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLinesSetup, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="11"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+                <TextBlock
+                    Grid.Row="13"
+                    Grid.Column="19"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="从清零开始" />
+                <s:NumberBox
+                    Grid.Row="13"
+                    Grid.Column="21"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLengthReset, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="13"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="m" />
+                <s:NumberBox
+                    Grid.Row="15"
+                    Grid.Column="21"
+                    DecimalPlaces="0"
+                    IsEnabled="False"
+                    Value="{Binding BladeManager.Z2BladeInfoItem.CumulativeCutLinesReset, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Grid.Row="15"
+                    Grid.Column="23"
+                    Style="{StaticResource AltimetryFont}"
+                    Text="lines" />
+
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

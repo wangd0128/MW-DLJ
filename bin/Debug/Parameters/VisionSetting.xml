@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VisionSetting xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LowItem>
+    <CameraFocus>15.9459</CameraFocus>
+    <PortName>COM9</PortName>
+    <FocusCount>21</FocusCount>
+    <AutoFocusStep>5</AutoFocusStep>
+    <InitialPos>0</InitialPos>
+    <InitialSpeed>5</InitialSpeed>
+    <SamplingSpeed>0.08</SamplingSpeed>
+    <RetSpeed>5</RetSpeed>
+    <Sigma>0</Sigma>
+    <Threshold>0</Threshold>
+    <ChannelIndex>8</ChannelIndex>
+    <IsOnlyBySetting>false</IsOnlyBySetting>
+  </LowItem>
+  <HighItem>
+    <CameraFocus>16.0835</CameraFocus>
+    <PortName>COM9</PortName>
+    <FocusCount>40</FocusCount>
+    <AutoFocusStep>5</AutoFocusStep>
+    <InitialPos>7.4</InitialPos>
+    <InitialSpeed>5</InitialSpeed>
+    <SamplingSpeed>0.2</SamplingSpeed>
+    <RetSpeed>5</RetSpeed>
+    <Sigma>1</Sigma>
+    <Threshold>0</Threshold>
+    <ChannelIndex>8</ChannelIndex>
+    <IsOnlyBySetting>true</IsOnlyBySetting>
+  </HighItem>
+  <VirtualLineItem>
+    <VirtualHeight>0</VirtualHeight>
+    <VirtualWidth>0</VirtualWidth>
+  </VirtualLineItem>
+  <CameraFocusCaliData>
+    <LowHighCameraOffset>-0.1376</LowHighCameraOffset>
+    <LaserHighCameraOffsetThin>0</LaserHighCameraOffsetThin>
+    <LaserHighCameraOffsetWide>0</LaserHighCameraOffsetWide>
+  </CameraFocusCaliData>
+</VisionSetting>

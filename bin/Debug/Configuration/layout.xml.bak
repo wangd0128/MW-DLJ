@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Layout Version="1.0.0.211015" MachineId="123456789">
+  <Header Title="SDC1B">
+    <HeaderItem Id="EMO"/>
+  </Header>
+  <Body>
+    <StatusBar>
+      <StatusLight Name="相机" Binding="Device1" />
+      <StatusLight Name="光源" Binding="Device2" />
+    </StatusBar>
+    <Pages>
+      <Page Name="主页" Target="Home" DisabledState="SemiRun;MaintanceRun"  UserRightId="PageHome" />
+      <Page Name="程式"  Target="Recipe" DisabledState="SemiRun;MaintanceRun" UserRightId="PageRecipe" />
+      <Page Name="参数设置" DisabledState="Run;SemiRun;MaintanceRun;ManualRun" UserRightId="PageParamSetting" >
+        <Menu>
+          <MenuItem Name="轴位置设置"     Target="AxisPositionParam"    UserRightId="MenuAxisPositionParamSetting"   />
+          <MenuItem Name="测高设置"       Target="SetupParam"           UserRightId="MenuSetupParamSetting"          />
+          <MenuItem Name="预切割设置"     Target="PreCutParam"          UserRightId="MenuPreCutParamSetting"         />
+          <MenuItem Name="用户参数"       Target="UserDefineParam"      UserRightId="MenuUserDefineParamSetting"     />
+          <MenuItem Name="功能选择"       Target="FunctionSelectParam"  UserRightId="FunctionSelectParamSetting"     />
+          <MenuItem Name="料盒设置"       Target="CassetteParam"        UserRightId="MenuCassetteParamSetting"       />
+          <MenuItem Name="传感器设置"     Target="SenserParam"          UserRightId="MenuSenserParamSetting"         />
+			<MenuItem Name="视觉设置"   Target="VisionSetting"   UserRightId="MenuVisionSetting"  />
+			<MenuItem Name="特殊选项"       Target="SpecialParam"         UserRightId="MenuSpecialParamSetting"        />
+          <!--<MenuItem Name="状态灯设置"     Target="StatusIndicatorParam" UserRightId="MenuStatusIndicatorParamSetting"/>-->
+        </Menu>
+      </Page>
+      <Page Name="维护" Target="Maintenance" DisabledState="Run;SemiRun;ManualRun" UserRightId="PageMaintenance" >
+        <Menu  ItemContentOffset="20">
+          <MenuItem Name="IO维护"     Target="ElevatorMaintance"            UserRightId="MenuElevatorMaintance"       />
+          <MenuItem Name="端面修整"     Target="EndFaceDressingMaintance"     UserRightId="MenuEndFaceDressingMaintance"/>
+          <MenuItem Name="尺寸更换"     Target="SizeChangeMaintance"          UserRightId="MenuSizeChangeMaintance"     />
+			<MenuItem Name="相机标定"       Target="ProductCalib"         UserRightId="MenuProductCalib"       />
+          <!--<MenuItem Name="CCD标定" Target="CCDCalibViewSDC"            UserRightId="MenuCCDCalibViewSDC" />-->
+		  <!--<MenuItem Name="相机对焦维护" Target="ManualControlAutoFocusMaintance"  UserRightId="MenuAutoFocusMaintenance"/>-->
+		  <!--<MenuItem Name="刀位置标定" Target="BladeAndCameraOffsetMaintance"  UserRightId="MenuBladeAndCameraOffsetMaintance"/>-->
+	      <MenuItem Name="BBD测试"      Target="BBDTestMaintance"             UserRightId="MenuBBDTestMaintance"        />
+			<MenuItem Name="相机"      Target="CameraView"             UserRightId="CameraViewMaintance"        />
+	      <MenuItem Name="光源"      Target="Lamp"             UserRightId="LampMaintance"        />
+			<MenuItem Name="SubCT更换"      Target="SubChange"             UserRightId="MenuSubChange"        />
+			<!--<MenuItem Name="气缸示教"      Target="CylinderTeaching"             UserRightId="MenuSubChange"        />-->
+        </Menu>
+      </Page>
+      <Page Name="监控" DisabledState="SemiRun;MaintanceRun;ManualRun"  UserRightId="PageMonitor">
+        <Menu>
+          <MenuItem Name="IO状态"   Target="IOMonitor"        UserRightId="MenuIOMonitor"       />
+          <MenuItem Name="轴状态"   Target="AxisStateMonitor" UserRightId="MenuAxisStateMonitor"/>
+        </Menu>
+      </Page>
+      <Page Name="系统设置" DisabledState="Run;SemiRun;MaintanceRun;ManualRun" UserRightId="PageSystemSetting">
+        <Menu ItemContentOffset="10">
+          <!--<MenuItem Name="轴直线性验证"   Target="Straight"             UserRightId="MenuStraight"           />
+          <MenuItem Name="轴重复性验证"   Target="Repetitiveness"       UserRightId="MenuRepetitiveness"     />-->
+          <MenuItem Name="轴参数设置"     Target="AxisParameters"       UserRightId="MenuAxisParameters"     />
+	      <MenuItem Name="激光干涉仪"     Target="LaserInterferometer"  UserRightId="MenuLaserInterferometer"/>
+          <MenuItem Name="轴位置修正"     Target="BladeCalib"           UserRightId="MenuBladeCalib"         />
+          <MenuItem Name="设备参数"       Target="EquipmentParameters"  UserRightId="MenuEquipmentParameters"/>
+		  <MenuItem Name="示教参数"       Target="AxisTeachParameter"  UserRightId="MenuAxisTeachParameter"/>
+		  <MenuItem Name="维护"       Target="RepeatLocation"  UserRightId="MenuRepeatLocation"/>
+        </Menu>
+      </Page>
+    </Pages>
+    <ToolBox Target="ToolBox"/>
+  </Body>
+  <Footer Target="Footer" />
+</Layout>

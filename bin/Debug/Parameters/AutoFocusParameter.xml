@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<AutoFocusParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <TeachPosX>0</TeachPosX>
+    <TeachPosY>0</TeachPosY>
+    <TeachPosZ>0</TeachPosZ>
+    <WaitTime>0</WaitTime>
+    <IsSaveImage>false</IsSaveImage>
+  </Item>
+</AutoFocusParameter>

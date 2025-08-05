@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CameraCalibParam xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Datas>
+    <CameraCalibItem>
+      <Id>Low_CCD</Id>
+      <CameraWidth>1024</CameraWidth>
+      <CameraHeight>1024</CameraHeight>
+      <CameraFocusPos>16.558700561523438</CameraFocusPos>
+      <XDegSpace>0.3</XDegSpace>
+      <XSpace>0.3</XSpace>
+      <YSpace>0.3</YSpace>
+      <XDeg>-0.1262</XDeg>
+      <PixelX>-5.343</PixelX>
+      <PixelY>-5.344</PixelY>
+    </CameraCalibItem>
+    <CameraCalibItem>
+      <Id>High_CCD1</Id>
+      <CameraWidth>1024</CameraWidth>
+      <CameraHeight>1024</CameraHeight>
+      <CameraFocusPos>16.73590087890625</CameraFocusPos>
+      <XDegSpace>0.1</XDegSpace>
+      <XSpace>-0.1</XSpace>
+      <YSpace>0.1</YSpace>
+      <XDeg>0.0362</XDeg>
+      <PixelX>-0.539</PixelX>
+      <PixelY>-0.535</PixelY>
+    </CameraCalibItem>
+  </Datas>
+</CameraCalibParam>

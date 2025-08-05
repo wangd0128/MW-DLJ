@@ -1,0 +1,257 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManufacturerMaintenance.View.TorqueSettingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManufacturerMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d">
+    <Grid IsEnabled="{Binding PageEnable}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="0"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="料盒升降伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding TorqueSettingItem.Cassette,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="1" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="规整伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding TorqueSettingItem.Rail,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="3" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="取料手臂伺服力矩限制" Style="{StaticResource TextBlockStyle}" Visibility="{Binding Is1D}" Margin="0,20,0,0"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding TorqueSettingItem.Reclaiming,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1" Visibility="{Binding Is1D}" Margin="0,20,0,0"/>
+                        <TextBlock Grid.Row="5" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}" Visibility="{Binding Is1D}" Margin="0,20,0,0"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="上料Z轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding TorqueSettingItem.Load_Z,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="7" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="1" Text="搬运X轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding TorqueSettingItem.Transport_X,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="9" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="11" Grid.Column="1" Text="搬运Z轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding TorqueSettingItem.Transport_Z,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="11" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="13" Grid.Column="1" Text="主轴1电流限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding TorqueSettingItem.Main_1,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="13" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="15" Grid.Column="1" Text="主轴2电流限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="15" Grid.Column="3" Value="{Binding TorqueSettingItem.Main_2,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="15" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="17" Grid.Column="1" Text="Theta轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="17" Grid.Column="3" Value="{Binding TorqueSettingItem.Theta,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="17" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="19" Grid.Column="1" Text="X轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="19" Grid.Column="3" Value="{Binding TorqueSettingItem.X,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="19" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="21" Grid.Column="1" Text="Y1轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="21" Grid.Column="3" Value="{Binding TorqueSettingItem.Y1,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="21" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                    </Grid>
+
+                    <Grid Grid.Column="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="20"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Y2轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding TorqueSettingItem.Y2,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="1" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Z1轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding TorqueSettingItem.Z_1,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="3" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Z2轴伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="5" Grid.Column="3" Value="{Binding TorqueSettingItem.Z_2,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="5" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="清洗旋转伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding TorqueSettingItem.Cleaning_Turn,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="7" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="1" Text="清洗摆臂伺服力矩限制" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding TorqueSettingItem.Cleaning_Cover,Mode=TwoWay}" Minimum="0" Maximum="100" DecimalPlaces="1"/>
+                        <TextBlock Grid.Row="9" Grid.Column="5" Text="％" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="11" Grid.Column="1" Text="Y1轴间隙补偿" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding TorqueSettingItem.YGapOffset,Mode=TwoWay}" Minimum="-1" Maximum="1" DecimalPlaces="3"/>
+                        <TextBlock Grid.Row="11" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="13" Grid.Column="1" Text="Y1轴间隙补偿范围" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="13" Grid.Column="3" Value="{Binding TorqueSettingItem.YGapOffsetRange,Mode=TwoWay}" Minimum="0" Maximum="200" DecimalPlaces="3"/>
+                        <TextBlock Grid.Row="13" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="15" Grid.Column="1" Text="Y2轴间隙补偿" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="15" Grid.Column="3" Value="{Binding TorqueSettingItem.Y2GapOffset,Mode=TwoWay}" Minimum="-1" Maximum="1" DecimalPlaces="3"/>
+                        <TextBlock Grid.Row="15" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="17" Grid.Column="1" Text="Y2轴间隙补偿范围" Style="{StaticResource TextBlockStyle}"/>
+                        <s:NumberBox Grid.Row="17" Grid.Column="3" Value="{Binding TorqueSettingItem.Y2GapOffsetRange,Mode=TwoWay}" Minimum="0" Maximum="200" DecimalPlaces="3"/>
+                        <TextBlock Grid.Row="17" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" Content="BBD测试" TopLeftContent="F2" Click="{s:Action BBDTestCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" Content="选配功能" TopLeftContent="F3" Click="{s:Action OptionalFunctionCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="5"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="7"  Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="9"  Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action SaveData}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

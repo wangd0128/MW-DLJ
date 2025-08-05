@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Paths>
+  <RootPath>Configuration\OmronConfig\</RootPath>
+  <CodeGeneratePath>..\..\CodeGenerate.exe</CodeGeneratePath>
+  <startupPath>Configuration\OmronConfig\startup.xml</startupPath>
+  <modulePath>Configuration\OmronConfig\module.xml</modulePath>
+</Paths>

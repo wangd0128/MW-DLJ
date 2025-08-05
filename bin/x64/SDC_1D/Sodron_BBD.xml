@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Sodron_BBD</name>
+    </assembly>
+    <members>
+        <member name="T:Sodron_BBD.Command">
+            <summary>
+            发送指令类
+            </summary>
+            <param> </param>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Sodron_BBD.Command.#ctor(System.Int32,System.Int32,System.Int32)" -->
+        <member name="T:Sodron_BBD.Response">
+            <summary>
+            接收指令类
+            </summary>
+            <param> </param>
+        </member>
+        <member name="T:Sodron_BBD.ErrorEvent">
+            <summary>
+            通讯错误类,读取当前的错误类型
+            </summary>
+            <param> </param>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.GetInstance">
+            <summary>
+            获取BoardManager类实例
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.UpdatePredictedValueY1">
+            <summary>
+            读取Y1传感器感光量预测值   00 55 01 09 00 01 FF FF
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.GetAlarmState">
+            <summary>
+            表示读取当前传感器的当前报警状态(轮询方式读取，5秒查询一次)  00 55 01 0D 00 01 FF FF	 
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.GetNowOutMode">
+            <summary>
+            读取传感器输出模式  00 55 01 0C 00 01 FF FF
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.GetNowWorkMode">
+            <summary>
+            读取当前传感器工作模式 00 55 01 0B 00 01 FF FF 	
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.UpdatePredictedValueY2">
+            <summary>
+            读取Y2传感器感光量预测值 00 99 01 09 00 01 FF FF   
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.LowpowerMode_Set">
+            <summary>
+            低功耗模式	00 55 01 07 00 01 FF FF
+            读取当前传感器工作模式 00 55 01 0B 00 01 FF FF 	
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.DebugMode_Set">
+            <summary>
+            调试模式 00 55 01 07 00 03 FF FF
+            读取当前传感器工作模式 00 55 01 0B 00 01 FF FF 	
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.workMode_Set">
+            <summary>
+            工作模式	00 55 01 07 00 02 FF FF
+            读取当前传感器工作模式 00 55 01 0B 00 01 FF FF 	
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.Y1Autoteach">
+            <summary>
+            Y1自动示教  00 55 01 03 00 01 FF FF
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.Y2Autoteach">
+            <summary>
+            传感器Y2自动示教感光度为100%, 00 99 01 03 00 01 FF FF	
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.OutSelflockingMode">
+            <summary>
+            报警输出自锁模式 00 55 01 08 00 01 FF FF
+            读取传感器输出模式  00 55 01 0C 00 01 FF FF
+            </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.alarmReset">
+             <summary>
+            传感器Y1报警的动作关闭   00 55 01 06 FF FF FF FF 
+            传感器Y2报警的动作关闭   00 99 01 06 FF FF FF FF 
+             </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.OutSelfresetMode">
+             <summary>
+            报警输出自复位模式  00 55 01 08 00 02 FF FF
+             读取传感器输出模式  00 55 01 0C 00 01 FF FF
+             </summary>
+        </member>
+        <member name="M:Sodron_BBD.BoardManager.ReadWearThValue">
+             <summary>
+            读取Y1磨损阈值	00 55 01 05 00 01 FF FF
+            读取Y2磨损阈值	00 99 01 05 00 01 FF FF
+             </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Sodron_BBD.BoardManager.WriteWearThValue(System.Int32,System.Int32)" -->
+        <member name="M:Sodron_BBD.BoardManager.Time_AutoSet">
+             <summary>
+            控制时间与上位机时间同步功能，用于记录数据的时间	00 55 01 0A 16 05 04 0B 10 06 FF FF
+            表示同步控制器的时间为22年5月4日11点16分06秒
+            一小时同步一次
+             </summary>
+        </member>
+    </members>
+</doc>

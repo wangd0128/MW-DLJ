@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<AlignInfoRecipe xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ThetaAdjustXAmplitudePercent>70</ThetaAdjustXAmplitudePercent>
+  <LowAngleAlignInfoItem>
+    <LowCenterOffsetX>0</LowCenterOffsetX>
+    <LowCenterOffsetY>0</LowCenterOffsetY>
+    <Exposure>500</Exposure>
+    <Gain>1</Gain>
+    <AngleLimit>0</AngleLimit>
+    <LightConfigItemCollection />
+    <ModelFileName>\LowAngle\Model0</ModelFileName>
+    <Score>80</Score>
+    <SprialX>0</SprialX>
+    <SprialY>0</SprialY>
+    <AdjustWindowWidth>0</AdjustWindowWidth>
+    <AdjustWindowHeight>0</AdjustWindowHeight>
+  </LowAngleAlignInfoItem>
+  <HighAngleAlignInfoItem>
+    <HighAngleCHInfoItemCollection />
+  </HighAngleAlignInfoItem>
+  <EdgePatternInfoRecipe>
+    <PatternPointX>0</PatternPointX>
+    <PatternPointY>0</PatternPointY>
+    <RotateInterval>0</RotateInterval>
+    <WaferCenterLimitX>0</WaferCenterLimitX>
+    <WaferCenterLimitY>0</WaferCenterLimitY>
+    <WaferRadiusLimit>0</WaferRadiusLimit>
+    <Exposure>0</Exposure>
+    <Gain>0</Gain>
+    <ModelFileName>\Edge\Model0</ModelFileName>
+    <LightConfigItemCollection />
+  </EdgePatternInfoRecipe>
+  <AlignModel>Normal</AlignModel>
+  <AlignType>A</AlignType>
+  <AlignLimitSeconds>90</AlignLimitSeconds>
+  <AutoRetryTimes>3</AutoRetryTimes>
+  <YLimit>0.004</YLimit>
+  <ThetaLimit>0.0006</ThetaLimit>
+  <StepInspectXDieCount>0</StepInspectXDieCount>
+  <StepInspectYDieCount>0</StepInspectYDieCount>
+  <StepInspectLimit>0.006</StepInspectLimit>
+  <AutoFocusTiming>BY_DEVICE</AutoFocusTiming>
+  <AutoFocusMode>WORK</AutoFocusMode>
+  <AutoFocusRange>0.1</AutoFocusRange>
+  <AutoFocusStep>0.05</AutoFocusStep>
+  <ByPointDistance>0</ByPointDistance>
+  <AFInitialPosOffset>0</AFInitialPosOffset>
+</AlignInfoRecipe>

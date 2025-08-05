@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FunctionSelectParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <_nCSIsWork>true</_nCSIsWork>
+    <IsOnlyCut>false</IsOnlyCut>
+    <AligAutoFocus>false</AligAutoFocus>
+    <AlignIsWork>false</AlignIsWork>
+    <CutIsWork>true</CutIsWork>
+    <CleanIsWork>false</CleanIsWork>
+    <Axis_Main_1IsWork>true</Axis_Main_1IsWork>
+    <Axis_Main_2IsWork>true</Axis_Main_2IsWork>
+    <Z1BBDIsWork>true</Z1BBDIsWork>
+    <Z2BBDIsWork>true</Z2BBDIsWork>
+    <NCSIsWork>true</NCSIsWork>
+    <UVIsWork>false</UVIsWork>
+    <BarcodeIsWork>false</BarcodeIsWork>
+    <CutIonicWindIsWork>true</CutIonicWindIsWork>
+    <CleanIonicWindIsWork>true</CleanIonicWindIsWork>
+    <TapeCutHairlineAdjustIsWork>true</TapeCutHairlineAdjustIsWork>
+    <IsMainAxisVoltageCheck>false</IsMainAxisVoltageCheck>
+    <CutTableWaterCurtainIsWork>true</CutTableWaterCurtainIsWork>
+    <WarmUpIsWork>false</WarmUpIsWork>
+    <CutCH1>true</CutCH1>
+    <CutCH2>true</CutCH2>
+    <IsEnable>false</IsEnable>
+    <UseEscapeHeight>false</UseEscapeHeight>
+    <CleanCurtain>false</CleanCurtain>
+  </Item>
+</FunctionSelectParameter>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<StraightnessData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsManualCreated>false</IsManualCreated>
+  <Rows>1</Rows>
+  <RowStep xsi:nil="true" />
+  <Columns xsi:nil="true" />
+  <ColumnStep xsi:nil="true" />
+  <Times>1</Times>
+  <Speed>0.1</Speed>
+  <CameraZPos>3.63</CameraZPos>
+  <Mean_offset xsi:nil="true" />
+  <Max_offset xsi:nil="true" />
+</StraightnessData>

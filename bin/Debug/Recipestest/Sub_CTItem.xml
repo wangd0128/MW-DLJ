@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Sub_CTItem xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BladeConditioning>true</BladeConditioning>
+  <AutoSetupBefore>true</AutoSetupBefore>
+  <AutoSetupAfter>true</AutoSetupAfter>
+  <SetModel>FollowZ1</SetModel>
+  <Sub_CTLength_Z1>0</Sub_CTLength_Z1>
+  <Sub_CTLength_Z2>0</Sub_CTLength_Z2>
+  <Sub_CTLines_Z1>0</Sub_CTLines_Z1>
+  <Sub_CTLines_Z2>0</Sub_CTLines_Z2>
+  <Sub_CTPitch_Z1>0.5</Sub_CTPitch_Z1>
+  <Sub_CTPitch_Z2>0.5</Sub_CTPitch_Z2>
+  <Sub_CTBladeHigh_Z1>0.7</Sub_CTBladeHigh_Z1>
+  <Sub_CTBladeHigh_Z2>0.7</Sub_CTBladeHigh_Z2>
+  <Sub_CTLinesBladeChange_Z1>5</Sub_CTLinesBladeChange_Z1>
+  <Sub_CTLinesBladeChange_Z2>5</Sub_CTLinesBladeChange_Z2>
+  <Sub_CTLinesCutting_Z1>2</Sub_CTLinesCutting_Z1>
+  <Sub_CTLinesCutting_Z2>2</Sub_CTLinesCutting_Z2>
+  <Z1SubTCSharpenSpeed>5</Z1SubTCSharpenSpeed>
+  <Z2SubTCSharpenSpeed>5</Z2SubTCSharpenSpeed>
+  <Z1IsEnable>true</Z1IsEnable>
+  <Z2IsEnable>true</Z2IsEnable>
+</Sub_CTItem>

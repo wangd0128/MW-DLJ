@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<framework>
+  <servername>Repair</servername>
+  <version>1.0.00</version>
+  <object-definition>
+    <core>Configuration\OmronConfig\core.xml</core>
+    <module>Configuration\OmronConfig\module.xml</module>
+    <business>Configuration\OmronConfig\business.xml</business>
+  </object-definition>
+  <modulelist>
+    <module enabled="True">PLC1Module</module>
+  </modulelist>
+</framework>

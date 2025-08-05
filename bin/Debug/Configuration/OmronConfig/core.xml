@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<objects xmlns="http://www.springframework.net"
+         xmlns:db="http://www.springframework.net/database">
+
+  <object id="AbstractService" type="CPC.Core.General.AbstractService,CPC.Core" abstract="true">
+    <property name="QueueServer"  ref="QueueServer"></property>
+  </object>
+
+  <object id="MessageServer" type="CPC.Core.Message.MessageServer,CPC.Core" init-method="Init" >
+    <property name="ConfigFileName" value="Configuration\OmronConfig\MessageMapping\PLC_Message.xml"></property>
+  </object>
+  <object id="QueueServer" type="CPC.Core.Queue.QueueServer,CPC.Core" init-method="Init" >
+  </object>
+</objects>

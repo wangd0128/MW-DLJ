@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.Recipe.View.RecipeInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.Recipe.View"
+             xmlns:enumType ="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.Recipe.ViewModel"
+             xmlns:mwControl="http://www.maxwell.com/controls"
+             xmlns:s="http://www.maxwell-gp.com/"
+             d:DataContext="{d:DesignInstance Type=viewmodel:RecipeInfoViewModel}"
+             mc:Ignorable="d" 
+             x:Name="recipeInfoDataConext" Unloaded="{s:Action RecipeViewUnloaded}">
+    <UserControl.Resources>
+        <uiHelper:EnumToBool x:Key="enumToBool"/>
+        <ObjectDataProvider x:Key="CutTypeEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="enumType:CutType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <uiHelper:EnumDescriptionConverter x:Key="enumDescriptionConverter"/>
+        <mwControl:BoolInverterConverter x:Key="boolInverterConverter"/>
+        <uiHelper:MultiBoolConverter x:Key="multiBoolConverter" IsAndOr="False" ResponseResults="True"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <!--主体内容-->
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Border.IsEnabled>
+                <MultiBinding Converter="{StaticResource multiBoolConverter}">
+                    <Binding Source="{x:Static mwControl:UIControlManager.Instance}" Path="IsReadOnly" Mode="OneWay" UpdateSourceTrigger="PropertyChanged"/>
+                    <Binding  Path="IsReadOnly" Mode="OneWay" UpdateSourceTrigger="PropertyChanged"/>
+                </MultiBinding>
+            </Border.IsEnabled>
+            <local:RecipeInfoUC DataContext="{Binding Parameter}"/>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" TopLeftContent="" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Content="切割参数2" TopLeftContent="F2" IconGeometry="{StaticResource SemiAutoCuttingViewF8Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action RecipeInfo2Cmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="对准参数" TopLeftContent="F3" IconGeometry="{StaticResource RecipeInfoViewF3Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action WaferAlignParameterCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Content="清洗参数" TopLeftContent="F4" IconGeometry="{StaticResource RecipeInfoViewF4Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action CleaningParameterCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Content="Sub Index"  IsEnabled="{Binding Parameter.CutMode , Converter={StaticResource enumToBool},ConverterParameter={x:Static enumType:CutMode.Sub_Index}}" TopLeftContent="F5" IconGeometry="{StaticResource RecipeInfoViewF5Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action SubIndexCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Command="{s:Action ThicknessMeasureAction}" Grid.Row="3" Grid.Column="1" Content="厚度测量" TopLeftContent="F6" IconGeometry="{StaticResource RecipeInfoViewF6Geometry}" Style="{StaticResource BottomButtonStyle}" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Content="预切割" TopLeftContent="F7" IconGeometry="{StaticResource ParameterSettingF3Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action PreCutParamCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Content="刀痕检测" TopLeftContent="F8" IconGeometry="{StaticResource RecipeInfoViewF8Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action KerfCheckCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Content="尺寸测量" TopLeftContent="F10" IconGeometry="{StaticResource RecipeInfoViewF10Geometry}" Style="{StaticResource BottomButtonStyle}" Command="{s:Action ManualMeasurementCmd}" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <!--右侧控制栏-->
+        <Grid Grid.Row="0" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="1" Content="切割类型" HorizontalAlignment="Center" />
+            <ComboBox SelectedValue="{Binding Parameter.SelectedCutType}" ItemsSource="{Binding Source={StaticResource CutTypeEnum}}" Grid.Row="3" IsEnabled="{Binding IsReadOnly, Converter={StaticResource boolInverterConverter}}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource enumDescriptionConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <s:IconButton Grid.Row="5" Style="{StaticResource RightButtonStyle}" Command="{s:Action SaveData}" IconGeometry="{StaticResource ENTERGeometry}" IconText="ENTER" Background="#6734ff" IsEnabled="{Binding Source={x:Static mwControl:UIControlManager.Instance}, Path=IsReadOnly, Converter={StaticResource boolInverterConverter}}"/>
+            <s:IconButton Grid.Row="7" Style="{StaticResource RightButtonStyle}" Command="{s:Action Goback}" IconGeometry="{StaticResource EXITGeometry}" IconText="EXIT" Background="#ffad01"/>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

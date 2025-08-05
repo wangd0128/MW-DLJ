@@ -1,0 +1,481 @@
+﻿using Maxwell.SemiFramework.Data.SemiTermDef;
+using MwFramework.Device;
+using MwFramework.ManagerService;
+using MXSDC2023.BLL;
+using MXSDC2023.BLL.DeviceOperator;
+using MXSDC2023.Common;
+using MXSDC2023.Device;
+using MXSDC2023.Models.PublishEvent;
+using Stylet;
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Maxwell.SemiFramework.Data.Events;
+using Maxwell.SemiFramework.Models.Helper;
+using Maxwell.SemiFramework.UIComponent.Components.ViewModel;
+using StyletIoC;
+using MwFramework.Device.Drivers;
+using MXSDC2023.BLL.ManualOperation;
+using MXSDC2023.Models.Parameter.Recipe;
+using MXSDC2023.Models.EnumType;
+using Maxwell.SemiFramework.Data.Common;
+using Maxwell.SemiFramework.Data.Recipes;
+using MXSDC2023.Models.ProcessData;
+
+namespace MXSDC2023.UIComponent.HomePage.ViewModel
+{
+    /// <summary>
+    /// 轴运动控件
+    /// </summary>
+    public class AxisControlViewModel : Screen
+    {
+        #region Fields
+
+        /// <summary>
+        /// 业务入口
+        /// </summary>
+        private SDCManager _sdcManager = null;
+        private GroupService _groupService;
+        private IAxis _axisX;
+        private IAxis _axisY;
+        private IAxis _axisZ;
+        private IAxis _axisTheta;
+        private Func<bool, bool, Tuple<double, double>> _getStepValue;
+        private Func<bool, Tuple<double>> _getStepZValue;
+        private Func<bool, bool, Tuple<double>> _getStepThetaValue;
+        private Func<bool, bool, Tuple<double, double>> _getSCRStepValue;
+
+        /// <summary>
+        /// 事件聚合器
+        /// </summary>
+        private IEventAggregator _eventAggregator;
+
+        #endregion
+
+        #region Porpertys
+
+        /// <summary>
+        /// X轴
+        /// </summary>
+        public IAxis AxisX
+        {
+            get { return _axisX; }
+            set { SetAndNotify(ref _axisX, value); }
+        }
+
+        /// <summary>
+        /// Y轴
+        /// </summary>
+        public IAxis AxisY
+        {
+            get { return _axisY; }
+            set { SetAndNotify(ref _axisY, value); }
+        }
+
+        /// <summary>
+        /// Z轴
+        /// </summary>
+        public IAxis AxisZ
+        {
+            get { return _axisZ; }
+            set { SetAndNotify(ref _axisZ, value); }
+        }
+
+        /// <summary>
+        /// theta轴
+        /// </summary>
+        public IAxis AxisTheta
+        {
+            get { return _axisTheta; }
+            set { SetAndNotify(ref _axisTheta, value); }
+        }
+
+        /// <summary>
+        /// 获取步进
+        /// </summary>
+        public Func<bool, bool, Tuple<double, double>> GetStepValue
+        {
+            get { return _getStepValue; }
+            set { SetAndNotify(ref _getStepValue, value); }
+        }
+
+        /// <summary>
+        /// 获取Z方向步进
+        /// </summary>
+        public Func<bool, Tuple<double>> GetStepZValue
+        {
+            get { return _getStepZValue; }
+            set { SetAndNotify(ref _getStepZValue, value); }
+        }
+
+        /// <summary>
+        /// 获取Theta轴步进
+        /// </summary>
+        public Func<bool, bool, Tuple<double>> GetStepThetaValue
+        {
+            get { return _getStepThetaValue; }
+            set { SetAndNotify(ref _getStepThetaValue, value); }
+        }
+
+        /// <summary>
+        /// 获取SCR步进
+        /// </summary>
+        public Func<bool, bool, Tuple<double, double>> GetSCRStepValue
+        {
+            get { return _getSCRStepValue; }
+            set { SetAndNotify(ref _getSCRStepValue, value); }
+        }
+
+        private Func<IAxis, Tuple<double, double, double>> _axisPOVelocity;
+
+        /// <summary>
+        /// 不同相机不同轴速度
+        /// </summary>
+        public Func<IAxis, Tuple<double, double, double>> AxisPOVelocity
+        {
+            get { return _axisPOVelocity; }
+            set { SetAndNotify(ref _axisPOVelocity, value); }
+        }
+
+        private bool _isMovingEnable = false;
+
+        public bool IsMovingEnable
+        {
+            get { return _isMovingEnable; }
+            set { SetAndNotify(ref _isMovingEnable, value); }
+        }
+
+        /// <summary>
+        /// initialize function
+        /// </summary>
+        /// <param name="eventAggregator">事件聚合器</param>
+        public AxisControlViewModel(IEventAggregator eventAggregator)
+        {
+            _eventAggregator = eventAggregator;
+
+            _sdcManager = SDCManager.Instance;
+            _groupService = IoC.Get<GroupService>();
+            AxisX = _groupService.GetAxisId(8);
+            AxisY = _groupService.GetAxisId(9);
+            AxisZ = _groupService.GetAxisId(11);
+            AxisTheta = _groupService.GetAxisId(7);
+            AxisTheta.StateChanged -= AxisTheta_StateChanged;
+            AxisTheta.StateChanged += AxisTheta_StateChanged;
+            this.GetStepValue = new Func<bool, bool, Tuple<double, double>>(GetStepDistance);
+            this.GetStepZValue = new Func<bool, Tuple<double>>(GetStepZDistance);
+            this.GetStepThetaValue = new Func<bool, bool, Tuple<double>>(GetStepThetaAngle);
+            this.GetSCRStepValue = new Func<bool, bool, Tuple<double, double>>(GetStepSCRValue);
+            this.AxisPOVelocity = new Func<IAxis, Tuple<double, double, double>>(GetAxisPOVel);
+        }
+
+        #endregion
+
+        #region Public Function
+
+        /// <summary>
+        /// 返回步进值
+        /// </summary>
+        /// <param name="isXClick">x/y触发运动</param>
+        /// <param name="isPositive">正方向/反方向</param>
+        /// <returns>步进值</returns>
+        public Tuple<double, double> GetStepDistance(bool isXClick, bool isPositive)
+        {
+            try
+            {
+                _eventAggregator?.PublishOnUIThread(new CameraContinueShowEvent());
+
+                //double currentAngle = _sdcManager.DeviceManager.AxisMotion.GetAxisCurrentPos(_sdcManager.DeviceManager.GetAxisByName(AxisName.Axis_Theta));
+                //var chParameter = _sdcManager.ParamterManager.Parameter.WaferInfoItem.ChannelInfoItemList.Find(r => r.WaferChannel == EChannelType.CH1);
+                //double angle = chParameter.Angle + chParameter.AngleOffset;
+                //double tem = currentAngle % 90.0;
+
+                if(_sdcManager.ProcessEnter.State == Models.EnumType.ProcessState.Pause)
+                {
+                    var channel = _sdcManager.ProcessData.CurrentChannel;
+                    if(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.CutMode == CutMode.A)
+                    {
+                        ProcessTempData processTempData = IoC.Get<ProcessTempData>();
+                        double step = processTempData.CHStepDic[channel];
+
+                        if (channel == EChannelType.CH1)
+                        {
+                            return new Tuple<double, double>(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch2Index, step);
+                        }
+                        else
+                        {
+<<<<<<< HEAD
+                            return new Tuple<double, double>(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch1Index, step);
+=======
+                            return new Tuple<double, double>(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch1Index, _sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch2Index);
+>>>>>>> origin/temp-wdj-NewUI
+                        }
+                    }
+                    else
+                    {
+                        Sub_IndexItem sub_IndexItem = _sdcManager.ParamterManager.Parameter.Sub_IndexItem;
+
+                        if (channel == EChannelType.CH1)
+                        {
+                            return new Tuple<double, double>(sub_IndexItem.CH2Parameter.StepTotal, sub_IndexItem.CH1Parameter.StepTotal);
+                        }
+                        else if (channel == EChannelType.CH2)
+                        {
+                            return new Tuple<double, double>(sub_IndexItem.CH1Parameter.StepTotal, sub_IndexItem.CH2Parameter.StepTotal);
+                        }
+                        else if (channel == EChannelType.CH3)
+                        {
+                            return new Tuple<double, double>(sub_IndexItem.CH4Parameter.StepTotal, sub_IndexItem.CH3Parameter.StepTotal);
+                        }
+                        else 
+                        {
+                            return new Tuple<double, double>(sub_IndexItem.CH3Parameter.StepTotal, sub_IndexItem.CH4Parameter.StepTotal);
+                        }
+                    }              
+                }
+                else
+                {
+                    if (_sdcManager.ProcessData.UIShowChannel == EChannelType.CH1)
+                    {
+                        return new Tuple<double, double>(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch2Index, _sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch1Index);
+                    }
+                    else
+                    {
+                        return new Tuple<double, double>(_sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch1Index, _sdcManager.ParamterManager.Parameter.RecipeInfoItem.Ch2Index);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogService.LogInfoException(ex);
+                return new Tuple<double, double>(0, 0);
+            }
+        }
+
+        /// <summary>
+        /// 返回Z轴步进值
+        /// </summary>
+        /// <param name="isPositive">正/反方向</param>
+        /// <returns>步进值</returns>
+        public Tuple<double> GetStepZDistance(bool isPositive)
+        {
+            _eventAggregator?.PublishOnUIThread(new CameraContinueShowEvent());
+
+            return new Tuple<double>(0.08);
+        }
+
+        /// <summary>
+        /// 返回Theta轴步进
+        /// </summary>
+        /// <param name="isSCR">是否为SCR</param>
+        /// <param name="isPositive">正/反方向</param>
+        /// <returns>步进值</returns>
+        public Tuple<double> GetStepThetaAngle(bool isSCR, bool isPositive)
+        {
+            _eventAggregator?.PublishOnUIThread(new CameraContinueShowEvent());
+
+            //SCR为1°步进 Index为90°步进
+            if (isSCR)
+            {
+                return new Tuple<double>(1);
+            }
+            else
+            {
+                return new Tuple<double>(90);
+            }
+        }
+
+        /// <summary>
+        /// 返回SCR步进
+        /// </summary>
+        /// <param name="isXClick">是否是X轴</param>
+        /// <param name="isPositive">正/反方向</param>
+        /// <returns>步进值</returns>
+        public Tuple<double, double> GetStepSCRValue(bool isXClick, bool isPositive)
+        {
+            _eventAggregator?.PublishOnUIThread(new CameraContinueShowEvent());
+
+            double width = 0d;
+            double height = 0d;
+
+            //获取相机ROI大小 计算九宫格步进
+            long px = 0;
+            long py = 0;
+            long pcx = 0;
+            long pcy = 0;
+
+            // TODO:获取视野长宽
+            if (Maxwell.SemiFramework.UIComponent.UIHelper.CameraVisionHelper.CameraId == _sdcManager.DeviceManager.Camera_Low.Id)
+            {
+                _sdcManager.DeviceManager.Camera_Low.Camera.GetRoi(ref px, ref py, ref pcx, ref pcy);
+
+                Algorithm.Instance.GetCameraScale(_sdcManager.DeviceManager.Camera_Low.Id, out double scaleX, out double scaleY);
+
+                width = Math.Abs(scaleX * (pcx - px));
+                height = Math.Abs(scaleY * (pcy - py));
+            }
+            else if (Maxwell.SemiFramework.UIComponent.UIHelper.CameraVisionHelper.CameraId == _sdcManager.DeviceManager.Camera_Hight.Id)
+            {
+                _sdcManager.DeviceManager.Camera_Hight.Camera.GetRoi(ref px, ref py, ref pcx, ref pcy);
+
+                Algorithm.Instance.GetCameraScale(_sdcManager.DeviceManager.Camera_Hight.Id, out double scaleX, out double scaleY);
+
+                width = Math.Abs(scaleX * (pcx - px));
+                height = Math.Abs(scaleY * (pcy - py));
+            }
+
+            return new Tuple<double, double>(width, height);
+        }
+
+
+        /// <summary>
+        /// 根据轴获得Scan移动速度
+        /// </summary>
+        /// <param name="axis">当前轴</param>
+        /// <returns>速度</returns>
+        public Tuple<double, double, double> GetAxisPOVel(IAxis axis)
+        {
+            _eventAggregator?.PublishOnUIThread(new CameraContinueShowEvent());
+
+            var selectCameraID = Maxwell.SemiFramework.UIComponent.UIHelper.CameraVisionHelper.CameraId;
+            var lowVel = axis.PO.GetCardSettingPO().LowJogPara.Velocity;
+            var midVel = axis.PO.GetCardSettingPO().MidJogPara.Velocity;
+            var highVel = axis.PO.GetCardSettingPO().HighJogPara.Velocity;
+
+            if (selectCameraID.Equals(this._sdcManager.DeviceManager.Camera_Hight.Id))
+            {
+                return new Tuple<double, double, double>(lowVel / 10, midVel / 10, highVel / 10);
+            }
+            else if (selectCameraID.Equals(this._sdcManager.DeviceManager.Camera_Low.Id))
+            {
+                return new Tuple<double, double, double>(lowVel, midVel, highVel);
+            }
+            else
+            {
+                return new Tuple<double, double, double>(0, 0, 0);
+            }
+        }
+
+        /// <summary>
+        /// 上手臂移动
+        /// </summary>
+        public void UpperArmMoveAction()
+        {
+            try
+            {
+                if (ManualOperationManager.Instance.IsRunning)
+                {
+                    LogService.LogShowString("手动操作运行中，请勿操作其他界面");
+                    return;
+                }
+
+                TaskHelper.TaskRunWithoutToken("UpperArmMove", () => { ManualOperationManager.Instance.UpperArmMove(); });
+            }
+            catch (Exception ex)
+            {
+                LogService.LogInfoException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 下手臂移动
+        /// </summary>
+        public void LowerArmMoveAction()
+        {
+            try
+            {
+                if (ManualOperationManager.Instance.IsRunning)
+                {
+                    LogService.LogShowString("手动操作运行中，请勿操作其他界面");
+                    return;
+                }
+
+                TaskHelper.TaskRunWithoutToken("LowerArmMove", () => { ManualOperationManager.Instance.LowerArmMove(); });
+            }
+            catch (Exception ex)
+            {
+                LogService.LogInfoException(ex);
+            }
+        }
+
+        #region 页面跳转
+
+        #endregion
+        #endregion
+
+        #region Private Function
+
+        /// <summary>
+        /// 后台的页面加载时机
+        /// </summary>
+        protected override void OnViewLoaded()
+        {
+            IsMovingEnable = _sdcManager.ProcessEnter.State != Models.EnumType.ProcessState.Running && _sdcManager.ProcessAlignMotion.State != Models.EnumType.ProcessState.Running;
+
+            _sdcManager.ProcessEnter.FullProcessStateChanged -= ProcessEnter_FullProcessStateChanged;
+            _sdcManager.ProcessEnter.FullProcessStateChanged += ProcessEnter_FullProcessStateChanged;
+
+            _sdcManager.ProcessAlignMotion.FullProcessStateChanged -= ProcessAlignMotion_FullProcessStateChanged;
+            _sdcManager.ProcessAlignMotion.FullProcessStateChanged += ProcessAlignMotion_FullProcessStateChanged;
+
+            AxisTheta_StateChanged(string.Empty);
+
+            base.OnViewLoaded();
+        }
+
+        /// <summary>
+        /// 界面Unload
+        /// </summary>
+        public void UnloadView()
+        {
+            _sdcManager.ProcessEnter.FullProcessStateChanged -= ProcessEnter_FullProcessStateChanged;
+
+            _sdcManager.ProcessAlignMotion.FullProcessStateChanged -= ProcessAlignMotion_FullProcessStateChanged;
+        }
+
+        /// <summary>
+        /// 监控Theta轴变更
+        /// </summary>
+        /// <param name="obj">输入参数 </param>
+        private void AxisTheta_StateChanged(string obj)
+        {
+            var currentAngle = _sdcManager.DeviceManager.AxisMotion.GetAxisCurrentPos(this.AxisTheta);
+
+            //规避角度大于135的情况，CH1:（~，45] && (135,225]、CH2：（45,135] && （225,~）
+            currentAngle = currentAngle - 135.0 > 0 ? currentAngle - 135 : currentAngle;
+            EChannelType channelType;
+            var temp = currentAngle / 45;
+            var remainder = currentAngle % 45;
+            channelType = temp < 1 || (temp > 3 && temp < 5) || ((temp == 1.0 || temp == 5.0) && (remainder == 0.0)) ? EChannelType.CH1 : EChannelType.CH2;
+            if (_sdcManager.ProcessData.UIShowChannel != channelType)
+            {
+                App.Current.Dispatcher?.Invoke(() =>
+                {
+                    _sdcManager.ProcessData.UIShowChannel = channelType;
+                });
+            }
+        }
+
+        /// <summary>
+        /// 目标识别验证流程状态变化事件
+        /// </summary>
+        /// <param name="obj">变化后状态</param>
+        private void ProcessAlignMotion_FullProcessStateChanged(Models.EnumType.ProcessState obj)
+        {
+            IsMovingEnable = _sdcManager.ProcessEnter.State != Models.EnumType.ProcessState.Running && _sdcManager.ProcessAlignMotion.State != Models.EnumType.ProcessState.Running;
+        }
+
+        /// <summary>
+        /// 全自动流程状态变化事件
+        /// </summary>
+        /// <param name="obj">变化后状态</param>
+        private void ProcessEnter_FullProcessStateChanged(Models.EnumType.ProcessState obj)
+        {
+            IsMovingEnable = _sdcManager.ProcessEnter.State != Models.EnumType.ProcessState.Running && _sdcManager.ProcessAlignMotion.State != Models.EnumType.ProcessState.Running;
+        }
+        #endregion
+    }
+}

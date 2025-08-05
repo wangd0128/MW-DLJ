@@ -1,0 +1,493 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.BladeReplacementMaintanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:common="clr-namespace:MXSDC2023.Models.EnumType"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper" xmlns:viewmodel="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:BladeReplacementMaintanceViewModel}"
+             mc:Ignorable="d"
+             Unloaded="{s:Action UnloadView}">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="BladeSharpenMainAxisEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:BladeSharpenMainAxisNew"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="BladeNewOldEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:BladeNewOld"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="BladeHardSoftEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:BladeHardSoft"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="BladeChangeReasonEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type Type="common:BladeChangeReason"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <uiHelper:EnumDescriptionConverter x:Key="EnumConverter" />
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding PageEnable}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="10"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition />
+                        <RowDefinition Height="10"/>
+                        <RowDefinition />
+                        <RowDefinition Height="10"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="1" Text="更换刀片" Style="{StaticResource TextBlockStyle}"/>
+                        <ComboBox Grid.Column="3" Width="120" ItemsSource="{Binding Source={StaticResource BladeSharpenMainAxisEnum}}" SelectedValue="{Binding BladeSharpenMainAxisNew}" SelectionChanged="{s:Action BladeChanged}"/>
+                        <TextBlock Grid.Column="5" Text="换刀后，请按Enter保存" Style="{StaticResource TextBlockStyle}"/>
+                    </Grid>
+
+                    <GroupBox Grid.Row="3" IsEnabled="{Binding IsZ1Enabled}">
+                        <GroupBox.Header>
+                            <TextBlock Text="Z1轴" FontWeight="Bold" FontSize="16"/>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="10"/>
+                            </Grid.ColumnDefinitions>
+                            <GroupBox Grid.Column="1" Header="刀片数据">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="20"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Column="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="0"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="0"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="5"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="5"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="40"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片ID" Style="{StaticResource TextBlockStyle}"/>
+                                        <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Z1BladeInfoParam.ID}"  GotFocus="{s:Action Z1BladeId_GotFocus}" LostFocus="{s:Action Z1BladeId_LostFocus}" Width="250"/>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片型号" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" ItemsSource="{Binding SDCParameter.BladeDataBaseParameter.Item.BladeDataItems}" DisplayMemberPath="Model" SelectedValue="{Binding Z1BladeInfoParam.Model,Mode=TwoWay}" SelectionChanged="{s:Action Z1BladeModelChanged}" SelectedValuePath="Model" Width="250"/>
+
+                                        <TextBlock Grid.Row="9" Grid.Column="1" Text="新刀/旧刀" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="9" Grid.Column="3" SelectedItem="{Binding Z1BladeInfoParam.BladeNewOld,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeNewOldEnum}}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                    </Grid>
+
+                                    <Grid Grid.Column="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="5"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片外径" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="1" Grid.Column="3" Value="{Binding Z1BladeInfoParam.BladeDiameter,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" HorizontalContentAlignment="Right" Minimum="40" Maximum="58" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="1" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="刀片厚度" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="3" Grid.Column="3" Value="{Binding Z1BladeInfoParam.BladeThickness,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" HorizontalContentAlignment="Right"  Minimum="0" Maximum="5" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="3" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片类型" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="5" Grid.Column="3" Width="120" SelectedItem="{Binding Z1BladeInfoParam.BladeHardSoft,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeHardSoftEnum}}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <TextBlock Grid.Row="7" Grid.Column="1" Text="刀刃露出量" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding Z1BladeInfoParam.BladeOutTotal,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" Minimum="0" Maximum="5" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="7" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Text="法兰盘外径" Grid.Row="9" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding Z1BladeInfoParam.FlangeDiameter,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" Minimum="40" Maximum="58" DecimalPlaces="3"/>
+                                        <TextBlock Grid.Row="9" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    </Grid>
+
+                                </Grid>
+                            </GroupBox>
+
+                            <Grid Grid.Column="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="15"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="换刀原因" Style="{StaticResource TextBlockStyle}"/>
+                                <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="5" SelectedItem="{Binding Z1BladeInfoParam.ChangeReason,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeChangeReasonEnum}}" Width="200">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片寿命" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="行数" Style="{StaticResource TextBlockStyle}"/>
+                                <s:IntNumberBox Grid.Row="7" Grid.Column="3" Value="{Binding Z1BladeInfoParam.CutNum,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="99999" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="line" Grid.Row="7" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="米数" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding Z1BladeInfoParam.CutLength,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="99999" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="m" Grid.Row="9" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="11" Grid.Column="1" Text="磨耗量" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="11" Grid.Column="3" Value="{Binding Z1BladeInfoParam.AmountOfWear,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="10" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="mm" Grid.Row="11" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="13" Grid.Column="1" Text="主轴最高转速" Style="{StaticResource TextBlockStyle}"/>
+                                <s:IntNumberBox Grid.Row="13" Grid.Column="3" Value="{Binding Z1BladeInfoParam.SpinnerRev,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="6000" Maximum="60000" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="r/min" Grid.Row="13" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                            </Grid>
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="5" IsEnabled="{Binding IsZ2Enabled}">
+                        <GroupBox.Header>
+                            <TextBlock Text="Z2轴" FontWeight="Bold" FontSize="16"/>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="10"/>
+                            </Grid.ColumnDefinitions>
+                            <GroupBox Grid.Column="1" Header="刀片数据">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="20"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Column="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="0"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="0"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="5"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="5"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition Height="40"/>
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片ID" Style="{StaticResource TextBlockStyle}"/>
+                                        <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding Z2BladeInfoParam.ID}" GotFocus="{s:Action Z2BladeId_GotFocus}" LostFocus="{s:Action Z2BladeId_LostFocus}" Width="250"/>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片型号" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3"  ItemsSource="{Binding SDCParameter.BladeDataBaseParameter.Item.BladeDataItems}" DisplayMemberPath="Model"  SelectedValue="{Binding Z2BladeInfoParam.Model}" SelectionChanged="{s:Action Z2BladeModelChanged}" SelectedValuePath="Model" Width="250"/>
+
+                                        <TextBlock Grid.Row="9" Grid.Column="1" Text="新刀/旧刀" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="9" Grid.Column="3" SelectedItem="{Binding Z2BladeInfoParam.BladeNewOld,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeNewOldEnum}}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                    </Grid>
+
+                                    <Grid Grid.Column="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition Width="5"/>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                            <RowDefinition Height="auto"/>
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="刀片外径" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="1" Grid.Column="3" Width="120" Value="{Binding Z2BladeInfoParam.BladeDiameter,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" HorizontalContentAlignment="Right" Minimum="40" Maximum="58" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="1" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="刀片厚度" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="3" Grid.Column="3" Width="120" Value="{Binding Z2BladeInfoParam.BladeThickness,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" HorizontalContentAlignment="Right"  Minimum="0" Maximum="5" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="3" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片类型" Style="{StaticResource TextBlockStyle}"/>
+                                        <ComboBox Grid.Row="5" Grid.Column="3" SelectedItem="{Binding Z2BladeInfoParam.BladeHardSoft,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeHardSoftEnum}}" Width="120">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+
+                                        <TextBlock Grid.Row="7" Grid.Column="1" Text="刀刃露出量" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="7" Grid.Column="3" Value="{Binding Z2BladeInfoParam.BladeOutTotal,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" Minimum="0" Maximum="5" DecimalPlaces="3"/>
+                                        <TextBlock Text="mm" Grid.Row="7" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                        <TextBlock Text="法兰盘外径" Grid.Row="9" Grid.Column="1" Style="{StaticResource TextBlockStyle}"/>
+                                        <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding Z2BladeInfoParam.FlangeDiameter,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Width="120" Minimum="40" Maximum="58" DecimalPlaces="3"/>
+                                        <TextBlock Grid.Row="9" Grid.Column="5" Text="mm" Style="{StaticResource TextBlockStyle}"/>
+
+                                    </Grid>
+
+                                </Grid>
+                            </GroupBox>
+
+                            <Grid Grid.Column="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="15"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="换刀原因" Style="{StaticResource TextBlockStyle}"/>
+                                <ComboBox Grid.Row="3" Grid.Column="1" SelectedItem="{Binding Z2BladeInfoParam.ChangeReason,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" ItemsSource="{Binding Source={StaticResource BladeChangeReasonEnum}}" Grid.ColumnSpan="5" Width="200">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="刀片寿命" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="行数" Style="{StaticResource TextBlockStyle}"/>
+                                <s:IntNumberBox Grid.Row="7" Grid.Column="3" Value="{Binding Z2BladeInfoParam.CutNum,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="99999" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="line" Grid.Row="7" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="米数" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="9" Grid.Column="3" Value="{Binding Z2BladeInfoParam.CutLength,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Minimum="0" Maximum="99999" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="m" Grid.Row="9" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="11" Grid.Column="1" Text="磨耗量" Style="{StaticResource TextBlockStyle}"/>
+                                <s:NumberBox Grid.Row="11" Grid.Column="3" Minimum="0" Maximum="10" Value="{Binding Z2BladeInfoParam.AmountOfWear,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="mm" Grid.Row="11" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                                <TextBlock Grid.Row="13" Grid.Column="1" Text="主轴最高转速" Style="{StaticResource TextBlockStyle}"/>
+                                <s:IntNumberBox Grid.Row="13" Grid.Column="3" Minimum="6000" Maximum="60000" Value="{Binding Z2BladeInfoParam.SpinnerRev,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" HorizontalContentAlignment="Right"/>
+                                <TextBlock Text="r/min" Grid.Row="13" Grid.Column="5" Style="{StaticResource TextBlockStyle}"/>
+
+                            </Grid>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="10"/>
+                </Grid.RowDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource BottomButtonStyle}"/>
+                <!--<s:IconButton Grid.Row="1" Grid.Column="1" Content="Z1数据保存" TopLeftContent="F1" IconGeometry="{StaticResource BladeReplacementMaintF1Geometry}" Style="{StaticResource BottomButtonStyle}" />-->
+                <!--<s:IconButton Grid.Row="1" Grid.Column="3" Content="Z2数据保存" TopLeftContent="F2" IconGeometry="{StaticResource BladeReplacementMaintF2Geometry}" Style="{StaticResource BottomButtonStyle}" />-->
+                <s:IconButton Grid.Row="1" Grid.Column="5" Content="" Width="140" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="1" Grid.Column="7" Content="BBD调整" TopLeftContent="F4" IconGeometry="{StaticResource BladeReplacementMaintF4Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action ShowBladeBBDMaintance}" />
+                <s:IconButton Grid.Row="1" Grid.Column="9" Content="刀片选择" TopLeftContent="F5" IconGeometry="{StaticResource BladeReplacementMaintF5Geometry}" Style="{StaticResource BottomButtonStyle}" Click="{s:Action ShowBladeSelectionMaintance}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="11" Style="{StaticResource BottomButtonStyle}" />
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource BottomButtonStyle}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Content="{Binding Z1SpindleLockContent}" TopLeftContent="F9" IconGeometry="{StaticResource BladeReplacementMaintF9Geometry}" Click="{s:Action Z1SpindleLock}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Content="{Binding Z2SpindleLockContent}" TopLeftContent="F10" IconGeometry="{StaticResource BladeReplacementMaintF9Geometry}" Click="{s:Action Z2SpindleLock}" Style="{StaticResource BottomButtonStyle}" IsNeedRedMark="True"/>
+                <s:IconButton Grid.Row="3" Grid.Column="11" Style="{StaticResource BottomButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action EnterAction}" Background="#6734ff" IconText="ENTER" IconGeometry="{StaticResource ENTERGeometry}"/>
+            <s:IconButton Grid.Row="3" Style="{StaticResource RightButtonStyle}" Click="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

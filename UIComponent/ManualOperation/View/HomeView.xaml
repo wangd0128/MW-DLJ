@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ManualOperation.View.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ManualOperation.View"
+             xmlns:foot="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             xmlns:uiHelper="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             xmlns:attach ="clr-namespace:MaxwellFramework.Core.Attach;assembly=MaxwellFramework.Core"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" Unloaded="{s:Action HomeView_Unloaded}">
+    <UserControl.Resources>
+        <uiHelper:LayerNubToIndexConverter x:Key="layer2Index"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF1Geometry}" IconWidth="90" Click="{s:Action LoadWaferAction}" Content="装片" TopLeftContent="F1"/>
+                <s:IconButton Grid.Row="1" Grid.Column="3" Command="{s:Action ShowAlignTeachAction}" IconGeometry="{StaticResource ManualOperationF2Geometry}" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2" Content="目标识别操作" attach:UserRightAttach.Id ="ShowAlignTeachActionRightId" attach:UserRightAttach.FullId ="ShowAlignTeachActionRightId" />
+                <s:IconButton Grid.Row="1" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF3Geometry}" TopLeftContent="F3" Content="对准" Command="{s:Action ManualAlignmentCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF4Geometry}" TopLeftContent="F4" Content="自动切割" Command="{s:Action AutoCuttingCmd}"/>
+                <s:IconButton Grid.Row="1" Grid.Column="9" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF5Geometry}" TopLeftContent="F5" Content="半自动切割" Command="{s:Action SemiAutoCuttingCmd}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF6Geometry}" IconWidth="90" TopLeftContent="F6" Click="{s:Action MoveStageToCleanAction}">
+                    <TextBlock TextAlignment="Center">晶片移动<LineBreak/>工作台→清洗台</TextBlock>
+                </s:IconButton>
+                <s:IconButton Grid.Row="3" Grid.Column="3" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF7Geometry}" IconWidth="80" TopLeftContent="F7" Content="洗净" Command="{s:Action CleanAction}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF8Geometry}" IconWidth="80" TopLeftContent="F8" Content="卸片" Click="{s:Action UnloadWaferAction}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF9Geometry}" IconWidth="80" TopLeftContent="F9" Content="全部加工物卸片" Command="{s:Action AllWaferUnloadAction}"/>
+                <s:IconButton Grid.Row="3" Grid.Column="9" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF10Geometry}" TopLeftContent="F10" Command="{s:Action TargetCheckAction}">
+                    <TextBlock TextAlignment="Center">目标识别验证<LineBreak/>(切割以外)</TextBlock>
+                </s:IconButton>
+                <s:IconButton Grid.Row="5" Grid.Column="1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF11Geometry}" TopLeftContent="F11" Content="手动UV" Command="{s:Action ManualUVAction}"/>
+                <s:IconButton Grid.Row="5" Grid.Column="3" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF12Geometry}" TopLeftContent="F12" Content="手动清洗" Command="{s:Action ManualCleanAction}"/>
+                <s:IconButton Grid.Row="5" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF13Geometry}" TopLeftContent="F13" Content="暖机" Command="{s:Action WarmUpAction}" />
+                <s:IconButton Grid.Row="5" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF14Geometry}" IconWidth="70" TopLeftContent="F14" Command="{s:Action UpperArmMoveAction}">
+                    <TextBlock TextAlignment="Center">上臂移动<LineBreak/>C/T↔S/T</TextBlock>
+                </s:IconButton>
+                <s:IconButton Grid.Row="5" Grid.Column="9" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource ManualOperationF15Geometry}" IconWidth="70" TopLeftContent="F15" Command="{s:Action LowerArmMoveAction}">
+                    <TextBlock TextAlignment="Center">下臂移动<LineBreak/>C/T↔S/T</TextBlock>
+                </s:IconButton>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="1" Content="晶片盒设置数"/>
+            <Label Grid.Row="3" Content="开始层数"/>
+            <ComboBox ItemsSource="{Binding ProcessSettingItem.ProcessLayerList}" SelectedValue="{Binding ProcessSettingItem.StartLayer,Mode=TwoWay}" Grid.Row="5"/>
+            <Label Grid.Row="7" Content="结束层数"/>
+            <ComboBox ItemsSource="{Binding ProcessSettingItem.ProcessLayerList}" SelectedValue="{Binding ProcessSettingItem.EndLayer,Mode=TwoWay}" Grid.Row="9"/>
+            <s:IconButton Grid.Row="11" Style="{StaticResource RightButtonStyle}" Command="{s:Action Goback}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+</UserControl>

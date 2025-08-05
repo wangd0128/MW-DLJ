@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.ExitPorcessView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             mc:Ignorable="d" 
+             xmlns:s="http://www.maxwell-gp.com/"
+             d:DesignHeight="830" d:DesignWidth="1200" Loaded="{s:Action LoadView}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="48"/>
+                <ColumnDefinition Width="auto"/>
+
+            </Grid.ColumnDefinitions>
+
+            <s:IconButton Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" TopLeftContent="F1" Content="全自动终止"  Click="{s:Action BtnAbortProcessClick}">
+                <Button.InputBindings>
+                    <KeyBinding Key="F1" Command="{Binding Path=YourCommand}" CommandParameter="{Binding ElementName=YourButton}"/>
+                </Button.InputBindings>
+            </s:IconButton>
+            <s:IconButton Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" TopLeftContent="F2"  Click="{s:Action BtnCutStopClick}">
+                <Button.InputBindings>
+                    <KeyBinding Key="F2" Command="{Binding Path=YourCommand}" CommandParameter="{Binding ElementName=YourButton}"/>
+                </Button.InputBindings>
+                <TextBlock>
+                <Run Text="       终止切割"/>
+                <LineBreak/>
+                <Run Text="(仅在切割暂停有效)"/>
+                </TextBlock>
+            </s:IconButton>
+
+        </Grid>
+        <!--右侧控制栏-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Click="{s:Action BtnGoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+    </Grid>
+
+</UserControl>

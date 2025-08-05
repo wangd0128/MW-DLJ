@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WarmParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <AxisStopTime>30</AxisStopTime>
+    <AxisStopSomeTime>0</AxisStopSomeTime>
+    <WaterStopTime>10</WaterStopTime>
+    <WaterStopSomeTime>0</WaterStopSomeTime>
+    <WarmTime>10</WarmTime>
+    <StopTime_Water>0001-01-01T00:00:00</StopTime_Water>
+    <StopTime_Axis>0001-01-01T00:00:00</StopTime_Axis>
+    <WarmProgressBar>0</WarmProgressBar>
+    <Cancel>false</Cancel>
+    <IsTurnWater>false</IsTurnWater>
+    <IsWarming>false</IsWarming>
+    <IsEnding>false</IsEnding>
+  </Item>
+</WarmParameter>

@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.BladeMaintenance.View.NCSCleaningView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.BladeMaintenance.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             xmlns:foot="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             xmlns:helps="clr-namespace:MXSDC2023.UIComponent.UIHelper"
+             mc:Ignorable="d" Unloaded="{s:Action ViewUnload}">
+    <UserControl.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ProgressBar" BasedOn="{StaticResource ProgressBarStyle1}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self},  Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=102,FallbackValue=false}" Value="False">
+                    <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush2}"/>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding RelativeSource={RelativeSource Self},  Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=98,FallbackValue=false}" Value="True"/>
+                        <Condition Binding="{Binding RelativeSource={RelativeSource Self},  Path=Value,Mode=OneWay,Converter={StaticResource doubleToBool},ConverterParameter=102,FallbackValue=false}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Foreground" Value="{StaticResource ProgressBoxFillBrush1}"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+        <helps:DoubleToBoolConverter x:Key="doubleToBool"/>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding Parameter.IsViewCanOperator,Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,35,0,0">
+                        <s:IconButton Width="160" Height="150" TopLeftContent="F1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource BladeMaintenanceF7Geometry}" Margin="0,0,40,0" Content="{Binding Parameter.BtnAirName}" Command="{s:Action BtnAirOper}"/>
+                        <s:IconButton Width="160" Height="150" TopLeftContent="F2" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource BladeMaintenanceF7Geometry}" Margin="0,0,40,0" Content="{Binding Parameter.BtnWaterName}" Command="{s:Action BtnWaterOper}"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="3">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Z1传感器电压" Style="{StaticResource TextBlockStyle}"/>
+                        <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal">
+                            <s:NumberBox IsEnabled="False" Value="{Binding Parameter.Z1SensorVoltage,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                            <TextBlock Text="V" Style="{StaticResource TextBlockStyle}" Margin="5,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="5" Orientation="Horizontal">
+                            <TextBlock Text="(参考电压" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox IsEnabled="False" Value="{Binding Parameter.Z1RefSensorVoltage,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Margin="10,0,5,0"/>
+                            <TextBlock Text="V)" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                        <ProgressBar Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Height="30" Minimum="0" Maximum="120" Value="{Binding Parameter.Z1Schedule,Mode=TwoWay}" Background="LightGray"/>
+                        
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Z2传感器电压" Style="{StaticResource TextBlockStyle}"/>
+                        <StackPanel Grid.Row="5" Grid.Column="3" Orientation="Horizontal">
+                            <s:NumberBox IsEnabled="False" Value="{Binding Parameter.Z2SensorVoltage,Mode=TwoWay,UpdateSourceTrigger=LostFocus}"/>
+                            <TextBlock Text="V" Style="{StaticResource TextBlockStyle}" Margin="5,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="5" Grid.Column="5" Orientation="Horizontal">
+                            <TextBlock Text="(参考电压" Style="{StaticResource TextBlockStyle}"/>
+                            <s:NumberBox IsEnabled="False" Value="{Binding Parameter.Z2RefSensorVoltage,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Margin="10,0,5,0"/>
+                            <TextBlock Text="V)" Style="{StaticResource TextBlockStyle}"/>
+                        </StackPanel>
+                        <ProgressBar Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="4" Height="30" Minimum="0" Maximum="120" Value="{Binding Parameter.Z2Schedule,Mode=TwoWay}" Background="LightGray"/>
+
+                    </Grid>
+
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!--右侧控制-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="10"/>
+            </Grid.RowDefinitions>
+
+            <s:IconButton Grid.Row="1" Style="{StaticResource RightButtonStyle}" Command="{s:Action GoBack}" Background="#ffad01" IconText="EXIT" IconGeometry="{StaticResource EXITGeometry}"/>
+
+        </Grid>
+
+
+        <!--底部控制栏-->
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+           
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.ProcessOperation.Alarm.View.HeightGaugeAlarmHandlerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.ProcessOperation.Alarm.View"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d" 
+             d:DesignHeight="830" d:DesignWidth="1200">
+    <Grid IsEnabled="{Binding PageEnable,Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="145"/>
+        </Grid.ColumnDefinitions>
+
+        <Border BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="0"/>
+                </Grid.ColumnDefinitions>
+
+                <s:IconButton Command="{s:Action RetryAction}" Grid.Row="1" Grid.Column="1" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource HeightGaugeAlarmHandlerF1Geometry}" TopLeftContent="F1" Content="重试自动测高"/>
+                <s:IconButton Command="{s:Action AbortFullAutoAction}" Grid.Row="1" Grid.Column="3" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource HeightGaugeAlarmHandlerF2Geometry}" TopLeftContent="F2" Content="全自动操作中止" />
+                <s:IconButton Command="{s:Action SkipAutoHeightGaugeAction}" Grid.Row="1" Grid.Column="5" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource HeightGaugeAlarmHandlerF3Geometry}" TopLeftContent="F3" Content="跳过"/>
+                <s:IconButton Command="{s:Action ShowBladeInfoAction}" Grid.Row="1" Grid.Column="7" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource HeightGaugeAlarmHandlerF4Geometry}" TopLeftContent="F4" Content="刀片信息"/>
+                <s:IconButton Command="{s:Action NCSCleanAction}" Grid.Row="1" Grid.Column="9" Style="{StaticResource MainButtonStyle}" IconGeometry="{StaticResource HeightGaugeAlarmHandlerF5Geometry}" TopLeftContent="F5" Content="NCS清洁"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BorderThickness="0 0 2 0" BorderBrush="{DynamicResource PrimaryControlToolBrush}" HorizontalAlignment="Stretch">
+
+        </Border>
+    </Grid>
+</UserControl>

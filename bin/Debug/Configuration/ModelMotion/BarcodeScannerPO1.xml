@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ArrayOfPersistenceObject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <PersistenceObject xsi:type="BarcodeScannerPO">
+    <CategoryName>BarcodeScanner</CategoryName>
+    <ID>00f572e5-8d6e-44c3-9a38-9c7465049f0e</ID>
+    <IsUsed>true</IsUsed>
+    <SPortName>8</SPortName>
+    <BarcodeScannerType>GD4500</BarcodeScannerType>
+  </PersistenceObject>
+</ArrayOfPersistenceObject>

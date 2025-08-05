@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<OmronPLCConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CompoletType>NJ</CompoletType>
+  <PeerAddress>192.168.250.99</PeerAddress>
+  <LocalPort>2</LocalPort>
+  <RoutePath />
+  <UseRootPath>false</UseRootPath>
+  <UseSinglePath>true</UseSinglePath>
+  <WriteExecutePoolCapacity>1</WriteExecutePoolCapacity>
+</OmronPLCConfig>

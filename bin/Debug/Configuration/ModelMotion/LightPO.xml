@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<ArrayOfPersistenceObject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <PersistenceObject xsi:type="LightPO">
+    <CategoryName>LightControllor1</CategoryName>
+    <ID>0</ID>
+    <ConfigPath>LightPO.xml</ConfigPath>
+    <LightSerial>192.168.251.11</LightSerial>
+    <LightBrand>DEMO</LightBrand>
+    <CommType>Ethernet</CommType>
+    <ContrlolWord />
+    <ListLightPara>
+      <LightPara>
+        <CategoryName>直光L</CategoryName>
+        <ID>0</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>1</Channel>
+      </LightPara>
+      <LightPara>
+        <CategoryName>直光H</CategoryName>
+        <ID>1</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>2</Channel>
+      </LightPara>
+    </ListLightPara>
+  </PersistenceObject>
+  <PersistenceObject xsi:type="LightPO">
+    <CategoryName>LightControllor2</CategoryName>
+    <ID>1</ID>
+    <ConfigPath>LightPO.xml</ConfigPath>
+    <LightSerial>192.168.252.12:8234</LightSerial>
+    <LightBrand>DEMO</LightBrand>
+    <CommType>Ethernet</CommType>
+    <ContrlolWord>#</ContrlolWord>
+    <ListLightPara>
+      <LightPara>
+        <CategoryName>斜光1X</CategoryName>
+        <ID>0</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>0</Channel>
+      </LightPara>
+      <LightPara>
+        <CategoryName>斜光1Y</CategoryName>
+        <ID>1</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>1</Channel>
+      </LightPara>
+      <LightPara>
+        <CategoryName>斜光2X</CategoryName>
+        <ID>2</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>2</Channel>
+      </LightPara>
+      <LightPara>
+        <CategoryName>斜光2Y</CategoryName>
+        <ID>3</ID>
+        <ConfigPath>LightPara.xml</ConfigPath>
+        <Channel>3</Channel>
+      </LightPara>
+    </ListLightPara>
+  </PersistenceObject>
+</ArrayOfPersistenceObject>

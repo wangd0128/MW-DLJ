@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BladeAlignParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Item>
+    <IsAdhesiveFilm>false</IsAdhesiveFilm>
+    <MainAxis>Z2</MainAxis>
+    <BladeSharpenMainAxis>Z2</BladeSharpenMainAxis>
+    <WaferShape>Round</WaferShape>
+    <WaferSize>Inch_8</WaferSize>
+    <Z1BladeHeight>5</Z1BladeHeight>
+    <Z2BladeHeight>5.55</Z2BladeHeight>
+    <SpindleRevZ1>40000</SpindleRevZ1>
+    <SpindleRevZ2>40000</SpindleRevZ2>
+    <CutSpeed>12</CutSpeed>
+    <WorkThickness>0.88</WorkThickness>
+    <TapeThickness>0</TapeThickness>
+    <DistanceY1Y2>0</DistanceY1Y2>
+    <AdjustValue>0</AdjustValue>
+    <AdhesiveFilmNoRunning>true</AdhesiveFilmNoRunning>
+    <MaintanceNoRunning2>true</MaintanceNoRunning2>
+  </Item>
+</BladeAlignParameter>

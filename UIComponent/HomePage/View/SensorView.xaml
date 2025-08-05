@@ -1,0 +1,102 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.View.SensorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             xmlns:uc="clr-namespace:MXSDC2023.UIComponent.HomePage.UC"
+             xmlns:s="http://www.maxwell-gp.com/"
+             mc:Ignorable="d"
+             Loaded="{s:Action LoadView}"
+             Unloaded="{s:Action UnloadView}">
+    <UserControl.Resources>
+        <s:BoolToVisibilityConverter x:Key="bool2VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+    </UserControl.Resources>
+    <Grid>
+        <Border Background="#EAEDF2" BorderBrush="#B6B9BD" BorderThickness="2" Height="620" Width="450" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="5">
+            <TabControl Style="{StaticResource SensorTab}">
+                <TabItem Header="气压">
+                    <WrapPanel>
+                        <uc:Sensor Width="180" Height="120" SensorName="CDA总气压1" CurrentValue="{Binding BarometerMonitorParameter.Item.AirPressure}" DecimalPlace="2" MinValue="0" MaxValue="1" MinLimit="{Binding PressureThresholdParam.AirPressureLowerLimit}" MaxLimit="1" ValueUnit="MPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="CDA总气压2" CurrentValue="{Binding BarometerMonitorParameter.Item.AirPressure1}" DecimalPlace="2" MinValue="0" MaxValue="1" MinLimit="{Binding PressureThresholdParam.AirPressureLowerLimit1}" MaxLimit="1" ValueUnit="MPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="厂务水压" CurrentValue="{Binding BarometerMonitorParameter.Item.BladeWaterPressure}" DecimalPlace="2" MinValue="0" MaxValue="1" MinLimit="{Binding PressureThresholdParam.WaterPressureLowerLimit}" MaxLimit="1" ValueUnit="MPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="清洗气压" CurrentValue="{Binding BarometerMonitorParameter.Item.CleanAirPressure}" DecimalPlace="2" MinValue="0" MaxValue="1" MinLimit="{Binding PressureThresholdParam.STTwoFluidLowerLimit}" MaxLimit="{Binding PressureThresholdParam.STTwoFluidUpperLimit}" ValueUnit="MPa" Visibility="{Binding STTwoFluidVisibility}"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="加工盘真空" CurrentValue="{Binding BarometerMonitorParameter.Item.CTWorkLockVacuum}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.CTWorkLockVacuumLowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="加工物真空" CurrentValue="{Binding BarometerMonitorParameter.Item.CTWorkVacuum}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.CTWorkVacuumLowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="清洗吸盘真空" CurrentValue="{Binding BarometerMonitorParameter.Item.WaterPressure}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.STWorkVacuumLowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="上料手臂真空" CurrentValue="{Binding BarometerMonitorParameter.Item.UpperArmVacuum}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.UpperArmVacuumLowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="下料手臂真空" CurrentValue="{Binding BarometerMonitorParameter.Item.LowerArmVacuum}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.LowerArmVacuumLowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="BBD&#13;NCS&#13;主轴">
+                    <StackPanel>
+                        <WrapPanel>
+                            <TextBlock Text="BBD灵敏度"/>
+                            <uc:Voltage Header="Z1" Minimum="0" Maximum="100" Value="{Binding Z1Sensitivity}" Unit="％"/>
+                            <uc:Voltage Header="Z2" Minimum="0" Maximum="100" Value="{Binding Z2Sensitivity}" Unit="％"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <uc:LineVariationChart Header="主轴电流" SubHeader="Z1" Curvalue="{Binding BarometerMonitorParameter.Item.BladeElectricityZ1}" DecimalPlace="3" MainUnit="A" ChartValuesList="{Binding Z1CurrentList}" 
+                                                   DateTimeFormatter="{Binding DateTimeFormatter}" AxisStep="4" AxisYMax="16" AxisYMin="0"
+                                                   AxisUnit="{Binding AxisUnit}"/>
+                            <uc:LineVariationChart Header="主轴转速" SubHeader="Z1" Curvalue="{Binding BarometerMonitorParameter.Item.SpindleRevZ1}" DecimalPlace="0" MainUnit="/min" ChartValuesList="{Binding Z1SpindleList}" AxisStep="10000" AxisYMax="60000" AxisYMin="0" />
+                            <uc:LineVariationChart Header="主轴电流" SubHeader="Z2" Curvalue="{Binding BarometerMonitorParameter.Item.BladeElectricityZ2}" DecimalPlace="3" MainUnit="A" ChartValuesList="{Binding Z2CurrentList}" AxisStep="4" AxisYMax="16" AxisYMin="0" />
+                            <uc:LineVariationChart Header="主轴转速" SubHeader="Z2" Curvalue="{Binding BarometerMonitorParameter.Item.SpindleRevZ2}" DecimalPlace="0" MainUnit="/min" ChartValuesList="{Binding Z2SpindleList}" AxisStep="10000"  AxisYMax="60000" AxisYMin="0" />
+                        </WrapPanel>
+                        <WrapPanel DataContext="{Binding BarometerMonitorParameter.Item}">
+                            <TextBlock Text="NCS电压"/>
+                            <uc:Voltage Header="Z1" Minimum="0" Maximum="8" Value="{Binding BladeNCSZ1}" DecimalPlace="3" Unit="V" IsNCS="True"/>
+                            <uc:Voltage Header="Z2" Minimum="0" Maximum="8" Value="{Binding BladeNCSZ2}" DecimalPlace="3" Unit="V" IsNCS="True"/>
+                        </WrapPanel>
+                        <WrapPanel DataContext="{Binding BarometerMonitorParameter.Item}">
+                            <TextBlock Text="接触测高电压"/>
+                            <uc:Voltage Minimum="0" Maximum="6" Value="{Binding BladeTouchZ1}" DecimalPlace="3" Unit="V"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="切割/&#13;清洗&#13;水压">
+                    <WrapPanel>
+                        <uc:Thermometer Header="Z1 Blade" Minimum="0" Maximum="5" RangeMin="{Binding Z1BladeLowerLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterFlowZ1}" Unit="L"/>
+                        <uc:Thermometer Header="Z1 Shower" Minimum="0" Maximum="5" RangeMin="{Binding Z1ShowerLowerLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterCutlineFlowZ1}" Unit="L"/>
+                        <uc:Thermometer Header="Z1 Spray" Minimum="0" Maximum="5" RangeMin="0" Value="{Binding BarometerMonitorParameter.Item.BladeWaterOutFlowZ1}" Unit="L"/>
+                        <uc:Thermometer Header="Clean" Minimum="0" Maximum="5" Value="{Binding BarometerMonitorParameter.Item.WaterOut}" Unit="L"/>
+                        <uc:Thermometer Header="Z2 Blade" Minimum="0" Maximum="5" RangeMin="{Binding Z2BladeLowerLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterFlowZ2}" Unit="L"/>
+                        <uc:Thermometer Header="Z2 Shower" Minimum="0" Maximum="5" RangeMin="{Binding Z2ShowerLowerLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterCutlineFlowZ2}" Unit="L"/>
+                        <uc:Thermometer Header="Z2 Spray" Minimum="0" Maximum="5" RangeMin="0" Value="{Binding BarometerMonitorParameter.Item.BladeWaterOutFlowZ2}" Unit="L"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="主轴&#13;冷却水">
+                    <WrapPanel DataContext="{Binding BarometerMonitorParameter.Item}">
+                        <uc:Thermometer Header="主轴1" Minimum="0" Maximum="5" Value="{Binding BladeWaterAxisFlowZ1}" Unit="L"/>
+                        <uc:Thermometer Header="主轴2" Minimum="0" Maximum="5" Value="{Binding BladeWaterAxisFlowZ2}" Unit="L"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="温度">
+                    <WrapPanel Orientation="Vertical">
+                        <uc:Thermometer Header="Z1 Blade" Minimum="0" Maximum="40" RangeMin="{Binding PressureThresholdParam.CutWaterLowerLimit}" RangeMax="{Binding PressureThresholdParam.CutWateUpperLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterTemZ1}" Unit="℃"/>
+                        <uc:Thermometer Header="Z1 主轴冷却水" Minimum="0" Maximum="40" RangeMin="{Binding PressureThresholdParam.MainAxisWaterLowerLimit}" RangeMax="{Binding PressureThresholdParam.MainAxisWateUpperLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeAxisWaterTemZ1}" Unit="℃"/>
+                        <uc:Thermometer Header="Z2 Blade" Minimum="0" Maximum="40" RangeMin="{Binding PressureThresholdParam.CutWaterLowerLimit}" RangeMax="{Binding PressureThresholdParam.CutWateUpperLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeWaterTemZ2}" Unit="℃"/>
+                        <uc:Thermometer Header="Z2 主轴冷却水" Minimum="0" Maximum="40" RangeMin="{Binding PressureThresholdParam.MainAxisWaterLowerLimit}" RangeMax="{Binding PressureThresholdParam.MainAxisWateUpperLimit}" Value="{Binding BarometerMonitorParameter.Item.BladeAxisWaterTemZ2}" Unit="℃"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="磨刀台">
+                    <WrapPanel>
+                        <uc:Sensor Width="180" Height="120" SensorName="磨刀板1真空" CurrentValue="{Binding BarometerMonitorParameter.Item.STWorkVacuum}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.SubCTY1LowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                        <uc:Sensor Width="180" Height="120" SensorName="磨刀板2真空" CurrentValue="{Binding BarometerMonitorParameter.Item.STWorkVacuum2}" DecimalPlace="1" MinValue="0" MaxValue="-100" MinLimit="{Binding PressureThresholdParam.SubCTY1LowerLimit}" MaxLimit="-100" ValueUnit="kPa"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="电阻率" Visibility="{Binding ResistivityVisibility}">
+                    <WrapPanel DataContext="{Binding BarometerMonitorParameter.Item}">
+                        <uc:LineVariationChart Header="电阻率" SubHeader="   " MainUnit="MΩ·cm" Curvalue="{Binding Resistivity}" DecimalPlace="1"/>
+                    </WrapPanel>
+                </TabItem>
+                <TabItem Header="清洗区ESD" Visibility="{Binding CleanESDVisibility}">
+                    <WrapPanel>
+                        <TextBlock Text="清洗区ESD"/>
+                        <uc:Voltage Minimum="-51000" Maximum="51000" Value="{Binding CleanESDVoltage}" Unit="V"/>
+                    </WrapPanel>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</UserControl>

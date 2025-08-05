@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--Layout Name-->
+    <sys:String x:Key="SemiFrameLowAngleAlignTeachView">低倍目标确定</sys:String>
+    <sys:String x:Key="SemiFrameHighAngleAlignTeachView">高倍目标确定</sys:String>
+    <sys:String x:Key="SemiFrameStreetAlignTeachView">高倍切割道调整</sys:String>
+    <sys:String x:Key="SemiFrameAutoFocus">对焦</sys:String>
+    <sys:String x:Key="SemiFrameStepMeasureView">尺寸测量 (5.4)</sys:String>
+    <sys:String x:Key="SemiFrameTargetWindowAdjust">视窗调整</sys:String>
+    <sys:String x:Key="SemiFrameVisionConfig">光量调整</sys:String>
+    <sys:String x:Key="SemiAlignParaRecipe">对准参数 (3.1.3)</sys:String>
+    <sys:String x:Key="SemiThicknessMeasure">厚度测量</sys:String>
+    <sys:String x:Key="AbortAlignProcessView">中止目标识别</sys:String>
+    <sys:String x:Key="TargetDisplayView">特征点数据</sys:String>
+    <sys:String x:Key="TargetDisplay2View">特征点数据2</sys:String>
+</ResourceDictionary>

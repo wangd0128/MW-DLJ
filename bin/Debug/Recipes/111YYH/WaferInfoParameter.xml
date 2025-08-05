@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<WaferInfoParameter xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WaferName>111YYH</WaferName>
+  <WaferType>Notch</WaferType>
+  <FlatDistance>70</FlatDistance>
+  <WaferSize>Inch_12</WaferSize>
+  <StepCH1>5.9</StepCH1>
+  <StepCH2>5</StepCH2>
+  <WaferThickness>7</WaferThickness>
+  <IsNormalCut>true</IsNormalCut>
+  <ChannelNum>2</ChannelNum>
+  <Diameter>300</Diameter>
+  <FilmThickness>1</FilmThickness>
+  <AngleCH1>0</AngleCH1>
+  <AngleCH2>90</AngleCH2>
+  <AngleDifference>0</AngleDifference>
+  <FlatPosition>OnRight</FlatPosition>
+  <IsFlatSettingVisible>false</IsFlatSettingVisible>
+  <TotalThickness>8</TotalThickness>
+  <IsCityWallCut>false</IsCityWallCut>
+  <IsMultiSizeCut>false</IsMultiSizeCut>
+</WaferInfoParameter>

@@ -1,0 +1,211 @@
+2023-12-06 09:19:11.628 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 登 录
+Path: MaxwellFramework.Views.RootView
+User: 
+Time: 2023/12/6 9:19:11
+
+2023-12-06 09:19:11.697 ; Info ; MaxwellFramework ; 报警模块Resource:[SplashViewModuleLoadingTime] not found!00:00:00.0052192
+
+2023-12-06 09:19:17.529 ; Info ; MaxwellFramework ; 设备管理器Resource:[SplashViewModuleLoadingTime] not found!00:00:05.8320777
+
+2023-12-06 09:19:19.180 ; Info ; MaxwellFramework ; 参数管理Resource:[SplashViewModuleLoadingTime] not found!00:00:01.6501197
+2023-12-06 09:19:19.330 ; Info ; MaxwellFramework ; 硬件设备初始化Resource:[SplashViewModuleLoadingTime] not found!00:00:00.1504781
+2023-12-06 09:19:19.373 ; Info ; MaxwellFramework ; 加载配置文件Resource:[SplashViewModuleLoadingTime] not found!00:00:00.0431936
+2023-12-06 09:19:19.377 ; Info ; MaxwellFramework ; 加载配方文件Resource:[SplashViewModuleLoadingTime] not found!00:00:00.0001581
+
+2023-12-06 09:19:26.022 ; Info ; MaxwellFramework ; 加载算法标定文件Resource:[SplashViewModuleLoadingTime] not found!00:00:06.6449196
+2023-12-06 09:19:26.023 ; Info ; MaxwellFramework ; 连接BBD控制器Resource:[SplashViewModuleLoadingTime] not found!00:00:00.0006410
+2023-12-06 09:19:26.023 ; Info ; MaxwellFramework ; 机器暖机Resource:[SplashViewModuleLoadingTime] not found!00:00:00.0005555
+
+2023-12-06 09:19:34.651 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 程式 > ListBox RowIndex：1
+User: 管理员
+Time: 2023/12/6 9:19:34
+2023-12-06 09:19:36.773 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 主页 > ListBox RowIndex：0
+User: 管理员
+Time: 2023/12/6 9:19:36
+
+2023-12-06 09:23:31.475 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 启动
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:23:31
+
+2023-12-06 09:23:33.693 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 启动
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:23:33
+
+2023-12-06 09:25:31.113 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 启动
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:25:31
+2023-12-06 09:25:31.657 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 启动
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:25:31
+2023-12-06 09:25:32.121 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 启动
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:25:32
+
+2023-12-06 09:36:53.613 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 手动操作
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:36:53
+
+2023-12-06 09:36:56.073 ; Info ; MaxwellFramework ; Button Click  Name:                                         Content: 返回
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:36:56
+
+2023-12-06 09:36:56.745 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 程式 > ListBox RowIndex：1
+User: 管理员
+Time: 2023/12/6 9:36:56
+
+2023-12-06 09:36:58.716 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 参数设置 > ListBox RowIndex：2
+User: 管理员
+Time: 2023/12/6 9:36:58
+
+2023-12-06 09:37:05.297 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 主页 > ListBox RowIndex：0
+User: 管理员
+Time: 2023/12/6 9:37:05
+
+2023-12-06 09:41:53.492 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:53
+2023-12-06 09:41:54.076 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:54
+2023-12-06 09:41:54.581 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:54
+2023-12-06 09:41:55.033 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:55
+2023-12-06 09:41:55.372 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:55
+
+2023-12-06 09:41:55.702 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:55
+2023-12-06 09:41:56.044 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:56
+2023-12-06 09:41:56.458 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:56
+2023-12-06 09:41:56.787 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:56
+2023-12-06 09:41:57.170 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:57
+
+2023-12-06 09:41:57.530 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:57
+2023-12-06 09:41:57.864 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:57
+2023-12-06 09:41:58.268 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:58
+
+2023-12-06 09:41:58.642 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:58
+2023-12-06 09:41:59.028 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:59
+2023-12-06 09:41:59.442 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:59
+
+2023-12-06 09:41:59.818 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:41:59
+2023-12-06 09:42:00.198 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:00
+
+2023-12-06 09:42:00.578 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:00
+2023-12-06 09:42:00.982 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:00
+2023-12-06 09:42:01.406 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:01
+
+2023-12-06 09:42:01.829 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:01
+
+2023-12-06 09:42:18.294 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:18
+2023-12-06 09:42:18.781 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:18
+2023-12-06 09:42:19.187 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:19
+
+2023-12-06 09:42:35.721 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 实时状态监控                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:35
+
+2023-12-06 09:42:37.340 ; Info ; MaxwellFramework ; TabControl Selected Changed  Name: 当前信息显示                                  
+Path: 主页
+User: 管理员
+Time: 2023/12/6 9:42:37
+
+2023-12-06 09:42:43.081 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 程式 > ListBox RowIndex：1
+User: 管理员
+Time: 2023/12/6 9:42:43
+2023-12-06 09:42:45.199 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 主页 > ListBox RowIndex：0
+User: 管理员
+Time: 2023/12/6 9:42:45
+2023-12-06 09:42:46.514 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 参数设置 > ListBox RowIndex：2
+User: 管理员
+Time: 2023/12/6 9:42:46
+
+2023-12-06 09:42:53.039 ; Info ; MaxwellFramework ; RadioButton Checked  Name:                                         Group Name: MainMenu Content: System.Windows.Controls.StackPanel
+Path: 主页 > ListBox RowIndex：0
+User: 管理员
+Time: 2023/12/6 9:42:53
+

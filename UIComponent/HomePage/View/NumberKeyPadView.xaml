@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="MXSDC2023.UIComponent.HomePage.View.NumberKeyPadView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.View"
+             mc:Ignorable="d" 
+              xmlns:s="http://www.maxwell-gp.com/"
+             Height="180" Width="1100" Background="{StaticResource SecondaryBrush}">
+    <Grid HorizontalAlignment="Center">
+        <Grid.ColumnDefinitions >
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <s:BigNumericKeypad Grid.Column="1" Height="auto"></s:BigNumericKeypad>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CutProcessData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CutShape>
+    <Center>
+      <X>0</X>
+      <Y>0</Y>
+    </Center>
+    <Radius>0</Radius>
+  </CutShape>
+  <IsWaferAlignOk>false</IsWaferAlignOk>
+  <CurrentProductId>1</CurrentProductId>
+  <TotalProductCount>0</TotalProductCount>
+  <LastChannel xsi:nil="true" />
+  <ChannelDataDicLst />
+  <ChannelAlignDataList />
+  <EdgePixelPoints />
+  <Z1Height>0</Z1Height>
+  <Z2Height>0</Z2Height>
+  <CutSpeed>0</CutSpeed>
+  <CutMethod>Z1</CutMethod>
+  <CutMode>Sub_Index</CutMode>
+  <CutDirection>Front</CutDirection>
+  <ProcessOpType>AutoCut</ProcessOpType>
+  <RecipeName />
+  <ProcessStartTime>2024-07-17T18:32:41.8897777+08:00</ProcessStartTime>
+  <LowAngleCalibOffset>
+    <X>0</X>
+    <Y>0</Y>
+  </LowAngleCalibOffset>
+  <BarcodeString />
+</CutProcessData>

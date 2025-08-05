@@ -1,0 +1,63 @@
+﻿<Window x:Class="MXSDC2023.UIComponent.HomePage.Graph.ExportToUSBView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MXSDC2023.UIComponent.HomePage.Graph"
+        xmlns:s="http://www.maxwell-gp.com/"
+        mc:Ignorable="d" x:Name="ExportToUSB"
+        Title="Save to the USB memory" WindowStyle="ToolWindow" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Width="425" Height="150">
+    <Grid Background="LightGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="5"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="10"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="保存格式："/>
+
+            <RadioButton Grid.Row="3" Grid.Column="1" GroupName="SaveFormat" Content="文字格式" IsChecked="{Binding ExportText,ElementName=ExportToUSB}"/>
+            <RadioButton Grid.Row="3" Grid.Column="3" GroupName="SaveFormat" Content="图片格式" IsChecked="{Binding ExportPicture,ElementName=ExportToUSB}" Visibility="Collapsed"/>
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <s:IconButton x:Name="exportButton" Width="40" Height="40" Margin="10" Style="{StaticResource PageButtonStyle}" HorizontalAlignment="Left" Click="ExportAction">
+                <s:IconButton.Content>
+                    <Path Width="25" Stretch="Uniform" Fill="Gray">
+                        <Path.Data>
+                            M704 736m-256 0a256 256 0 1 0 512 0 256 256 0 1 0-512 0ZM256 128h64v64H256zM384 128h64v64h-64zM704 448c-10.816 0-21.472 0.704-32 1.888V448c0-59.456-40.96-109.12-96-123.456V32a32 32 0 0 0-32-32H160a32 32 0 0 0-32 32v292.544c-55.04 14.304-96 64-96 123.456v448c0 70.592 57.408 128 128 128h384a125.12 125.12 0 0 0 63.04-17.152c30.336 10.88 62.88 17.152 96.96 17.152 158.784 0 288-129.216 288-288s-129.216-288-288-288zM192 64h320v256H192V64zM160 960c-35.296 0-64-28.704-64-64V448c0-35.296 28.704-64 64-64h384c35.296 0 64 28.704 64 64v16.8c-111.68 39.68-192 146.112-192 271.2a287.456 287.456 0 0 0 107.392 224H160z m544 0c-123.52 0-224-100.48-224-224s100.48-224 224-224 224 100.48 224 224-100.48 224-224 224zM808.512 650.24l-154.144 166.624-54.88-59.328a32 32 0 1 0-46.976 43.456l78.4 84.736a31.968 31.968 0 0 0 46.944 0l177.6-192a32 32 0 0 0-46.944-43.456z
+                        </Path.Data>
+                    </Path>
+                </s:IconButton.Content>
+            </s:IconButton>
+
+            <s:IconButton x:Name="closeButton" Width="40" Height="40" Margin="10" Style="{StaticResource PageButtonStyle}" HorizontalAlignment="Right" Click="CloseAction">
+                <s:IconButton.Content>
+                    <Path Width="25" Stretch="Uniform" Fill="Gray">
+                        <Path.Data>
+                            M40.6016 40.6016a51.2 51.2 0 0 1 72.3968 0L511.232 438.784 909.4912 40.6016a51.2 51.2 0 0 1 72.3968 72.3968L583.68 511.232l398.2336 398.2592a51.2 51.2 0 0 1 2.9952 69.1456l-2.9952 3.2512a51.2 51.2 0 0 1-72.3968 0L511.232 583.68 112.9984 981.888a51.2 51.2 0 0 1-72.3968-72.3968L438.784 511.232 40.6016 112.9984a51.2 51.2 0 0 1-2.9952-69.1456z
+                        </Path.Data>
+                    </Path>
+                </s:IconButton.Content>
+            </s:IconButton>
+
+        </Grid>
+
+    </Grid>
+</Window>

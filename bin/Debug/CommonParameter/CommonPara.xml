@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CommonPara xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TargetOffsetY>0</TargetOffsetY>
+  <EmergencyStopIndex>-1</EmergencyStopIndex>
+  <UseRecipeName>0607</UseRecipeName>
+  <CurrentWafefNub>0</CurrentWafefNub>
+  <PreCutSpeedRecordDic />
+  <ManualModeCurrentSelectChannel>CH1</ManualModeCurrentSelectChannel>
+  <ManualModeLastSelectChannel>CH1</ManualModeLastSelectChannel>
+  <LastCutMode />
+  <LastCutType />
+  <CurrentWaferCutFinishIDs />
+  <CameraXJogVel>0</CameraXJogVel>
+  <CameraYJogVel>0</CameraYJogVel>
+  <CameraThetaJogVel>0</CameraThetaJogVel>
+  <IsManualSetMarkEnable>false</IsManualSetMarkEnable>
+  <IsCimStartRequest>false</IsCimStartRequest>
+  <channelStatuses />
+  <IsNeedAlignOnAutoManualCutting>true</IsNeedAlignOnAutoManualCutting>
+  <IsEdgeEnableClosed>true</IsEdgeEnableClosed>
+  <BBDZ1Offset>0</BBDZ1Offset>
+  <BBDZ2Offset>0</BBDZ2Offset>
+  <TargetOffsetX>0</TargetOffsetX>
+</CommonPara>
